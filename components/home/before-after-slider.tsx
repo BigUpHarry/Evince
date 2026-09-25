@@ -2,9 +2,9 @@
 
 import { useRef, useState } from "react"
 import Image from "next/image"
-import { useReducedMotion } from "framer-motion"
 import { Lock } from "lucide-react"
 import { keyStep, percentFromPointer, type BeforeAfterPair } from "@/lib/before-after"
+import { useReducedMotionSafe } from "@/components/site/use-reduced-motion-safe"
 import { cn } from "@/lib/utils"
 
 /** Controlled before/after slider. When locked, it ignores input (the parent re-centres it). */
@@ -21,7 +21,7 @@ export function BeforeAfterSlider({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [dragging, setDragging] = useState(false)
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
 
   function update(clientX: number) {
     const rect = ref.current?.getBoundingClientRect()

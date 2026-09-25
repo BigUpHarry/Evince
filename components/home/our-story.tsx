@@ -1,12 +1,13 @@
 "use client"
 
 import { Fragment, useRef } from "react"
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion"
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion"
 import { STORY, pieces, isSpace, wordCount, type Mark, type Token } from "@/lib/our-story"
 import { ScrollReveal } from "@/components/landing/scroll-reveal"
+import { useReducedMotionSafe } from "@/components/site/use-reduced-motion-safe"
 
-function Word({ progress, range, children }: { progress: MotionValue<number>; range: [number, number]; children: string }) {
-  const opacity = useTransform(progress, range, [0.2, 1])
+function Word({ progress, range, reduce, children }: { progress: MotionValue<number>; range: [number, number]; reduce: boolean; children: string }) {
+  const opacity = useTransform(progress, range, reduce ? [1, 1] : [0.2, 1])
   return <motion.span style={{ opacity }}>{children}</motion.span>
 }
 
@@ -15,9 +16,9 @@ const MARK_STYLE: Record<Mark, { image: string; size: [string, string]; position
   butter: { image: "linear-gradient(rgba(255,220,124,.6), rgba(255,220,124,.6))", size: ["0% 40%", "100% 40%"], position: "0 88%" },
 }
 
-function Highlight({ mark, progress, range, children }: { mark: Mark; progress: MotionValue<number>; range: [number, number]; children: React.ReactNode }) {
+function Highlight({ mark, progress, range, reduce, children }: { mark: Mark; progress: MotionValue<number>; range: [number, number]; reduce: boolean; children: React.ReactNode }) {
   const s = MARK_STYLE[mark]
-  const backgroundSize = useTransform(progress, range, s.size)
+  const backgroundSize = useTransform(progress, range, reduce ? [s.size[1], s.size[1]] : s.size)
   return (
     <motion.span style={{ backgroundImage: s.image, backgroundRepeat: "no-repeat", backgroundPosition: s.position, backgroundSize }}>
       {children}
@@ -27,9 +28,8 @@ function Highlight({ mark, progress, range, children }: { mark: Mark; progress: 
 
 function Paragraph({ tokens }: { tokens: Token[] }) {
   const ref = useRef<HTMLParagraphElement>(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] })
-  const progress = reduce ? undefined : scrollYProgress
+  const reduce = useReducedMotionSafe()
+  const { scrollYProgress: progress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] })
   const total = wordCount(tokens)
   let index = 0
 
@@ -38,22 +38,13 @@ function Paragraph({ tokens }: { tokens: Token[] }) {
       {tokens.map((token, ti) => {
         const start = index
         const inner = pieces(token.text).map((piece, pi) => {
-          if (isSpace(piece) || !progress) return <Fragment key={pi}>{piece}</Fragment>
+          if (isSpace(piece)) return <Fragment key={pi}>{piece}</Fragment>
           const i = index++
-          return <Word key={pi} progress={progress} range={[i / total, (i + 1) / total]}>{piece}</Word>
+          return <Word key={pi} progress={progress} range={[i / total, (i + 1) / total]} reduce={reduce}>{piece}</Word>
         })
-        if (!progress) index += pieces(token.text).filter((p) => !isSpace(p)).length
         if (!token.mark) return <Fragment key={ti}>{inner}</Fragment>
-        if (!progress) {
-          const s = MARK_STYLE[token.mark]
-          return (
-            <span key={ti} style={{ backgroundImage: s.image, backgroundRepeat: "no-repeat", backgroundPosition: s.position, backgroundSize: s.size[1] }}>
-              {inner}
-            </span>
-          )
-        }
         return (
-          <Highlight key={ti} mark={token.mark} progress={progress} range={[start / total, index / total]}>
+          <Highlight key={ti} mark={token.mark} progress={progress} range={[start / total, index / total]} reduce={reduce}>
             {inner}
           </Highlight>
         )

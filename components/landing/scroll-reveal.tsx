@@ -2,6 +2,7 @@
 
 import { useRef } from "react"
 import { motion, useInView } from "framer-motion"
+import { EASE_OUT } from "@/lib/motion"
 
 interface ScrollRevealProps {
   children: React.ReactNode
@@ -47,7 +48,7 @@ export function ScrollReveal({
       transition={{
         duration,
         delay,
-        ease: [0.25, 0.4, 0.25, 1],
+        ease: EASE_OUT,
       }}
     >
       {children}
@@ -107,7 +108,7 @@ export function StaggerItem({
           scale: 1,
           transition: {
             duration: 0.5,
-            ease: [0.25, 0.4, 0.25, 1],
+            ease: EASE_OUT,
           },
         },
       }}

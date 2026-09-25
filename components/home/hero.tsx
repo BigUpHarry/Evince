@@ -1,15 +1,16 @@
 "use client"
 
 import Image from "next/image"
-import { motion, useReducedMotion, useScroll, useTransform, type Variants } from "framer-motion"
+import { motion, useScroll, useTransform, type Variants } from "framer-motion"
 import { PrimaryCta } from "@/components/site/buttons"
 import { useRevealed } from "@/components/site/loader/use-revealed"
+import { useReducedMotionSafe } from "@/components/site/use-reduced-motion-safe"
 import { useScrollTo } from "@/components/site/use-scroll-to"
 import { EASE_OUT } from "@/lib/motion"
 
 export function Hero() {
   const revealed = useRevealed()
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionSafe()
   const scrollTo = useScrollTo()
   const { scrollY } = useScroll()
   const bgY = useTransform(scrollY, [0, 500], [0, 150])

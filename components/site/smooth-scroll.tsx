@@ -2,14 +2,19 @@
 
 import { ReactLenis } from "lenis/react"
 import "lenis/dist/lenis.css"
-import { useReducedMotion } from "framer-motion"
+import { MotionConfig, useReducedMotion } from "framer-motion"
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion()
-  if (reduce) return <>{children}</>
   return (
-    <ReactLenis root options={{ lerp: 0.1, smoothWheel: true }}>
-      {children}
-    </ReactLenis>
+    <MotionConfig reducedMotion="user">
+      {reduce ? (
+        <>{children}</>
+      ) : (
+        <ReactLenis root options={{ lerp: 0.1, smoothWheel: true }}>
+          {children}
+        </ReactLenis>
+      )}
+    </MotionConfig>
   )
 }
