@@ -81,7 +81,18 @@ export function Loader() {
         </div>
         <div className="loader-bar"><i /></div>
       </div>
-      {phase === "gust" && <LeafGust onWipe={handleWipe} onDone={() => setPhase("done")} />}
+      {phase === "gust" && (
+        <LeafGust
+          onWipe={handleWipe}
+          onDone={() => {
+            if (!revealedRef.current) {
+              revealedRef.current = true
+              markRevealed()
+            }
+            setPhase("done")
+          }}
+        />
+      )}
     </>
   )
 }

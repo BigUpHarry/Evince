@@ -34,7 +34,7 @@ export function Steps({ active, progress }: { active: number; progress: MotionVa
       {HOW_STEPS.map((step, i) => {
         const state = i === active ? "on" : i < active ? "done" : "off"
         return (
-          <div key={step.number} className={cn("relative flex gap-3.5 pb-8 transition-all duration-400", i === active ? "translate-x-1 opacity-100" : "opacity-35")}>
+          <div key={step.number} className={cn("relative flex gap-3.5 pb-8 transition-all duration-400", i === active ? "translate-x-1 opacity-100" : "opacity-60")}>
             <StepNumber number={step.number} state={state} />
             <div>
               <h3 className="mt-1 text-lg font-semibold">{step.title}</h3>

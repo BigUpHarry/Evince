@@ -14,7 +14,8 @@ export function useScrollTo() {
         lenis.scrollTo(el, { offset: -HEADER_OFFSET })
       } else {
         const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET
-        window.scrollTo({ top, behavior: "smooth" })
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" })
       }
       history.replaceState(null, "", `#${id}`)
     },

@@ -58,7 +58,7 @@ export function WhatYouGet() {
                   onClick={() => scrollTo(d.target)}
                   className="group h-full w-full rounded-3xl bg-card p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary/10 text-primary">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary/10 text-primary" aria-hidden="true">
                     <d.icon size={22} />
                   </span>
                   <h3 className="mt-5 text-lg font-semibold">{d.title}</h3>
