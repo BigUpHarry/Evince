@@ -2,8 +2,7 @@ import { Header } from "@/components/site/header"
 import { Hero } from "@/components/home/hero"
 import { RecentWorkCarousel } from "@/components/home/recent-work-carousel"
 import { HowItWorks } from "@/components/home/how-it-works/how-it-works"
-import { BeforeAfterStack } from "@/components/home/before-after-stack"
-import { SocialPhone } from "@/components/home/social-phone"
+import { WhatYouGet } from "@/components/home/what-you-get"
 import { WhyEvince } from "@/components/landing/why-evince"
 import { HomepageCTA } from "@/components/landing/homepage-cta"
 import { Footer } from "@/components/site/footer"
@@ -16,8 +15,7 @@ export default function Page() {
         <Hero />
         <RecentWorkCarousel />
         <HowItWorks />
-        <BeforeAfterStack />
-        <SocialPhone />
+        <WhatYouGet />
         <WhyEvince />
         <HomepageCTA />
       </main>
