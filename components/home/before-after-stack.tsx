@@ -87,7 +87,7 @@ export function BeforeAfterStack() {
                       <button
                         type="button"
                         onClick={swap}
-                        aria-label="Show the other before and after example"
+                        aria-label={`View the ${pair.label} before and after example`}
                         className="absolute inset-0 z-10 cursor-pointer rounded-3xl"
                       >
                         <span className="absolute right-4 bottom-3.5 translate-y-1.5 rounded-full bg-secondary px-3 py-1.5 text-xs font-bold text-ink opacity-0 transition-all duration-400 group-hover:translate-y-0 group-hover:opacity-100">

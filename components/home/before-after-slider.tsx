@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react"
 import Image from "next/image"
+import { useReducedMotion } from "framer-motion"
 import { Lock } from "lucide-react"
 import { keyStep, percentFromPointer, type BeforeAfterPair } from "@/lib/before-after"
 import { cn } from "@/lib/utils"
@@ -20,13 +21,14 @@ export function BeforeAfterSlider({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [dragging, setDragging] = useState(false)
+  const reduce = useReducedMotion()
 
   function update(clientX: number) {
     const rect = ref.current?.getBoundingClientRect()
     if (rect) onChange(percentFromPointer(clientX, rect.left, rect.width))
   }
 
-  const ease = dragging ? "" : "transition-[clip-path,left] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
+  const ease = dragging || reduce ? "" : "transition-[clip-path,left] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
 
   return (
     <div
