@@ -38,9 +38,40 @@ test("social phone renders its final state once played this session", async ({ p
 test("reduced motion skips the leaf gust", async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: "reduce" })
   const page = await context.newPage()
+
+  const consoleErrors: string[] = []
+  page.on("console", (msg) => {
+    if (msg.type() === "error") consoleErrors.push(msg.text())
+  })
+  const pageErrors: string[] = []
+  page.on("pageerror", (err) => pageErrors.push(err.message))
+
   await page.goto("/")
   await page.waitForTimeout(2_300)
   await expect(page.locator("canvas")).toHaveCount(0)
   await expect(page.locator("[data-loader]")).toHaveCount(0, { timeout: 3_000 })
+
+  await page.locator("#social-media").scrollIntoViewIfNeeded()
+  await expect(page.locator("#social-media h2")).toBeVisible()
+
+  // Console noise unrelated to our fix (e.g. the Vercel Analytics script 404ing outside of a
+  // Vercel deployment) is expected in this environment; what matters is that reduced-motion
+  // users never hit a server/client markup mismatch.
+  const hydrationIssues = [...consoleErrors, ...pageErrors].filter((m) => /hydrat/i.test(m))
+  expect(hydrationIssues).toEqual([])
+
+  await context.close()
+})
+
+test("social media section plays on a short landscape phone viewport", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 740, height: 340 } })
+  const page = await context.newPage()
+  await page.goto("/")
+  await expect(page.locator("[data-loader]")).toHaveCount(0, { timeout: 8_000 })
+
+  await page.locator("#social-media").scrollIntoViewIfNeeded()
+  await expect(page.locator("#social-media h2")).toBeVisible()
+  await expect(page.locator("#social-media")).toHaveAttribute("data-social-state", "final", { timeout: 8_000 })
+
   await context.close()
 })
