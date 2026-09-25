@@ -1,10 +1,10 @@
 import {
-  jobRequestSchema,
+  quoteRequestSchema,
   LISTING_TYPE_OPTIONS,
   SERVICE_INTEREST_OPTIONS,
   TIMELINE_OPTIONS,
-  type JobRequestValues,
-} from "@/lib/job-request-schema"
+  type QuoteRequestValues,
+} from "@/lib/quote-request-schema"
 
 // Web3Forms rejects server-side calls on the free plan ("Use our API in client
 // side"), so this runs in the browser. The access key is public by design.
@@ -16,14 +16,14 @@ function labelFor(options: { value: string; label: string }[], value: string) {
   return options.find((option) => option.value === value)?.label ?? value
 }
 
-export type SubmitJobRequestResult =
+export type SubmitQuoteRequestResult =
   | { success: true }
   | { success: false; error: string }
 
-export async function submitJobRequest(
-  values: JobRequestValues,
-): Promise<SubmitJobRequestResult> {
-  const parsed = jobRequestSchema.safeParse(values)
+export async function submitQuoteRequest(
+  values: QuoteRequestValues,
+): Promise<SubmitQuoteRequestResult> {
+  const parsed = quoteRequestSchema.safeParse(values)
 
   if (!parsed.success) {
     return {
@@ -54,7 +54,7 @@ export async function submitJobRequest(
       },
       body: JSON.stringify({
         access_key: accessKey,
-        subject: "New Job Request — Evince",
+        subject: "New Quote Request — Evince",
         from_name: data.fullName,
         "Full Name": data.fullName,
         Email: data.email,

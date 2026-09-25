@@ -24,31 +24,31 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 import {
-  JOB_REQUEST_DEFAULT_VALUES,
-  jobRequestSchema,
+  QUOTE_REQUEST_DEFAULT_VALUES,
+  quoteRequestSchema,
   LISTING_TYPE_OPTIONS,
   SERVICE_INTEREST_OPTIONS,
   TIMELINE_OPTIONS,
-  type JobRequestValues,
-} from "@/lib/job-request-schema"
-import { submitJobRequest } from "@/lib/job-request-submit"
+  type QuoteRequestValues,
+} from "@/lib/quote-request-schema"
+import { submitQuoteRequest } from "@/lib/quote-request-submit"
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error"
 
-export function JobRequestForm() {
+export function QuoteRequestForm() {
   const [status, setStatus] = useState<SubmitStatus>("idle")
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
-  const form = useForm<JobRequestValues>({
-    resolver: zodResolver(jobRequestSchema),
-    defaultValues: JOB_REQUEST_DEFAULT_VALUES,
+  const form = useForm<QuoteRequestValues>({
+    resolver: zodResolver(quoteRequestSchema),
+    defaultValues: QUOTE_REQUEST_DEFAULT_VALUES,
   })
 
-  async function onSubmit(values: JobRequestValues) {
+  async function onSubmit(values: QuoteRequestValues) {
     setStatus("submitting")
     setErrorMessage(null)
 
-    const result = await submitJobRequest(values)
+    const result = await submitQuoteRequest(values)
 
     if (result.success) {
       setStatus("success")

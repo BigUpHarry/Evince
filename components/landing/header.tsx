@@ -25,11 +25,11 @@ export function Header() {
           <Link href="/pricing" className="text-muted-foreground hover:text-primary transition-colors">
             Pricing
           </Link>
-          <Link href="/request-a-job" className="text-muted-foreground hover:text-primary transition-colors">
+          <Link href="/get-a-quote" className="text-muted-foreground hover:text-primary transition-colors">
             Request a Job
           </Link>
           <Link
-            href="/request-a-job"
+            href="/get-a-quote"
             className="bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all px-5 py-2.5 rounded-xl text-sm font-semibold"
           >
             Get In Touch
@@ -71,14 +71,14 @@ export function Header() {
             Pricing
           </Link>
           <Link
-            href="/request-a-job"
+            href="/get-a-quote"
             onClick={() => setMobileOpen(false)}
             className="text-muted-foreground hover:text-primary transition-colors"
           >
             Request a Job
           </Link>
           <Link
-            href="/request-a-job"
+            href="/get-a-quote"
             onClick={() => setMobileOpen(false)}
             className="bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all px-5 py-2.5 rounded-xl text-sm font-semibold text-center"
           >

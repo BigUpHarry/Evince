@@ -22,7 +22,7 @@ export const TIMELINE_OPTIONS = [
 
 const URL_PATTERN = /^https?:\/\/.+/i
 
-export const jobRequestSchema = z.object({
+export const quoteRequestSchema = z.object({
   fullName: z.string().trim().min(2, "Enter your full name"),
   email: z.string().trim().email("Enter a valid email address"),
   phone: z.string().trim().min(7, "Enter a valid phone number"),
@@ -41,9 +41,9 @@ export const jobRequestSchema = z.object({
   botcheck: z.string(),
 })
 
-export type JobRequestValues = z.infer<typeof jobRequestSchema>
+export type QuoteRequestValues = z.infer<typeof quoteRequestSchema>
 
-export const JOB_REQUEST_DEFAULT_VALUES: JobRequestValues = {
+export const QUOTE_REQUEST_DEFAULT_VALUES: QuoteRequestValues = {
   fullName: "",
   email: "",
   phone: "",
