@@ -69,7 +69,7 @@ function Copy() {
 
 export function SocialPhone() {
   const [scope, animate] = useAnimate<HTMLElement>()
-  const inView = useInView(scope, { amount: 0.4, once: true })
+  const inView = useInView(scope, { once: true, margin: "0px 0px -35% 0px" })
   const reduce = useReducedMotion()
   const wide = useMediaQuery("(min-width: 1024px)")
   const [state, setState] = useState<State>("idle")
