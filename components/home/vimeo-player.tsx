@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Player from "@vimeo/player"
-import { Maximize2, Volume2, VolumeX } from "lucide-react"
+import { Maximize2, Pause, Play, Volume2, VolumeX } from "lucide-react"
+import { useReducedMotionSafe } from "@/components/site/use-reduced-motion-safe"
 import { cn } from "@/lib/utils"
 
 /** Muted, looping, chrome-less Vimeo film with our own sound + fullscreen controls. */
@@ -24,6 +25,7 @@ export function VimeoPlayer({
   const playerRef = useRef<Player | null>(null)
   const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(true)
+  const reduce = useReducedMotionSafe()
 
   useEffect(() => {
     const host = hostRef.current
@@ -32,7 +34,7 @@ export function VimeoPlayer({
     setMuted(true)
     const player = new Player(host, {
       id: Number(vimeoId),
-      autoplay: true,
+      autoplay: !reduce,
       muted: true,
       loop: true,
       controls: false,
@@ -43,12 +45,13 @@ export function VimeoPlayer({
       playsinline: true,
     })
     playerRef.current = player
-    player.on("playing", () => setPlaying(true))
+    player.on("play", () => setPlaying(true))
+    player.on("pause", () => setPlaying(false))
     return () => {
       playerRef.current = null
       player.destroy().catch(() => {})
     }
-  }, [vimeoId])
+  }, [vimeoId, reduce])
 
   async function toggleSound() {
     const player = playerRef.current
@@ -57,6 +60,13 @@ export function VimeoPlayer({
     await player.setMuted(next)
     if (!next) await player.setVolume(1)
     setMuted(next)
+  }
+
+  async function togglePlay() {
+    const player = playerRef.current
+    if (!player) return
+    if (playing) await player.pause()
+    else await player.play()
   }
 
   return (
@@ -71,6 +81,14 @@ export function VimeoPlayer({
       <div ref={hostRef} className="vimeo-fill absolute inset-0" title={title} />
       {controls && (
         <div className="absolute top-4 right-4 z-10 flex gap-2">
+          <button
+            type="button"
+            onClick={togglePlay}
+            aria-label={playing ? "Pause video" : "Play video"}
+            className="grid h-10 w-10 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/65"
+          >
+            {playing ? <Pause size={18} /> : <Play size={18} />}
+          </button>
           <button
             type="button"
             onClick={toggleSound}
