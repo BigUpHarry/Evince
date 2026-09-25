@@ -3,6 +3,7 @@ import { DM_Sans, DM_Serif_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { GrainOverlay } from '@/components/site/grain-overlay'
 import { SmoothScroll } from '@/components/site/smooth-scroll'
+import { Loader } from '@/components/site/loader/loader'
 import './globals.css'
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" })
@@ -29,7 +30,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${dmSans.variable} ${dmSerif.variable}`}>
       <body className="font-sans antialiased" suppressHydrationWarning>
-        <SmoothScroll>{children}</SmoothScroll>
+        <noscript>
+          <style>{".site-loader{display:none}"}</style>
+        </noscript>
+        <SmoothScroll>
+          {children}
+          <Loader />
+        </SmoothScroll>
         <GrainOverlay />
         <Analytics />
       </body>

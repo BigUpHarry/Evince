@@ -151,3 +151,27 @@
 .bg-surface-seam { background: linear-gradient(to bottom, var(--background), var(--surface) 160px, var(--surface) calc(100% - 160px), var(--background)); }
 
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+/* ---------- Loader (spec §4.1) ---------- */
+.site-loader {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: radial-gradient(600px 300px at 50% 45%, #fffaf0, var(--background));
+}
+.site-loader .loader-ring,
+.site-loader .loader-mark {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: loader-draw 1s cubic-bezier(.65,0,.35,1) forwards;
+}
+.site-loader .loader-mark { animation-delay: .25s; animation-duration: .8s; }
+@keyframes loader-draw { to { stroke-dashoffset: 0; } }
+.loader-word { display: flex; overflow: hidden; font-family: var(--font-dm-serif), Georgia, serif; font-size: 46px; line-height: 1.15; color: var(--ink); }
+.loader-word span { display: inline-block; transform: translateY(110%); animation: loader-rise .5s cubic-bezier(.65,0,.35,1) forwards; }
+@keyframes loader-rise { to { transform: none; } }
+.loader-bar { width: 140px; height: 2px; border-radius: 2px; background: var(--border); overflow: hidden; }
+.loader-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transform-origin: left; transform: scaleX(0); animation: loader-fill 2s linear forwards; }
+@keyframes loader-fill { to { transform: scaleX(1); } }
+.site-loader.is-fading { transition: opacity .4s ease; opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .site-loader * { animation-duration: .01s !important; animation-delay: 0s !important; }
+}
