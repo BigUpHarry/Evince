@@ -175,3 +175,9 @@
 @media (prefers-reduced-motion: reduce) {
   .site-loader * { animation-duration: .01s !important; animation-delay: 0s !important; }
 }
+
+/* ---------- Hero scroll cue ---------- */
+.scroll-cue { position: relative; display: block; width: 22px; height: 34px; border: 2px solid #b9b1a3; border-radius: 12px; }
+.scroll-cue::after { content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: var(--primary); animation: cue 1.6s ease-in-out infinite; }
+@keyframes cue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(11px); opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue::after { animation: none; } }

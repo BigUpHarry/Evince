@@ -1,5 +1,5 @@
 import { Header } from "@/components/site/header"
-import { Hero } from "@/components/landing/hero"
+import { Hero } from "@/components/home/hero"
 import { RecentWork } from "@/components/landing/recent-work"
 import { HowItWorks } from "@/components/landing/how-it-works"
 import { BeforeAfter } from "@/components/landing/before-after"
