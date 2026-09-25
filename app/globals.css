@@ -192,3 +192,14 @@
 [data-social-state="final"] [data-phone] { transform: rotate(90deg); }
 [data-social-state="final"] [data-phone-wrap] { height: var(--turned-h); }
 .phone-video { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); object-fit: cover; }
+
+/* ---------- CTA aurora ---------- */
+.cta-aurora {
+  position: absolute; inset: -20%; pointer-events: none; filter: blur(40px);
+  background:
+    radial-gradient(40% 50% at 30% 50%, rgba(57,153,142,.18), transparent 70%),
+    radial-gradient(35% 45% at 70% 55%, rgba(255,220,124,.28), transparent 70%);
+  animation: aurora 14s ease-in-out infinite alternate;
+}
+@keyframes aurora { from { transform: translate3d(-4%,-2%,0) rotate(0deg); } to { transform: translate3d(4%,3%,0) rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .cta-aurora { animation: none; } }
