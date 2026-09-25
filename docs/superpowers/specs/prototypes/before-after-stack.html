@@ -1,0 +1,100 @@
+<h2>Visual Enhancement v3: swap button centred on the edge</h2>
+<p class="subtitle">The main card is now on the left and the inactive one sits top-right. There are two ways to swap: click the greyed card, or press the round swap button on the main card's edge, which spins as the cards trade places.</p>
+
+<style>
+  .ba-stage{position:relative;width:100%;max-width:900px;height:560px;margin:8px auto 0;background:#f6f1e8;border-radius:18px;overflow:hidden;border:1px solid #e0d9cc;font-family:'DM Sans',system-ui,sans-serif}
+  .ba-inner{position:absolute;left:50%;top:0;width:900px;height:560px;transform-origin:top center;perspective:1600px;transform-style:preserve-3d}
+  .ba-card{position:absolute;left:0;top:0;width:560px;height:350px;border-radius:22px;transform-style:preserve-3d;will-change:transform}
+  .ba-media{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#ddd;user-select:none;touch-action:none;transition:box-shadow .9s,filter .9s;box-shadow:0 40px 70px -30px rgba(26,26,26,.55)}
+  .ba-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+  .ba-before{position:absolute;inset:0;transition:clip-path .55s cubic-bezier(.22,1,.36,1)}
+  .ba-line{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.9);transition:left .55s cubic-bezier(.22,1,.36,1)}
+  .ba-handle{position:absolute;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;transition:left .55s cubic-bezier(.22,1,.36,1),transform .3s;cursor:ew-resize}
+  .ba-card.dragging .ba-before,.ba-card.dragging .ba-line,.ba-card.dragging .ba-handle{transition:none}
+  .ba-card.dragging .ba-handle{transform:scale(1.12)}
+  .ba-chip{position:absolute;top:14px;font-size:11px;font-weight:600;color:#fff;background:rgba(26,26,26,.55);backdrop-filter:blur(6px);padding:6px 11px;border-radius:999px;pointer-events:none}
+  .ba-name{position:absolute;left:16px;bottom:14px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5);pointer-events:none}
+  .ba-veil{position:absolute;inset:0;border-radius:22px;background:rgba(246,241,232,.5);opacity:0;transition:opacity .9s;pointer-events:none}
+  .ba-cta{position:absolute;right:16px;bottom:14px;font-size:12px;font-weight:700;color:#1a1a1a;background:#ffdc7c;padding:7px 12px;border-radius:999px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;pointer-events:none}
+  .ba-card.is-back .ba-media{filter:grayscale(1);box-shadow:0 20px 40px -24px rgba(26,26,26,.35)}
+  .ba-card.is-back .ba-veil{opacity:1}
+  .ba-card.is-back{cursor:pointer}
+  .ba-card.is-back .ba-handle{cursor:pointer;opacity:.85}
+  .ba-card.is-back:hover .ba-cta{opacity:1;transform:none}
+  .ba-card.is-back:hover .ba-veil{opacity:.7}
+  .ba-lock{display:none}
+  .ba-card.is-back .ba-lock{display:block}
+  .ba-card.is-back .ba-arrows{display:none}
+  .ba-swap{position:absolute;left:585px;top:338.5px;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:none;background:#ffdc7c;color:#1a1a1a;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 24px -8px rgba(26,26,26,.45),0 0 0 4px rgba(246,241,232,.9);transform:translateZ(160px) scale(.9);transition:background .25s,box-shadow .25s,scale .25s}
+  .ba-swap:hover{background:#39998e;color:#fff;scale:1.08;box-shadow:0 14px 30px -8px rgba(57,153,142,.6),0 0 0 4px rgba(246,241,232,.9)}
+  .ba-swap:active{scale:.94}
+  .ba-swap svg{transition:transform 1s cubic-bezier(.65,0,.35,1)}
+  .ba-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+  .ba-controls button{font:600 13px 'DM Sans',sans-serif;padding:9px 16px;border-radius:12px;border:1px solid #e0d9cc;background:#fff;color:#1a1a1a;cursor:pointer}
+  .ba-controls button.on{background:#39998e;color:#fff;border-color:#39998e}
+</style>
+
+<div class="ba-stage" id="baStage">
+  <div class="ba-inner" id="baInner"><button class="ba-swap" id="baSwapBtn" onclick="baSwap()" aria-label="Swap before and after example"><svg id="baSwapIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></button></div>
+</div>
+<div class="ba-controls">
+  <button id="baSlow" onclick="baToggleSlow()">Slow-mo 0.4&times;: off</button>
+</div>
+
+<div class="options" style="margin-top:22px">
+  <div class="option" data-choice="approve" onclick="toggleSelect(this)"><div class="letter">&#10003;</div><div class="content"><h3>That's the one</h3><p>Lock this in for the spec.</p></div></div>
+  <div class="option" data-choice="tweak" onclick="toggleSelect(this)"><div class="letter">~</div><div class="content"><h3>Close, needs tweaks</h3><p>Tell me what in the terminal.</p></div></div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var CARDS=[
+    {name:'Living room (current images)',before:'/files/before-staging.jpg',after:'/files/after-staging.jpg',bFilter:''},
+    {name:'Card 2: your new images go here',before:'/files/hero-property.jpg',after:'/files/hero-property.jpg',bFilter:'grayscale(1) brightness(.75) contrast(.9)'}
+  ];
+  var FRONT={x:40,y:170,z:0}, BACK={x:300,y:30,z:-90};
+  var DUR=1000, slow=false, busy=false, spins=0;
+  function T(p){return 'translate3d('+p.x+'px,'+p.y+'px,'+(p.z||0)+'px) rotateX('+(p.rx||0)+'deg) rotateY('+(p.ry||0)+'deg) rotate('+(p.r||0)+'deg) scale('+(p.s==null?1:p.s)+')'}
+  var arrows='<svg class="ba-arrows" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3L2 8L5 13M11 3L14 8L11 13" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var lock='<svg class="ba-lock" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6b6b6b" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  function setPos(st,p){st.pos=p;var el=st.el;el.querySelector('.ba-before').style.clipPath='inset(0 '+(100-p)+'% 0 0)';el.querySelector('.ba-line').style.left=p+'%';el.querySelector('.ba-handle').style.left=p+'%'}
+  var els=CARDS.map(function(c,i){
+    var el=document.createElement('div');el.className='ba-card';
+    el.innerHTML='<div class="ba-media"><img src="'+c.after+'" alt=""><div class="ba-before"><img src="'+c.before+'" style="filter:'+c.bFilter+'" alt=""></div><div class="ba-line"></div><div class="ba-handle">'+arrows+lock+'</div><span class="ba-chip" style="left:14px">Before</span><span class="ba-chip" style="right:14px">After</span><span class="ba-name">'+c.name+'</span></div><div class="ba-veil"></div><div class="ba-cta">View this one &rarr;</div>';
+    $('baInner').insertBefore(el,$('baSwapBtn'));
+    var st={el:el,pos:50,front:i===0};
+    setPos(st,50);
+    el.style.transform=T(st.front?FRONT:BACK);
+    el.classList.toggle('is-back',!st.front);
+    var media=el.querySelector('.ba-media'),drag=false;
+    function upd(e){var r=media.getBoundingClientRect();setPos(st,Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)))}
+    media.addEventListener('pointerdown',function(e){ if(!st.front){baSwap();return} drag=true;el.classList.add('dragging');media.setPointerCapture(e.pointerId);upd(e)});
+    media.addEventListener('pointermove',function(e){if(drag)upd(e)});
+    media.addEventListener('pointerup',function(){drag=false;el.classList.remove('dragging')});
+    return st;
+  });
+  function frames(from,to,sink){
+    var m={x:(from.x+to.x)/2,y:(from.y+to.y)/2};
+    var mid=sink?{x:m.x,y:m.y,z:-280,ry:-30}:{x:m.x,y:m.y,z:140,ry:12,rx:5};
+    return [{transform:T(from),offset:0},{transform:T(mid),offset:.5},{transform:T(to),offset:1}];
+  }
+  window.baSwap=function(){
+    if(busy)return;busy=true;
+    var rate=slow?.4:1, icon=$('baSwapIcon');
+    spins++;icon.style.transitionDuration=(DUR/rate)+'ms';icon.style.transform='rotate('+(spins*-360)+'deg)';
+    els.forEach(function(st){
+      var sink=st.front, from=sink?FRONT:BACK, to=sink?BACK:FRONT;
+      if(sink){setPos(st,50);st.el.classList.add('is-back')} else {st.el.classList.remove('is-back')}
+      var a=st.el.animate(frames(from,to,sink),{duration:DUR,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
+      a.playbackRate=rate;
+      a.onfinish=function(){st.el.style.transform=T(to);a.cancel()};
+      st.front=!st.front;
+    });
+    setTimeout(function(){busy=false},DUR/rate+50);
+  };
+  window.baToggleSlow=function(){slow=!slow;$('baSlow').classList.toggle('on',slow);$('baSlow').innerHTML='Slow-mo 0.4&times;: '+(slow?'on':'off')};
+  function fit(){var s=$('baStage'),i=$('baInner');var k=Math.min(1,s.clientWidth/900);i.style.transform='translateX(-50%) scale('+k+')';s.style.height=(560*k)+'px'}
+  window.addEventListener('resize',fit);fit();
+})();
+</script>

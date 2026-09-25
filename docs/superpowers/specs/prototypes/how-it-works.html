@@ -1,0 +1,177 @@
+<h2>How It Works v2: the magic step</h2>
+<p class="subtitle">Scroll <strong>inside the box</strong> or hit Auto-play. Step 1 is quicker, every image is now a placeholder, and in step 2 a wand turns each still photo into a living video before they merge into one film.</p>
+
+<style>
+  .hw-outer{position:relative;width:100%;max-width:900px;margin:8px auto 0;border-radius:18px;overflow:hidden;border:1px solid #e0d9cc}
+  .hw-fit{width:900px;transform-origin:top left}
+  .hw-scroll{height:520px;overflow-y:scroll;background:#fffdf9;scrollbar-width:thin}
+  .hw-track{height:2600px;position:relative}
+  .hw-sticky{position:sticky;top:0;height:520px;overflow:hidden;font-family:'DM Sans',system-ui,sans-serif;color:#1a1a1a;background:radial-gradient(900px 400px at 75% 40%,rgba(57,153,142,.08),transparent 60%),#fffdf9}
+  .hw-eyebrow{position:absolute;left:40px;top:34px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#39998e;font-weight:700}
+  .hw-h{position:absolute;left:40px;top:54px;font-family:'DM Serif Display',Georgia,serif;font-size:38px}
+  .hw-steps{position:absolute;left:40px;top:140px;width:260px}
+  .hw-rail{position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:#ebe5d9;border-radius:2px}
+  .hw-rail i{position:absolute;left:0;top:0;width:100%;background:linear-gradient(#39998e,#ffdc7c);border-radius:2px}
+  .hw-step{position:relative;padding:0 0 30px 46px;opacity:.35;transition:opacity .4s,transform .4s}
+  .hw-step.on{opacity:1;transform:translateX(4px)}
+  .hw-num{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid #ebe5d9;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;transition:all .4s}
+  .hw-step.on .hw-num{background:#39998e;border-color:#39998e;color:#fff;box-shadow:0 0 0 6px rgba(57,153,142,.15)}
+  .hw-step.done .hw-num{background:#ffdc7c;border-color:#ffdc7c}
+  .hw-step h4{margin:4px 0 6px;font-size:17px}
+  .hw-step p{margin:0;font-size:13.5px;line-height:1.5;color:#6b6b6b}
+  .hw-stage{position:absolute;left:330px;top:40px;width:540px;height:440px}
+  .hw-tile{position:absolute;left:0;top:0;width:120px;height:80px;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 12px 26px -10px rgba(26,26,26,.35);transform-origin:0 0;will-change:transform}
+  .scn{position:absolute;left:0;top:0;width:140%;height:100%}
+  .scn svg{width:100%;height:100%;display:block}
+  .hw-flash{position:absolute;inset:0;background:radial-gradient(circle,#fff,rgba(255,244,200,.8) 50%,rgba(255,220,124,0));opacity:0;pointer-events:none}
+  .vui{position:absolute;inset:0;opacity:0;pointer-events:none}
+  .vui .pb{position:absolute;left:6px;top:6px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
+  .vui .tm{position:absolute;right:6px;top:6px;font-size:9px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);padding:2px 5px;border-radius:5px}
+  .vui .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.35)}
+  .vui .bar i{position:absolute;left:0;top:0;height:100%;background:#ffdc7c}
+  .hw-viewer{position:absolute;border-radius:14px;overflow:hidden;background:#111;box-shadow:0 30px 60px -24px rgba(26,26,26,.55)}
+  .hw-vflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+  .hw-chip{position:absolute;font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .hw-ready{left:10px;top:10px;background:rgba(0,0,0,.5);color:#fff;backdrop-filter:blur(6px)}
+  .hw-play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center}
+  .hw-chrome{position:absolute;height:24px;border-radius:12px 12px 0 0;background:#ebe5d9;display:flex;align-items:center;gap:5px;padding:0 10px;box-sizing:border-box}
+  .hw-chrome i{width:7px;height:7px;border-radius:50%;background:#cfc6b6}
+  .hw-chrome span{margin-left:8px;flex:1;height:12px;border-radius:6px;background:#fff;font-size:8px;color:#999;line-height:12px;padding-left:6px}
+  .hw-lines{position:absolute}
+  .hw-lines div{height:9px;border-radius:5px;background:#ebe5d9;margin-bottom:7px}
+  .hw-wand{position:absolute;left:0;top:0;width:110px;height:14px;transform-origin:0 50%;pointer-events:none;z-index:20}
+  .hw-wand .stick{position:absolute;left:8px;top:4px;width:102px;height:6px;border-radius:3px;background:linear-gradient(90deg,#fff 0 14%,#1a1a1a 14% 100%);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+  .hw-wand .glow{position:absolute;left:-14px;top:-14px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffdc7c 30%,rgba(255,220,124,0) 70%)}
+  .hw-p{position:absolute;left:0;top:0;width:12px;height:12px;pointer-events:none;z-index:19}
+  .hw-heart{position:absolute;width:22px;height:22px;pointer-events:none}
+  .hw-phone{position:absolute;width:128px;height:256px;border-radius:24px;background:#1a1a1a;padding:6px;box-sizing:border-box;box-shadow:0 30px 50px -20px rgba(26,26,26,.55)}
+  .hw-phone .scr{position:relative;width:100%;height:100%;border-radius:19px;overflow:hidden}
+  .hw-views{background:#fff;color:#1a1a1a;box-shadow:0 10px 24px -10px rgba(26,26,26,.4);font-size:12px}
+  .hw-live{background:#39998e;color:#fff;box-shadow:0 10px 24px -10px rgba(57,153,142,.6)}
+  .hw-up{background:#fff;color:#39998e;box-shadow:0 10px 24px -10px rgba(26,26,26,.35)}
+  .hw-magic{background:#1a1a1a;color:#ffdc7c;box-shadow:0 10px 24px -10px rgba(26,26,26,.5)}
+  .hw-hint{position:absolute;right:18px;bottom:14px;font-size:11px;color:#999}
+  .hw-controls{display:flex;gap:10px;justify-content:center;margin:14px 0 4px}
+  .hw-controls button{font:600 13px 'DM Sans',sans-serif;padding:9px 16px;border-radius:12px;border:1px solid #e0d9cc;background:#fff;color:#1a1a1a;cursor:pointer}
+  .hw-controls .go{background:#ffdc7c;border-color:#ffdc7c}
+</style>
+
+<div class="hw-outer" id="hwOuter"><div class="hw-fit" id="hwFit"><div class="hw-scroll" id="hwScroll"><div class="hw-track"><div class="hw-sticky">
+  <div class="hw-eyebrow">Process</div>
+  <div class="hw-h">How It Works</div>
+  <div class="hw-steps">
+    <div class="hw-rail"><i id="hwRail"></i></div>
+    <div class="hw-step"><div class="hw-num">01</div><h4>Send Your Assets</h4><p>Share your listing photos and floor plan. That's all we need.</p></div>
+    <div class="hw-step"><div class="hw-num">02</div><h4>We Create the Magic</h4><p>We bring your still photos to life as a cinematic film that makes buyers feel the space.</p></div>
+    <div class="hw-step"><div class="hw-num">03</div><h4>Publish &amp; Impress</h4><p>Get a premium film ready for your listing page, socials and ads.</p></div>
+  </div>
+  <div class="hw-stage" id="hwStage">
+    <div class="hw-viewer" id="hwViewer"><div class="scn" id="hwVScn"></div><div class="hw-vflash" id="hwVFlash"></div><span class="hw-chip hw-ready" id="hwReady">&#10003; Film ready</span><div class="hw-play" id="hwPlay"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#1a1a1a"/></svg></div></div>
+    <div class="hw-chrome" id="hwChrome"><i></i><i></i><i></i><span>yourlisting.co.nz</span></div>
+    <div class="hw-lines" id="hwLines"><div style="width:60%"></div><div style="width:85%"></div><div style="width:40%"></div></div>
+    <div class="hw-phone" id="hwPhone"><div class="scr"><div class="scn" id="hwPScn" style="width:100%;height:130%"></div></div></div>
+    <div class="hw-wand" id="hwWand"><div class="stick"></div><div class="glow"></div></div>
+    <span class="hw-chip hw-up" id="hwUp">&#10003; 5 files received</span>
+    <span class="hw-chip hw-magic" id="hwMagic">&#10022; Adding the magic&hellip;</span>
+    <span class="hw-chip hw-views" id="hwViews">&#9679; <span id="hwCount">0</span> views</span>
+    <span class="hw-chip hw-live" id="hwLive">&#10003; Listing live</span>
+  </div>
+  <div class="hw-hint" id="hwHint">scroll &darr;</div>
+</div></div></div></div></div>
+<div class="hw-controls"><button class="go" onclick="hwAuto()">&#9654; Auto-play</button><button onclick="hwReset()">Reset</button></div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var PAL=[['#bfe3dc','#39998e','#2d7a71','#f6f1e8'],['#ffe6a8','#e0a458','#b97b3c','#fff7e6'],['#cfe0ee','#6f93b3','#4d6f8f','#eef4f9'],['#f3d3c4','#c9876b','#9c5d45','#fbeee8']];
+  function scene(c,tall){ // placeholder "photo": sky, sun, hills, house silhouette
+    var vb=tall?'0 0 100 200':'0 0 240 100';
+    if(tall)return '<svg viewBox="'+vb+'" preserveAspectRatio="xMidYMid slice"><rect width="100" height="200" fill="'+c[0]+'"/><circle class="sun" cx="70" cy="50" r="14" fill="#fff" opacity=".8"/><path d="M0 130 Q30 105 60 125 T100 118 V200 H0z" fill="'+c[1]+'"/><path d="M0 160 Q40 140 100 155 V200 H0z" fill="'+c[2]+'"/><path d="M30 150 l20-16 20 16 v22 h-40z" fill="'+c[3]+'"/><rect x="45" y="158" width="10" height="14" fill="'+c[2]+'"/></svg>';
+    return '<svg viewBox="'+vb+'" preserveAspectRatio="xMidYMid slice"><rect width="240" height="100" fill="'+c[0]+'"/><circle class="sun" cx="170" cy="30" r="12" fill="#fff" opacity=".8"/><path d="M0 70 Q50 45 100 62 T240 55 V100 H0z" fill="'+c[1]+'"/><path d="M0 85 Q80 68 160 80 T240 78 V100 H0z" fill="'+c[2]+'"/><path d="M82 72 l18-14 18 14 v16 h-36z" fill="'+c[3]+'"/><rect x="95" y="78" width="9" height="10" fill="'+c[2]+'"/></svg>';
+  }
+  var plan='<svg viewBox="0 0 120 80" width="120" height="80"><rect width="120" height="80" fill="#fff"/><g fill="none" stroke="#39998e" stroke-width="2"><rect x="10" y="10" width="100" height="60"/><path d="M60 10v28M10 42h34M76 42h34M60 52v18"/></g><text x="14" y="76" font-size="6" font-family="sans-serif" fill="#999">FLOOR PLAN</text></svg>';
+  var stage=$('hwStage'),tiles=[];
+  for(var i=0;i<5;i++){var d=document.createElement('div');d.className='hw-tile';
+    d.innerHTML=i<4?'<div class="scn">'+scene(PAL[i])+'</div><div class="vui"><div class="pb"><svg width="8" height="8" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#1a1a1a"/></svg></div><span class="tm">0:0'+(6+i)+'</span><div class="bar"><i></i></div></div><div class="hw-flash"></div>':plan;
+    stage.insertBefore(d,$('hwViewer'));tiles.push(d)}
+  $('hwVScn').innerHTML=scene(PAL[0]);$('hwPScn').innerHTML=scene(PAL[1],true);
+  var parts=[],bursts=[],hearts=[],sparks=[];
+  function star(col){return '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="'+col+'"/></svg>'}
+  function mk(cls,html){var e=document.createElement('div');e.className=cls;e.innerHTML=html;stage.appendChild(e);return e}
+  for(i=0;i<16;i++)parts.push(mk('hw-p',star(i%3?'#ffdc7c':'#fff')));
+  for(i=0;i<24;i++)bursts.push(mk('hw-p',star(i%2?'#ffdc7c':'#39998e')));
+  for(i=0;i<7;i++)hearts.push(mk('hw-heart','<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2.1 0 3.6 1.2 4.6 2.6C12 6.2 13.5 5 15.6 5 19 5 21.1 8.4 19.6 11.8 17.5 16.4 12 21 12 21z" fill="'+(i%3?'#ff6b6b':'#ffdc7c')+'"/></svg>'));
+  for(i=0;i<6;i++)sparks.push(mk('hw-p',star(i%2?'#39998e':'#ffdc7c')));
+  var cl=function(x){return Math.max(0,Math.min(1,x))},seg=function(p,a,b){return cl((p-a)/(b-a))},L=function(a,b,t){return a+(b-a)*t};
+  var eo=function(t){return 1-Math.pow(1-t,3)},eio=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  var back=function(t){var c1=1.9,c3=c1+1;return t<=0?0:1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+  var sc=$('hwScroll');
+  function box(el,x,y,w,h){el.style.left=x+'px';el.style.top=y+'px';el.style.width=w+'px';el.style.height=h+'px'}
+  var ROWX=[22,150,278,406],ROWY=150;
+  function wandAt(u){return {x:L(-30,570,u),y:112-44*Math.sin(Math.PI*u)}}
+  function render(t){
+    var p=cl(sc.scrollTop/(sc.scrollHeight-sc.clientHeight));
+    var active=p<.25?0:p<.67?1:2;
+    document.querySelectorAll('.hw-step').forEach(function(el,i){el.classList.toggle('on',i===active);el.classList.toggle('done',i<active)});
+    $('hwRail').style.height=(p*100)+'%';$('hwHint').style.opacity=p<.02?1:0;
+    var u=seg(p,.36,.56), g=eio(seg(p,.58,.65)), v=eo(seg(p,.6,.66)), w3=eio(seg(p,.68,.8));
+    var wp=wandAt(u);
+    tiles.forEach(function(el,i){
+      // step 1: quick springy fly-in
+      var a=back(seg(p,.02+i*.015,.12+i*.015));
+      var sx=-420,sy=-40+i*90,sr=-30+i*14, fx=210+(i-2)*16,fy=120+(i-2)*6,fr=(i-2)*6+Math.sin(t/900+i)*1.2;
+      // step 2: spread into a row (floor plan dissolves)
+      var r=eio(seg(p,.27+i*.01,.35+i*.01));
+      var x,y,rot,k=1,op=a>0?1:0;
+      if(i<4){x=L(L(sx,fx,a),ROWX[i],r);y=L(L(sy,fy,a),ROWY,r);rot=L(L(sr,fr,a),0,r);
+        // wand touch -> becomes video
+        var c=(ROWX[i]+60+30)/600, m=seg(u,c-.03,c+.05);
+        el.querySelector('.hw-flash').style.opacity=Math.sin(Math.PI*m)*.95;
+        el.querySelector('.vui').style.opacity=m;
+        el.querySelector('.bar i').style.width=(m*((t/40+i*30)%100))+'%';
+        var scn=el.querySelector('.scn');scn.style.filter='saturate('+L(.15,1.15,m)+') brightness('+L(1.08,1,m)+')';
+        scn.style.transform='translateX('+(-m*(14+14*Math.sin(t/1300+i)))+'%) scale('+(1+m*.06)+')';
+        scn.querySelector('.sun').setAttribute('transform','translate(0,'+(m*6*Math.sin(t/700+i))+')');
+        el.style.boxShadow=m>0&&m<1?'0 0 0 3px rgba(255,220,124,'+Math.sin(Math.PI*m)+'),0 12px 26px -10px rgba(26,26,26,.35)':'';
+        // merge into one film
+        x=L(x,270-60,g);y=L(y,145-40,g);k=L(1,2.6,g);op*=1-seg(p,.61,.65);
+        x+=(1-k)*60; y+=(1-k)*40; // keep centre while scaling from top-left
+        for(var b=0;b<6;b++){var bp=bursts[i*6+b],ang=b/6*Math.PI*2+i,rad=10+46*eo(m);bp.style.transform='translate('+(ROWX[i]+60+Math.cos(ang)*rad-6)+'px,'+(ROWY+40+Math.sin(ang)*rad*.8-6)+'px) scale('+(1-m*.4)+') rotate('+(m*180)+'deg)';bp.style.opacity=Math.sin(Math.PI*m)}
+      } else {x=L(sx,fx,a);y=L(sy,fy,a);rot=L(sr,fr,a);var dz=eo(seg(p,.28,.36));k=1-dz*.6;x+=dz*20;y-=dz*30;op*=1-dz}
+      el.style.transform='translate('+x+'px,'+y+'px) rotate('+rot+'deg) scale('+k+')';el.style.opacity=op;el.style.zIndex=i;
+    });
+    var up=back(seg(p,.15,.2))*(1-seg(p,.26,.3));$('hwUp').style.cssText='left:330px;top:96px;opacity:'+cl(up)+';transform:scale('+(.6+.4*up)+')';
+    // wand + sparkle trail
+    var wo=seg(p,.33,.37)*(1-seg(p,.56,.6)),W=$('hwWand');
+    W.style.opacity=wo;W.style.transform='translate('+wp.x+'px,'+(wp.y-7)+'px) rotate('+(-28+10*Math.sin(t/220))+'deg)';
+    parts.forEach(function(e,j){var q=wandAt(cl(u-j*.012));var jit=Math.sin(t/150+j*2)*6;var fall=j*2.2;e.style.transform='translate('+(q.x-6+jit)+'px,'+(q.y-6+fall)+'px) scale('+(1-j/18)+') rotate('+(t/6+j*30)+'deg)';e.style.opacity=wo*(u>0&&u<1?1-j/16:0)});
+    var mg=back(seg(p,.35,.39))*(1-seg(p,.56,.6));$('hwMagic').style.cssText='left:196px;top:26px;opacity:'+cl(mg)+';transform:scale('+(.6+.4*mg)+')';
+    // one film
+    var V=$('hwViewer');V.style.opacity=v;
+    box(V,L(L(160,90,v),14,w3),L(L(85,40,v),84,w3),L(L(220,360,v),300,w3),L(L(120,210,v),170,w3));
+    $('hwVScn').style.transform='translateX('+(-14-12*Math.sin(t/1800))+'%) scale('+(1.06+.04*Math.sin(t/1500))+')';
+    $('hwVFlash').style.opacity=(1-seg(p,.6,.66))*v;
+    $('hwReady').style.opacity=seg(p,.64,.67)*(1-w3);
+    var pl=back(seg(p,.64,.68));$('hwPlay').style.opacity=cl(pl);$('hwPlay').style.transform='scale('+(.4+.6*cl(pl))+')';
+    // STEP 3 (unchanged)
+    var C=$('hwChrome');C.style.opacity=w3;box(C,14,60,300,24);
+    var Ls=$('hwLines');Ls.style.opacity=eo(seg(p,.76,.82));box(Ls,14,268,300,50);
+    var pu=back(seg(p,.74,.86)),P=$('hwPhone');P.style.left='372px';P.style.top=L(470,110,pu)+'px';P.style.opacity=pu>0?1:0;P.style.transform='rotate('+L(12,-4,cl(pu))+'deg)';
+    $('hwPScn').style.transform='translateY('+(-8-8*Math.sin(t/1400))+'%)';
+    var hv=seg(p,.84,.9);
+    hearts.forEach(function(h,i){var cyc=((t/1700)+i/hearts.length)%1;h.style.left=(420+Math.sin(cyc*6+i)*22+(i-3)*8)+'px';h.style.top=(250-cyc*170)+'px';h.style.opacity=hv*Math.sin(Math.PI*cyc);h.style.transform='scale('+(.6+cyc*.7)+')'});
+    $('hwCount').textContent=Math.round(12480*eo(seg(p,.84,.98))).toLocaleString();
+    var vw=back(seg(p,.84,.9));$('hwViews').style.cssText='left:250px;top:330px;opacity:'+cl(vw)+';transform:scale('+(.5+.5*vw)+')';
+    var lv=back(seg(p,.9,.96));$('hwLive').style.cssText='left:386px;top:386px;opacity:'+cl(lv)+';transform:scale('+(.5+.5*lv)+') rotate(-3deg)';
+    var sk=seg(p,.9,.95);
+    sparks.forEach(function(s,i){var ang=i/sparks.length*Math.PI*2,rad=100+18*Math.sin(t/500+i),tw=.5+.5*Math.sin(t/260+i*1.7);s.style.transform='translate('+(430+Math.cos(ang)*rad*1.1)+'px,'+(232+Math.sin(ang)*rad*1.25)+'px) scale('+(sk*(.8+tw*.8))+') rotate('+(t/20+i*40)+'deg)';s.style.opacity=sk*tw});
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+  var auto=null;
+  window.hwAuto=function(){cancelAnimationFrame(auto);sc.scrollTop=0;var t0=performance.now(),D=11000;function step(n){var k=cl((n-t0)/D);sc.scrollTop=k*(sc.scrollHeight-sc.clientHeight);if(k<1)auto=requestAnimationFrame(step)}auto=requestAnimationFrame(step)};
+  window.hwReset=function(){cancelAnimationFrame(auto);sc.scrollTop=0};
+  function fit(){var o=$('hwOuter'),f=$('hwFit');var k=Math.min(1,o.clientWidth/900);f.style.transform='scale('+k+')';o.style.height=(520*k)+'px'}
+  window.addEventListener('resize',fit);fit();
+})();
+</script>
