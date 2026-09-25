@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useLayoutEffect, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { useAnimate, useInView, useReducedMotion } from "framer-motion"
 import { EASE_GLIDE, EASE_IN_OUT, EASE_OUT } from "@/lib/motion"
 import { SOCIAL_PHONE_VIDEO } from "@/lib/projects"
@@ -80,43 +80,81 @@ export function SocialPhone() {
   }, [reduce])
 
   // Wide idle pose: phone centred under the title (its final home is the right column).
+  // When the state jumps straight to "final" (repeat session, reduced motion) without ever
+  // running the "playing" animation, the centring transform must be cleared explicitly —
+  // otherwise the phone stays translated left of its final column position.
   useLayoutEffect(() => {
-    if (!wide || state !== "idle") return
+    if (!wide) return
+    const glide = scope.current?.querySelector<HTMLElement>("[data-glide]")
+    if (!glide) return
+    if (state === "final") {
+      glide.style.transform = ""
+      return
+    }
+    if (state !== "idle") return
     const place = () => {
       const stage = scope.current?.querySelector<HTMLElement>("[data-stage]")
-      const glide = scope.current?.querySelector<HTMLElement>("[data-glide]")
-      if (stage && glide) glide.style.transform = `translateX(${-stage.clientWidth * 0.25}px)`
+      if (stage) glide.style.transform = `translateX(${-stage.clientWidth * 0.25}px)`
     }
     place()
     window.addEventListener("resize", place)
     return () => window.removeEventListener("resize", place)
   }, [wide, state, scope])
 
+  // Unmount guard. This is a real-unmount-only ref (set in its own empty-deps effect below),
+  // not a value tied to this effect's own cleanup — the effect below intentionally re-runs when
+  // `state` flips idle -> playing (via the setState call inside it), and that re-run must NOT be
+  // treated as a cancellation of the sequence it just kicked off.
+  const unmountedRef = useRef(false)
+  useEffect(() => {
+    return () => {
+      unmountedRef.current = true
+    }
+  }, [])
+
   useEffect(() => {
     if (!inView || state !== "idle" || wide === null) return
     setState("playing")
     const run = async () => {
-      await Promise.all([
-        animate("[data-title]", { opacity: [0, 1], y: [18, 0] }, { duration: 0.6, ease: EASE_OUT }),
-        animate("[data-rise]", { opacity: [0, 1], y: [30, 0] }, { duration: 0.7, delay: 0.15, ease: EASE_OUT }),
-      ])
-      if (wide) {
-        const stage = scope.current.querySelector<HTMLElement>("[data-stage]")!
-        const shift = stage.clientWidth * 0.25
-        // Hold 1s, then glide right while the text slides out from behind the phone.
-        animate("[data-text]", { opacity: [0, 1], x: [300, 0], scale: [0.96, 1], filter: ["blur(6px)", "blur(0px)"] }, { duration: 1.25, delay: 1.08, ease: EASE_OUT })
-        await animate("[data-glide]", { x: [-shift, 0] }, { duration: 1.1, delay: 1, ease: EASE_GLIDE })
-        await animate("[data-phone]", { rotate: [0, 90] }, { duration: 0.9, delay: 0.3, ease: EASE_IN_OUT })
-      } else {
-        const turned = PHONE.narrow.w + 24
+      try {
         await Promise.all([
-          animate("[data-phone]", { rotate: [0, 90] }, { duration: 0.9, delay: 1, ease: EASE_IN_OUT }),
-          animate("[data-phone-wrap]", { height: [PHONE.narrow.h + 24, turned] }, { duration: 0.9, delay: 1, ease: EASE_IN_OUT }),
+          animate("[data-title]", { opacity: [0, 1], y: [18, 0] }, { duration: 0.6, ease: EASE_OUT }),
+          animate("[data-rise]", { opacity: [0, 1], y: [30, 0] }, { duration: 0.7, delay: 0.15, ease: EASE_OUT }),
         ])
-        await animate("[data-text]", { opacity: [0, 1], y: [16, 0] }, { duration: 0.6, ease: EASE_OUT })
+        if (unmountedRef.current) return
+        if (wide) {
+          const stage = scope.current?.querySelector<HTMLElement>("[data-stage]")
+          if (!stage) return
+          const shift = stage.clientWidth * 0.25
+          // Hold 1s, then glide right while the text slides out from behind the phone.
+          // Fire-and-forget: not awaited (it overlaps the glide), but must not surface as an
+          // unhandled rejection if it's interrupted by an unmount.
+          void (async () => {
+            try {
+              await animate("[data-text]", { opacity: [0, 1], x: [300, 0], scale: [0.96, 1], filter: ["blur(6px)", "blur(0px)"] }, { duration: 1.25, delay: 1.08, ease: EASE_OUT })
+            } catch {
+              // Interrupted (e.g. unmount) — nothing to do.
+            }
+          })()
+          await animate("[data-glide]", { x: [-shift, 0] }, { duration: 1.1, delay: 1, ease: EASE_GLIDE })
+          if (unmountedRef.current) return
+          await animate("[data-phone]", { rotate: [0, 90] }, { duration: 0.9, delay: 0.3, ease: EASE_IN_OUT })
+        } else {
+          const turned = PHONE.narrow.w + 24
+          await Promise.all([
+            animate("[data-phone]", { rotate: [0, 90] }, { duration: 0.9, delay: 1, ease: EASE_IN_OUT }),
+            animate("[data-phone-wrap]", { height: [PHONE.narrow.h + 24, turned] }, { duration: 0.9, delay: 1, ease: EASE_IN_OUT }),
+          ])
+          if (unmountedRef.current) return
+          await animate("[data-text]", { opacity: [0, 1], y: [16, 0] }, { duration: 0.6, ease: EASE_OUT })
+        }
+        if (unmountedRef.current) return
+        setSessionFlag(SOCIAL_PLAYED_COOKIE)
+        setState("final")
+      } catch {
+        // An animation was interrupted (e.g. the component unmounted mid-sequence). There's
+        // nothing to recover — the cookie/final state are only ever set on a completed run.
       }
-      setSessionFlag(SOCIAL_PLAYED_COOKIE)
-      setState("final")
     }
     run()
     // eslint-disable-next-line react-hooks/exhaustive-deps
