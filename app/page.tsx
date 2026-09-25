@@ -1,7 +1,7 @@
 import { Header } from "@/components/site/header"
 import { Hero } from "@/components/home/hero"
 import { RecentWorkCarousel } from "@/components/home/recent-work-carousel"
-import { HowItWorks } from "@/components/landing/how-it-works"
+import { HowItWorks } from "@/components/home/how-it-works/how-it-works"
 import { BeforeAfter } from "@/components/landing/before-after"
 import { SocialMediaReady } from "@/components/landing/social-media-ready"
 import { WhyEvince } from "@/components/landing/why-evince"
