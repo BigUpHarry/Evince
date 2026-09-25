@@ -184,3 +184,11 @@
 
 /* ---------- Vimeo: crop letterboxing, player chrome is ours ---------- */
 .vimeo-fill iframe { position: absolute; inset: 0; width: 100%; height: 100%; transform: scale(1.35); transform-origin: center; pointer-events: none; }
+
+/* ---------- Social phone (spec §5.4b) ---------- */
+/* Hidden until animated; motion's inline opacity overrides these once each animation starts. */
+[data-social-state="idle"] :is([data-title], [data-rise], [data-text]),
+[data-social-state="playing"] :is([data-title], [data-rise], [data-text]) { opacity: 0; }
+[data-social-state="final"] [data-phone] { transform: rotate(90deg); }
+[data-social-state="final"] [data-phone-wrap] { height: var(--turned-h); }
+.phone-video { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); object-fit: cover; }
