@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { NAV_LINKS, type NavLink } from "@/lib/site-nav"
 import { EASE_OUT } from "@/lib/motion"
@@ -20,6 +20,7 @@ export function Header() {
   const pathname = usePathname()
   const scrollTo = useScrollTo()
   const active = useActiveSection(SECTION_IDS)
+  const reduce = useReducedMotion()
 
   function handleNav(e: React.MouseEvent, link: NavLink) {
     setOpen(false)
@@ -53,12 +54,15 @@ export function Header() {
               )}
             >
               {link.label}
-              {isActive(link) && (
-                <motion.span
-                  layoutId="nav-dot"
-                  className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary"
-                />
-              )}
+              {isActive(link) &&
+                (reduce ? (
+                  <span className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary" />
+                ) : (
+                  <motion.span
+                    layoutId="nav-dot"
+                    className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary"
+                  />
+                ))}
             </Link>
           ))}
           <PrimaryCta />
@@ -78,19 +82,19 @@ export function Header() {
         {open && (
           <motion.nav
             aria-label="Mobile"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.35, ease: EASE_OUT }}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            animate={reduce ? { opacity: 1 } : { opacity: 1, height: "auto" }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.35, ease: EASE_OUT }}
             className="overflow-hidden border-t border-border bg-card md:hidden"
           >
             <div className="flex flex-col gap-4 px-6 py-5">
               {NAV_LINKS.map((link, i) => (
                 <motion.div
                   key={link.href}
-                  initial={{ opacity: 0, y: -8 }}
+                  initial={reduce ? false : { opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.05 * i, ease: EASE_OUT }}
+                  transition={reduce ? { duration: 0 } : { delay: 0.05 * i, ease: EASE_OUT }}
                 >
                   <Link
                     href={link.href}
