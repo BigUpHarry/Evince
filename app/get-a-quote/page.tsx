@@ -1,8 +1,8 @@
 import { Metadata } from "next"
 import Link from "next/link"
 
-import { Header } from "@/components/landing/header"
-import { Footer } from "@/components/landing/footer"
+import { Header } from "@/components/site/header"
+import { Footer } from "@/components/site/footer"
 import { QuoteRequestForm } from "@/components/landing/quote-request-form"
 
 export const metadata: Metadata = {

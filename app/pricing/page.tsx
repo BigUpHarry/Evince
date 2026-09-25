@@ -1,6 +1,6 @@
 import { Metadata } from "next"
-import { Header } from "@/components/landing/header"
-import { Footer } from "@/components/landing/footer"
+import { Header } from "@/components/site/header"
+import { Footer } from "@/components/site/footer"
 import { PricingHero } from "@/components/landing/pricing-hero"
 import { PricingIntro } from "@/components/landing/pricing-intro"
 import { AgentPlansSection } from "@/components/landing/agent-plans-section"
