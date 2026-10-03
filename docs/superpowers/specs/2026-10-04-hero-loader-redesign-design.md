@@ -74,6 +74,7 @@ The `<noscript>` style that hides `.site-loader` stays as it is.
 - One absolutely positioned layer between the image and the content.
 - **≥768px:** `linear-gradient(90deg, rgba(26,26,26,.62) 0%, rgba(26,26,26,.42) 30%, rgba(26,26,26,.08) 58%, rgba(26,26,26,0) 72%)`.
 - **<768px:** the copy sits low on the screen (§4.3), so the scrim becomes `linear-gradient(0deg, rgba(26,26,26,.72) 0%, rgba(26,26,26,.45) 38%, rgba(26,26,26,0) 65%)`.
+- **All widths:** a faint top band, `linear-gradient(180deg, rgba(26,26,26,.4) 0, transparent 140px)`, sits on top of the scrim above, so the transparent header's white links stay legible over the light sky (§5).
 - The photo itself is not filtered. The old cream scrim gradient is removed.
 
 ### 4.3 Content
@@ -94,7 +95,7 @@ The `<noscript>` style that hides `.site-loader` stays as it is.
 ### 4.4 Motion
 
 - **Image settle:** the hero image starts at scale 1.06 (on top of the parallax wrapper) and animates to 1.0 over 1.4s with `EASE_OUT`, starting at the loader's focus-pull start (2.2s after navigation start).
-  - The hero schedules this itself, timed from navigation start (`performance.now()`), the same way the loader times its gust today.
+  - It starts on a "focusing" signal the loader sends (`markFocusing()` / `useFocusing()`, alongside `markRevealed()` / `useRevealed()`), so the two stay in sync.
   - On client-side navigations back to `/` (no loader), the image renders at 1.0 with no settle.
   - Under reduced motion, the image always renders at 1.0.
 - **Content entrance:** unchanged. Eyebrow → H1 → description → button → cue, rising 22px, 0.8s with `EASE_OUT`, 0.1s stagger, started by `useRevealed()`.
