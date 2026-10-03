@@ -1,9 +1,28 @@
 # Evince Website Remodel: Handoff
 
 **Last updated:** 3 October 2026
-**Moved from:** the desktop PC to a laptop, with the project on an external hard drive
 
-This document is the full context for continuing the evincevideos.co.nz remodel on a new machine. Claude's per-folder memory does **not** move with the folder, so this file and the docs it links to are the source of truth.
+This document is the full context for continuing the evincevideos.co.nz remodel in a new Claude session, on this PC or any other machine. Claude's per-folder memory does **not** carry between sessions reliably, so this file and the docs it links to are the source of truth.
+
+---
+
+## 0. Current status (read this first)
+
+- **Machine:** work continues on the **desktop PC** (`DESKTOP-E38R3GU`) in the original folder. The laptop move was paused; §2–4 still apply if you move later.
+- **Branch:** `remodel/home-page`, **pushed to GitHub** and in sync with `origin`. Latest commit is `d490259` (handoff docs).
+  - The home-page phase is fully built, reviewed and verified.
+  - It is **not merged to `main`**, so the live site is unchanged.
+  - No pull request has been opened.
+- **Setup:** dependencies are installed (`node_modules` present), the tree is clean, and `pnpm test` gives 54/54 passing.
+- **Next session's purpose:** the owner has a list of **changes they want to the site**, to work through one by one while viewing the site live on localhost.
+- **Local preview:** `.claude/launch.json` defines `evince-dev`, which runs `pnpm dev --port 3100`. Start it with Claude's preview tool and view at **http://localhost:3100**.
+  - The owner can also run `pnpm dev` themselves (port 3000).
+  - Don't run `pnpm build` or `pnpm test:e2e` while the dev server runs; they share `.next/` and kill it.
+- **Working rules for changes:**
+  - Keep committing on `remodel/home-page`, one focused commit per change.
+  - Keep the Global Constraints in the plan (palette, fonts, "Get a Quote" → `/get-a-quote`, reduced motion, pnpm 9).
+  - Re-run `pnpm typecheck` and `pnpm test` before committing.
+  - Don't push, merge, or submit the live quote form without asking.
 
 ---
 
