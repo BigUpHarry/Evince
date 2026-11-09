@@ -13,15 +13,22 @@ export function VimeoPlayer({
   poster,
   title,
   controls = true,
+  autoplay,
+  focusOnMount = false,
   className,
 }: {
   vimeoId: string
   poster: string
   title: string
   controls?: boolean
+  /** Overrides the reduced-motion default: true when the visitor pressed play themselves. */
+  autoplay?: boolean
+  /** Moves keyboard focus to the play/pause control, so it isn't lost when this replaces a button. */
+  focusOnMount?: boolean
   className?: string
 }) {
   const hostRef = useRef<HTMLDivElement>(null)
+  const playButtonRef = useRef<HTMLButtonElement>(null)
   const playerRef = useRef<Player | null>(null)
   const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(true)
@@ -34,7 +41,7 @@ export function VimeoPlayer({
     setMuted(true)
     const player = new Player(host, {
       id: Number(vimeoId),
-      autoplay: !reduce,
+      autoplay: autoplay ?? !reduce,
       muted: true,
       loop: true,
       controls: false,
@@ -51,7 +58,11 @@ export function VimeoPlayer({
       playerRef.current = null
       player.destroy().catch(() => {})
     }
-  }, [vimeoId, reduce])
+  }, [vimeoId, reduce, autoplay])
+
+  useEffect(() => {
+    if (focusOnMount) playButtonRef.current?.focus()
+  }, [focusOnMount])
 
   async function toggleSound() {
     const player = playerRef.current
@@ -82,6 +93,7 @@ export function VimeoPlayer({
       {controls && (
         <div className="absolute top-4 right-4 z-10 flex gap-2">
           <button
+            ref={playButtonRef}
             type="button"
             onClick={togglePlay}
             aria-label={playing ? "Pause video" : "Play video"}

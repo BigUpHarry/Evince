@@ -35,7 +35,7 @@ export default function AgentsPage() {
           title="A listing film from the photos you already have."
           sub="A landscape film and a vertical reel for Instagram and TikTok. Live in 48 hours. No shoot, and nothing extra for you to organise."
           ctaLabel="Get my first film"
-          ctaHref="/agents#order"
+          ctaSectionId="order"
           note="Pay when it's delivered. No contract, no minimum."
         />
         <Section className="pt-0 md:pt-0">

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const QUESTIONS = [
   {
     q: "Will agents know it's Evince?",
-    a: "No. Films carry your branding only, they're hosted on a neutral web address, and we never contact your agents.",
+    a: "No. Films carry your branding only, and we never contact your agents.",
   },
   {
     q: "Whose photos are they?",
@@ -44,7 +44,7 @@ export default function PhotographersPage() {
           title="Add video to every shoot. Without filming it."
           sub="We turn your delivered gallery into a listing film and vertical reel in your branding, in 48 hours. You sell it to your agents. We make it."
           ctaLabel="Get my free film"
-          ctaHref="/photographers#order"
+          ctaSectionId="order"
           note="1 free film from a recent shoot. For photography businesses. No contract, no minimum."
         />
         <Section className="pt-0 md:pt-0">

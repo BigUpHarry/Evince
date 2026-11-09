@@ -194,3 +194,58 @@ test("terms and privacy cover the new offer", async ({ page }) => {
   await expect(page.locator("main")).toContainText("overseas")
   await expect(page.locator("main")).toContainText("90 days after delivery")
 })
+
+// Final review fixes
+
+test("landing on another page then going Home plays no loader", async ({ page }) => {
+  await page.goto("/agents")
+  await expect(page.locator("h1")).toBeVisible()
+  await page.getByRole("banner").getByRole("link", { name: "Evince" }).click()
+  await expect(page).toHaveURL(/\/$/)
+  expect(await page.locator("[data-loader]").count()).toBe(0)
+  await expect(page.locator("h1")).toHaveCSS("opacity", "1")
+
+  await page.goto("/about")
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Pick your path" }).click()
+  await expect(page).toHaveURL(/\/#doors$/)
+  expect(await page.locator("[data-loader]").count()).toBe(0)
+})
+
+test("hero button keeps the tier from an outreach link", async ({ page }) => {
+  await page.goto("/agents?tier=campaign-pack")
+  await expect(page.getByText("You picked: Campaign Pack, $549.")).toBeVisible()
+  await page.locator("main").getByRole("link", { name: "Get my first film" }).first().click()
+  await expect(page.locator("#order")).toBeInViewport()
+  await expect(page).toHaveURL(/tier=campaign-pack/)
+  await expect(page.getByText("You picked: Campaign Pack, $549.")).toBeVisible()
+})
+
+test("pressing play starts the film once and keeps keyboard focus", async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: "reduce" })
+  const page = await context.newPage()
+  await page.goto("/agents")
+  await page.getByRole("button", { name: "Play Modern Family Residence" }).click()
+  await expect(page.locator('iframe[src*="vimeo"]')).toHaveAttribute("src", /autoplay=1/)
+  await expect(page.locator(":focus")).toHaveAttribute("aria-label", /video/)
+  await context.close()
+})
+
+test("forms can't be sent before the page is ready", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false })
+  const page = await context.newPage()
+  await page.goto("/agents")
+  await expect(page.getByRole("button", { name: "Send my listing" })).toBeDisabled()
+  await page.goto("/photographers")
+  await expect(page.getByRole("button", { name: "Send my gallery" })).toBeDisabled()
+  await context.close()
+})
+
+test("staging image lets phones scroll the page", async ({ page }) => {
+  await page.goto("/agents")
+  await expect(page.locator(".cursor-ew-resize").first()).toHaveCSS("touch-action", "pan-y")
+})
+
+test("photographers page makes no claim about hosting before homefilm.nz exists", async ({ page }) => {
+  await page.goto("/photographers")
+  await expect(page.locator("main")).not.toContainText("neutral web address")
+})

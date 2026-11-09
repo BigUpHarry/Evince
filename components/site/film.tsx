@@ -15,7 +15,7 @@ export function ClickToPlayFilm({ project, className }: { project: Project; clas
     <figure className={cn("w-full", className)}>
       <div className="relative aspect-video overflow-hidden rounded-2xl bg-foreground/5 shadow-[0_24px_60px_-30px_rgba(26,26,26,.45)]">
         {started ? (
-          <VimeoPlayer vimeoId={project.vimeoId} poster={project.poster} title={project.title} />
+          <VimeoPlayer vimeoId={project.vimeoId} poster={project.poster} title={project.title} autoplay focusOnMount />
         ) : (
           <button
             type="button"

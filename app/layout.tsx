@@ -3,6 +3,7 @@ import { DM_Sans, DM_Serif_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { GrainOverlay } from '@/components/site/grain-overlay'
 import { SmoothScroll } from '@/components/site/smooth-scroll'
+import { RevealOffHome } from '@/components/site/loader/reveal-off-home'
 import './globals.css'
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" })
@@ -34,6 +35,7 @@ export default function RootLayout({
         </noscript>
         <SmoothScroll>
           {children}
+          <RevealOffHome />
         </SmoothScroll>
         <GrainOverlay />
         <Analytics />

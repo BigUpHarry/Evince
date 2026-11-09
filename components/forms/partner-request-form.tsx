@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Loader2 } from "lucide-react"
@@ -27,6 +27,9 @@ const FIELDS: { name: Exclude<keyof PartnerRequestValues, "botcheck">; label: st
 export function PartnerRequestForm() {
   const [status, setStatus] = useState<LeadStatus>("idle")
   const [error, setError] = useState<string | null>(null)
+  // Disabled until hydrated: a native submit before then would put the visitor's details in the URL.
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
   const form = useForm<PartnerRequestValues>({
     resolver: zodResolver(partnerRequestSchema),
     defaultValues: PARTNER_REQUEST_DEFAULTS,
@@ -79,7 +82,7 @@ export function PartnerRequestForm() {
 
         <LeadFormStatus status={status} error={error} successText="" />
 
-        <Button type="submit" disabled={status === "submitting"} className="h-auto w-full rounded-xl py-4 text-lg font-semibold">
+        <Button type="submit" disabled={!ready || status === "submitting"} className="h-auto w-full rounded-xl py-4 text-lg font-semibold">
           {status === "submitting" ? <Loader2 className="animate-spin" aria-label="Sending" /> : "Send my gallery"}
         </Button>
         <p className="text-center text-sm text-muted-foreground">

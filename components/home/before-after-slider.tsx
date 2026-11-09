@@ -33,7 +33,7 @@ export function BeforeAfterSlider({
   return (
     <div
       ref={ref}
-      className={cn("relative h-full w-full touch-none select-none overflow-hidden", !locked && "cursor-ew-resize")}
+      className={cn("relative h-full w-full touch-pan-y select-none overflow-hidden", !locked && "cursor-ew-resize")}
       onPointerDown={(e) => {
         if (locked) return
         setDragging(true)
