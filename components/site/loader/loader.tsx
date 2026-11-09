@@ -11,11 +11,13 @@ import { markRevealed } from "./use-revealed"
 type Phase = "loading" | "gust" | "fade" | "done"
 
 /**
- * Plays on every full document load (first visit and reload). It lives in the root layout,
- * so client-side navigation never remounts it, and it never replays there.
+ * Plays on full loads of Home (first visit and reload). It never replays on client navigation
+ * back to Home: once the page has been revealed, it starts in its final state.
  */
 export function Loader() {
-  const [phase, setPhase] = useState<Phase>("loading")
+  const [phase, setPhase] = useState<Phase>(() =>
+    typeof document !== "undefined" && document.documentElement.dataset.revealed === "true" ? "done" : "loading",
+  )
   const overlayRef = useRef<HTMLDivElement>(null)
   const revealedRef = useRef(false)
   const reduce = useReducedMotion()
@@ -36,7 +38,12 @@ export function Loader() {
   }, [phase, lenis])
 
   // CSS animations started at first paint; start the gust 2s after navigation start.
+  // Effects can re-run when Next shows a kept-alive Home again; never replay once revealed.
   useEffect(() => {
+    if (document.documentElement.dataset.revealed === "true") {
+      setPhase("done")
+      return
+    }
     const wait = Math.max(0, GUST_START_S * 1000 - performance.now())
     const id = window.setTimeout(() => {
       if (reduceRef.current) {

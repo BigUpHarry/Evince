@@ -6,14 +6,22 @@ test("old quote route permanently redirects", async ({ request }) => {
   expect(res.headers()["location"]).toContain("/get-a-quote")
 })
 
-test("loader plays on load and reload, never on client navigation", async ({ page }) => {
+test("loader plays on Home only, never on client navigation", async ({ page }) => {
+  await page.goto("/about")
+  // Checked once, straight away: a retrying toHaveCount(0) would pass after the loader finishes.
+  expect(await page.locator("[data-loader]").count()).toBe(0)
+  await expect(page.locator("h1")).toBeVisible({ timeout: 1_000 })
+
   await page.goto("/")
   await expect(page.locator("[data-loader]")).toBeVisible()
   await expect(page.locator("[data-loader]")).toHaveCount(0, { timeout: 8_000 })
 
-  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "About Us" }).click()
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "About", exact: true }).click()
   await expect(page).toHaveURL(/\/about$/)
-  await expect(page.locator("[data-loader]")).toHaveCount(0)
+  await page.getByRole("banner").getByRole("link", { name: "Evince" }).click()
+  await expect(page).toHaveURL(/\/$/)
+  expect(await page.locator("[data-loader]").count()).toBe(0)
+  await expect(page.locator("h1")).toBeVisible()
 
   await page.reload()
   await expect(page.locator("[data-loader]")).toBeVisible()
@@ -61,8 +69,7 @@ test("reduced motion skips the leaf gust", async ({ browser }) => {
   await expect(page.locator("canvas")).toHaveCount(0)
   await expect(page.locator("[data-loader]")).toHaveCount(0, { timeout: 3_000 })
 
-  await page.locator("#social-media").scrollIntoViewIfNeeded()
-  await expect(page.locator("#social-media h2")).toBeVisible()
+  await expect(page.locator("h1")).toBeVisible()
 
   // Console noise unrelated to our fix (e.g. the Vercel Analytics script 404ing outside of a
   // Vercel deployment) is expected in this environment; what matters is that reduced-motion

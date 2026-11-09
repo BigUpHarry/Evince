@@ -10,11 +10,11 @@ export function markRevealed() {
   window.dispatchEvent(new Event(REVEAL_EVENT))
 }
 
-/** True once the loader has revealed the page (and immediately on later client navigations). */
+/** True once the loader has revealed the page, immediately on later client navigations, and on pages without a loader. */
 export function useRevealed() {
   const [revealed, setRevealed] = useState(false)
   useEffect(() => {
-    if (document.documentElement.dataset.revealed === "true") {
+    if (document.documentElement.dataset.revealed === "true" || !document.querySelector("[data-loader]")) {
       setRevealed(true)
       return
     }
