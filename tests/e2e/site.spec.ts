@@ -7,7 +7,7 @@ test("old quote route permanently redirects", async ({ request }) => {
 })
 
 test("loader plays on Home only, never on client navigation", async ({ page }) => {
-  await page.goto("/about")
+  await page.goto("/agents")
   // Checked once, straight away: a retrying toHaveCount(0) would pass after the loader finishes.
   expect(await page.locator("[data-loader]").count()).toBe(0)
   await expect(page.locator("h1")).toBeVisible({ timeout: 1_000 })
@@ -94,4 +94,42 @@ test("home says what we are and splits visitors", async ({ page }) => {
 
   await expect(page.getByRole("link", { name: "Meet the founders" })).toHaveAttribute("href", "/about")
   await expect(page.getByRole("heading", { name: "Ready to start?" })).toBeVisible()
+})
+
+test("agents page shows prices and takes an order", async ({ page }) => {
+  await page.goto("/agents")
+  expect(await page.locator("[data-loader]").count()).toBe(0)
+  await expect(page.locator("h1")).toHaveText("A listing film from the photos you already have.")
+
+  const main = page.locator("main")
+  for (const price of ["$249", "$349", "$549"]) await expect(main.getByText(price, { exact: true })).toBeVisible()
+  await expect(page.locator("#pricing").getByText("Recommended")).toBeVisible()
+  await expect(main).not.toContainText(/most popular/i)
+  await expect(main.getByText("Prices include GST.")).toBeVisible()
+  await expect(main).not.toContainText(/\bfree\b/i)
+  await expect(main.getByText("Virtually staged", { exact: true })).toBeVisible()
+
+  await page.locator('[data-tier="staged-film"]').getByRole("link", { name: "Get my first film" }).click()
+  await expect(page).toHaveURL(/tier=staged-film/)
+  await expect(page.locator("#order")).toBeInViewport()
+  await expect(page.getByText("You picked: Staged Film, $349.")).toBeVisible()
+
+  await page.getByRole("button", { name: "Send my listing" }).click()
+  for (const msg of ["Enter your name", "Enter a phone number or email", "Paste the listing or gallery link"]) {
+    await expect(page.locator("#order").getByText(msg)).toBeVisible()
+  }
+  await expect(page.locator('#order a[href="tel:+64275057536"]')).toHaveCount(1)
+})
+
+test("agents order link from outreach keeps the tier", async ({ page }) => {
+  const errors: string[] = []
+  page.on("pageerror", (e) => errors.push(e.message))
+  await page.goto("/agents?tier=campaign-pack#order")
+  await expect(page.getByText("You picked: Campaign Pack, $549.")).toBeVisible()
+  await expect(page.locator("#order")).toBeInViewport()
+
+  await page.goto("/agents?tier=bogus")
+  await expect(page.locator("h1")).toBeVisible()
+  await expect(page.getByText("You picked")).toHaveCount(0)
+  expect(errors).toEqual([])
 })

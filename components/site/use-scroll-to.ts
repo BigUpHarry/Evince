@@ -10,10 +10,11 @@ export function useScrollTo() {
     (id: string) => {
       const el = document.getElementById(id)
       if (!el) return
+      // Target from the real window.scrollY: Lenis's own position can lag a native scroll by a frame.
+      const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET
       if (lenis) {
-        lenis.scrollTo(el, { offset: -HEADER_OFFSET })
+        lenis.scrollTo(top)
       } else {
-        const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
         window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" })
       }
