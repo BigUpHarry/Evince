@@ -12,7 +12,7 @@ export function ComingSoon({ eyebrow, title, body }: { eyebrow: string; title: s
           <h1 className="font-serif text-4xl text-balance md:text-6xl">{title}</h1>
           <p className="mx-auto mt-5 max-w-xl leading-relaxed text-muted-foreground">{body}</p>
           <div className="mt-10">
-            <PrimaryCta size="lg" />
+            <PrimaryCta size="lg" label="Pick your path" href="/#doors" />
           </div>
         </div>
       </main>

@@ -46,7 +46,7 @@ export function Hero() {
           Cinematic property videos crafted from your listing photos. Let buyers feel the space before they step inside.
         </motion.p>
         <motion.div {...anim} custom={3} className="mt-10">
-          <PrimaryCta size="lg" />
+          <PrimaryCta size="lg" label="Pick your path" href="/#doors" />
         </motion.div>
       </div>
 

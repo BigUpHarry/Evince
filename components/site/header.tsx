@@ -5,33 +5,29 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { Menu, X } from "lucide-react"
-import { NAV_LINKS, type NavLink } from "@/lib/site-nav"
+import { NAV_LINKS, navCtaFor, pathOf, type NavLink } from "@/lib/site-nav"
 import { EASE_OUT } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 import { LogoMark } from "./logo"
 import { PrimaryCta } from "./buttons"
 import { useScrollTo } from "./use-scroll-to"
-import { useActiveSection } from "./use-active-section"
-
-const SECTION_IDS = NAV_LINKS.flatMap((l) => (l.sectionId ? [l.sectionId] : []))
 
 export function Header() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const scrollTo = useScrollTo()
-  const active = useActiveSection(SECTION_IDS)
   const reduce = useReducedMotion()
+  const cta = navCtaFor(pathname)
 
   function handleNav(e: React.MouseEvent, link: NavLink) {
     setOpen(false)
-    if (link.sectionId && pathname === "/") {
+    if (link.sectionId && pathname === pathOf(link.href)) {
       e.preventDefault()
       scrollTo(link.sectionId)
     }
   }
 
-  const isActive = (link: NavLink) =>
-    link.sectionId ? pathname === "/" && active === link.sectionId : pathname === link.href
+  const isActive = (link: NavLink) => pathname === link.href
 
   return (
     <header className="fixed z-50 w-full bg-card/80 shadow-sm backdrop-blur-md">
@@ -65,7 +61,7 @@ export function Header() {
                 ))}
             </Link>
           ))}
-          <PrimaryCta />
+          <PrimaryCta label={cta.label} href={cta.href} onClick={(e) => handleNav(e, cta)} />
         </nav>
 
         <button
@@ -105,7 +101,7 @@ export function Header() {
                   </Link>
                 </motion.div>
               ))}
-              <PrimaryCta size="lg" className="mt-2 w-full" onClick={() => setOpen(false)} />
+              <PrimaryCta size="lg" className="mt-2 w-full" label={cta.label} href={cta.href} onClick={(e) => handleNav(e, cta)} />
             </div>
           </motion.nav>
         )}

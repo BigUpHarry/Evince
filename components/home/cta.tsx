@@ -14,7 +14,7 @@ export function Cta() {
             {"Let's create a cinematic experience that sells your listing before the first showing."}
           </p>
           <div className="mt-10">
-            <PrimaryCta size="lg" />
+            <PrimaryCta size="lg" label="Pick your path" href="/#doors" />
           </div>
         </ScrollReveal>
       </div>

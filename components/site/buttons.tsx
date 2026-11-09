@@ -2,22 +2,23 @@
 
 import Link from "next/link"
 import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion"
-import { QUOTE_HREF, QUOTE_LABEL } from "@/lib/site-nav"
 import { cn } from "@/lib/utils"
 
 const MotionLink = motion.create(Link)
 
 /** The one bold CTA: ink, teal glow on hover, gentle magnetic pull (max 6px). */
 export function PrimaryCta({
+  label,
+  href,
   size = "md",
   className,
-  href = QUOTE_HREF,
   onClick,
 }: {
+  label: string
+  href: string
   size?: "md" | "lg"
   className?: string
-  href?: string
-  onClick?: () => void
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void
 }) {
   const reduce = useReducedMotion()
   const mx = useMotionValue(0)
@@ -53,7 +54,7 @@ export function PrimaryCta({
         className,
       )}
     >
-      {QUOTE_LABEL}
+      {label}
     </MotionLink>
   )
 }

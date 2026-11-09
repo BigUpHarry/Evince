@@ -22,11 +22,21 @@ test("loader plays on load and reload, never on client navigation", async ({ pag
 test("nav and CTAs point at the right places", async ({ page }) => {
   await page.goto("/")
   const nav = page.getByRole("navigation", { name: "Main" })
-  await expect(nav.getByRole("link", { name: "Get a Quote" })).toHaveAttribute("href", "/get-a-quote")
-  await expect(nav.getByRole("link", { name: "Recent Work" })).toHaveAttribute("href", "/recent-work")
-  await expect(nav.getByRole("link", { name: "About Us" })).toHaveAttribute("href", "/about")
-  await expect(page.locator('a[href="/request-a-job"]')).toHaveCount(0)
-  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy")
+  await expect(nav.getByRole("link", { name: "For Agents" })).toHaveAttribute("href", "/agents")
+  await expect(nav.getByRole("link", { name: "For Photographers" })).toHaveAttribute("href", "/photographers")
+  await expect(nav.getByRole("link", { name: "About", exact: true })).toHaveAttribute("href", "/about")
+  await expect(nav.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact")
+  await expect(nav.getByRole("link", { name: "Pick your path" })).toHaveAttribute("href", "/#doors")
+  const footer = page.getByRole("contentinfo")
+  await expect(footer.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy")
+  await expect(footer.locator('a[href="tel:+64275057536"]')).toHaveCount(1)
+})
+
+test.fixme("funnel pages have their own nav CTA", async ({ page }) => {
+  await page.goto("/agents")
+  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Get my first film" })).toBeVisible()
+  await page.goto("/photographers")
+  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Get my free film" })).toBeVisible()
 })
 
 test("social phone renders its final state once played this session", async ({ page, context }) => {
