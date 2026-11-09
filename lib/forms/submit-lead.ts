@@ -1,0 +1,95 @@
+import { CONTACT } from "@/lib/site-nav"
+import { formatPrice, parseTier, tierById } from "@/lib/pricing"
+import {
+  agentOrderSchema,
+  partnerRequestSchema,
+  type AgentOrderValues,
+  type PartnerRequestValues,
+} from "@/lib/forms/lead-schemas"
+
+// Web3Forms rejects server-side calls on the free plan ("Use our API in client
+// side"), so this runs in the browser. The access key is public by design.
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit"
+
+export type LeadKind = "agent-order" | "partner-request"
+export type LeadResult = { success: true } | { success: false; error: string }
+
+export const LEAD_ERROR = `We couldn't send that just now. Please call Harry on ${CONTACT.phone} or email ${CONTACT.email}.`
+
+function tierLabel(value: string): string {
+  const id = parseTier(value)
+  if (!id) return "Not chosen"
+  const tier = tierById(id)
+  return `${tier.name} (${formatPrice(tier.price)})`
+}
+
+export function buildLeadPayload(kind: "agent-order", v: AgentOrderValues, key: string): Record<string, string>
+export function buildLeadPayload(kind: "partner-request", v: PartnerRequestValues, key: string): Record<string, string>
+export function buildLeadPayload(
+  kind: LeadKind,
+  v: AgentOrderValues | PartnerRequestValues,
+  key: string,
+): Record<string, string> {
+  if (kind === "agent-order") {
+    const a = v as AgentOrderValues
+    return {
+      access_key: key,
+      subject: `New film order: ${a.name}`,
+      from_name: a.name,
+      Name: a.name,
+      "Phone or email": a.contact,
+      "Listing link": a.listingLink,
+      Tier: tierLabel(a.tier),
+    }
+  }
+  const p = v as PartnerRequestValues
+  return {
+    access_key: key,
+    subject: `New partner request: ${p.businessName}`,
+    from_name: p.name,
+    Name: p.name,
+    Business: p.businessName,
+    "Email or phone": p.contact,
+    "Gallery link": p.galleryLink,
+  }
+}
+
+export function submitLead(kind: "agent-order", values: AgentOrderValues): Promise<LeadResult>
+export function submitLead(kind: "partner-request", values: PartnerRequestValues): Promise<LeadResult>
+export async function submitLead(
+  kind: LeadKind,
+  values: AgentOrderValues | PartnerRequestValues,
+): Promise<LeadResult> {
+  const parsed =
+    kind === "agent-order" ? agentOrderSchema.safeParse(values) : partnerRequestSchema.safeParse(values)
+  if (!parsed.success) return { success: false, error: LEAD_ERROR }
+  if (parsed.data.botcheck) return { success: true }
+
+  const key = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
+  if (!key) {
+    console.error("NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY is not configured")
+    return { success: false, error: LEAD_ERROR }
+  }
+
+  const payload =
+    kind === "agent-order"
+      ? buildLeadPayload("agent-order", parsed.data as AgentOrderValues, key)
+      : buildLeadPayload("partner-request", parsed.data as PartnerRequestValues, key)
+
+  try {
+    const response = await fetch(WEB3FORMS_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+    })
+    const result = await response.json()
+    if (!response.ok || !result.success) {
+      console.error("Web3Forms submission failed", result)
+      return { success: false, error: LEAD_ERROR }
+    }
+    return { success: true }
+  } catch (error) {
+    console.error("Web3Forms submission error", error)
+    return { success: false, error: LEAD_ERROR }
+  }
+}
