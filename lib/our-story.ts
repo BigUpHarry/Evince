@@ -1,24 +1,19 @@
 export type Mark = "teal" | "butter"
 export type Token = { text: string; mark?: Mark }
 
-/** "Why Evince Exists": existing copy, verbatim, split so key phrases can be highlighted. */
+/** "Why Evince exists": the new copy (website plan §6.8), split so key phrases can be highlighted. */
 export const STORY: Token[][] = [
   [
-    { text: "Real estate listings often rely on static images or traditional walkthrough videos. While these show the layout, they rarely " },
-    { text: "capture the feeling", mark: "teal" },
-    { text: " of a property or help buyers imagine themselves living there." },
+    { text: "Most listings " },
+    { text: "never get a video", mark: "teal" },
+    { text: ". A shoot costs time and money that many listings can't justify." },
   ],
   [
-    { text: "Evince was created to bridge that gap. By transforming listing photos into " },
-    { text: "cinematic property films", mark: "butter" },
-    { text: ", we help agents present homes with more atmosphere and " },
-    { text: "emotional impact", mark: "teal" },
-    { text: ", without requiring a full video shoot." },
-  ],
-  [
-    { text: "The result is marketing that feels " },
-    { text: "more premium, more memorable", mark: "butter" },
-    { text: ", and more engaging for buyers browsing online." },
+    { text: "Evince turns " },
+    { text: "the photos a listing already has", mark: "butter" },
+    { text: " into a film that shows how the home feels to move through, with no film crew. Nothing in the home is changed, and " },
+    { text: "a person watches every film", mark: "teal" },
+    { text: " before it goes out." },
   ],
 ]
 

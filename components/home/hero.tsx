@@ -2,11 +2,12 @@
 
 import Image from "next/image"
 import { motion, useScroll, useTransform, type Variants } from "framer-motion"
-import { PrimaryCta } from "@/components/site/buttons"
+import { DoorButtons } from "@/components/site/two-doors"
 import { useRevealed } from "@/components/site/loader/use-revealed"
 import { useReducedMotionSafe } from "@/components/site/use-reduced-motion-safe"
 import { useScrollTo } from "@/components/site/use-scroll-to"
 import { EASE_OUT } from "@/lib/motion"
+import { FROM_PRICE, GST_LINE, formatPrice } from "@/lib/pricing"
 
 export function Hero() {
   const revealed = useRevealed()
@@ -26,7 +27,7 @@ export function Hero() {
       <motion.div className="absolute inset-0 z-0" style={{ y: reduce ? 0 : bgY }}>
         <Image
           src="/images/hero-property.jpg"
-          alt="Luxury property interior with warm golden sunlight"
+          alt="Property interior with warm golden sunlight"
           fill
           priority
           sizes="100vw"
@@ -36,22 +37,22 @@ export function Hero() {
       </motion.div>
 
       <div className="relative z-10 mx-auto max-w-4xl text-center">
-        <motion.p {...anim} custom={0} className="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-          Cinematic Property Videos
-        </motion.p>
-        <motion.h1 {...anim} custom={1} className="font-serif text-4xl leading-tight text-balance text-foreground md:text-6xl lg:text-7xl">
-          First impressions become emotional connections
+        <motion.h1 {...anim} custom={0} className="font-serif text-4xl leading-tight text-balance text-foreground md:text-6xl lg:text-7xl">
+          Listing films from the photos you already have.
         </motion.h1>
-        <motion.p {...anim} custom={2} className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl">
-          Cinematic property videos crafted from your listing photos. Let buyers feel the space before they step inside.
+        <motion.p {...anim} custom={1} className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl">
+          Live in 48 hours. No shoot. Made for New Zealand real estate.
         </motion.p>
-        <motion.div {...anim} custom={3} className="mt-10">
-          <PrimaryCta size="lg" label="Pick your path" href="/#doors" />
+        <motion.div {...anim} custom={2} className="mt-10">
+          <DoorButtons />
         </motion.div>
+        <motion.p {...anim} custom={3} className="mt-6 text-sm text-muted-foreground">
+          Films from {formatPrice(FROM_PRICE)}. {GST_LINE}
+        </motion.p>
       </div>
 
       <div className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2">
-        <motion.button {...anim} custom={6} type="button" onClick={() => scrollTo("work")} aria-label="Scroll to recent work" className="p-2">
+        <motion.button {...anim} custom={6} type="button" onClick={() => scrollTo("film")} aria-label="Scroll to the film" className="p-2">
           <span className="scroll-cue" />
         </motion.button>
       </div>

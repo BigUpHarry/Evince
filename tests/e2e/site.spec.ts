@@ -47,12 +47,6 @@ test.fixme("funnel pages have their own nav CTA", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Get my free film" })).toBeVisible()
 })
 
-test("social phone renders its final state once played this session", async ({ page, context }) => {
-  await context.addCookies([{ name: "evince_social_played", value: "1", url: "http://localhost:3000" }])
-  await page.goto("/")
-  await expect(page.locator("#social-media")).toHaveAttribute("data-social-state", "final")
-})
-
 test("reduced motion skips the leaf gust", async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: "reduce" })
   const page = await context.newPage()
@@ -80,15 +74,24 @@ test("reduced motion skips the leaf gust", async ({ browser }) => {
   await context.close()
 })
 
-test("social media section plays on a short landscape phone viewport", async ({ browser }) => {
-  const context = await browser.newContext({ viewport: { width: 740, height: 340 } })
-  const page = await context.newPage()
+test("home says what we are and splits visitors", async ({ page }) => {
   await page.goto("/")
   await expect(page.locator("[data-loader]")).toHaveCount(0, { timeout: 8_000 })
+  await expect(page.locator("h1")).toHaveText("Listing films from the photos you already have.")
+  await expect(page.getByText("Films from $249. Prices include GST.")).toBeVisible()
 
-  await page.locator("#social-media").scrollIntoViewIfNeeded()
-  await expect(page.locator("#social-media h2")).toBeVisible()
-  await expect(page.locator("#social-media")).toHaveAttribute("data-social-state", "final", { timeout: 8_000 })
+  const doors = page.locator("#doors")
+  await expect(doors.getByRole("link", { name: "See films and prices" })).toHaveAttribute("href", "/agents")
+  await expect(doors.getByRole("link", { name: "Become a partner" })).toHaveAttribute("href", "/photographers")
 
-  await context.close()
+  await expect(page.getByText("124 of 200 listings had no video.")).toBeVisible()
+  await expect(page.getByRole("button", { name: /^Play / })).toHaveCount(4)
+
+  // Films play on click: nothing loads from Vimeo until a play button is pressed.
+  await expect(page.locator('iframe[src*="vimeo"]')).toHaveCount(0)
+  await page.locator("#film").getByRole("button", { name: "Play Modern Family Residence" }).click()
+  await expect(page.locator('iframe[src*="vimeo"]')).toHaveCount(1)
+
+  await expect(page.getByRole("link", { name: "Meet the founders" })).toHaveAttribute("href", "/about")
+  await expect(page.getByRole("heading", { name: "Ready to start?" })).toBeVisible()
 })

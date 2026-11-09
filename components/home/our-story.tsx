@@ -3,6 +3,7 @@
 import { Fragment, useRef } from "react"
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion"
 import { STORY, pieces, isSpace, wordCount, type Mark, type Token } from "@/lib/our-story"
+import { SecondaryButton } from "@/components/site/buttons"
 import { ScrollReveal } from "@/components/landing/scroll-reveal"
 import { useReducedMotionSafe } from "@/components/site/use-reduced-motion-safe"
 
@@ -59,10 +60,13 @@ export function OurStory() {
       <div className="mx-auto max-w-3xl">
         <ScrollReveal className="mb-14 text-center">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Our Story</p>
-          <h2 className="font-serif text-3xl text-balance text-foreground md:text-5xl">Why Evince Exists</h2>
+          <h2 className="font-serif text-3xl text-balance text-foreground md:text-5xl">Why Evince exists</h2>
         </ScrollReveal>
         <div className="space-y-8 text-center">
           {STORY.map((tokens, i) => <Paragraph key={i} tokens={tokens} />)}
+        </div>
+        <div className="mt-12 text-center">
+          <SecondaryButton href="/about">Meet the founders</SecondaryButton>
         </div>
       </div>
     </section>

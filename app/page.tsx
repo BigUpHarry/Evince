@@ -1,14 +1,15 @@
-import dynamic from "next/dynamic"
 import { Header } from "@/components/site/header"
 import { Footer } from "@/components/site/footer"
+import { Section } from "@/components/site/section"
+import { ClickToPlayFilm } from "@/components/site/film"
+import { TwoDoors } from "@/components/site/two-doors"
+import { Loader } from "@/components/site/loader/loader"
 import { Hero } from "@/components/home/hero"
-import { RecentWorkCarousel } from "@/components/home/recent-work-carousel"
+import { ListingCount } from "@/components/home/listing-count"
+import { FilmRow } from "@/components/home/film-row"
 import { OurStory } from "@/components/home/our-story"
 import { Cta } from "@/components/home/cta"
-import { Loader } from "@/components/site/loader/loader"
-
-const HowItWorks = dynamic(() => import("@/components/home/how-it-works/how-it-works").then((m) => m.HowItWorks))
-const WhatYouGet = dynamic(() => import("@/components/home/what-you-get").then((m) => m.WhatYouGet))
+import { FEATURED_FILM_ID, getProject } from "@/lib/projects"
 
 export default function Page() {
   return (
@@ -16,9 +17,17 @@ export default function Page() {
       <Header />
       <main>
         <Hero />
-        <RecentWorkCarousel />
-        <HowItWorks />
-        <WhatYouGet />
+        <Section id="film">
+          <ClickToPlayFilm project={getProject(FEATURED_FILM_ID)} className="mx-auto max-w-4xl" />
+        </Section>
+        <ListingCount />
+        <TwoDoors />
+        <FilmRow />
+        <Section heading="How it works">
+          <p className="mx-auto max-w-2xl text-center text-xl leading-relaxed text-muted-foreground md:text-2xl">
+            Send us the photos. We make and check the film. You publish it.
+          </p>
+        </Section>
         <OurStory />
         <Cta />
       </main>

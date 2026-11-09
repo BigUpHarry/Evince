@@ -9,9 +9,9 @@ const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" })
 const dmSerif = DM_Serif_Display({ weight: "400", subsets: ["latin"], variable: "--font-dm-serif" })
 
 export const metadata: Metadata = {
-  title: 'Evince | Cinematic Property Videos',
+  title: 'Listing Films for NZ Real Estate | Evince',
   description:
-    'Cinematic property videos crafted from your listing photos. Evince the feeling before the first showing.',
+    'Listing films and real estate video made from your listing photos. Live in 48 hours. No shoot.',
   icons: {
     icon: '/favicon.ico',
     apple: '/apple-touch-icon.png',
