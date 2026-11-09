@@ -1,9 +1,17 @@
 import { expect, test } from "@playwright/test"
 
-test("old quote route permanently redirects", async ({ request }) => {
-  const res = await request.get("/request-a-job", { maxRedirects: 0 })
-  expect(res.status()).toBe(308)
-  expect(res.headers()["location"]).toContain("/get-a-quote")
+test("old routes permanently redirect", async ({ request }) => {
+  const routes: [string, string][] = [
+    ["/pricing", "/agents"],
+    ["/get-a-quote", "/agents"],
+    ["/request-a-job", "/agents"],
+    ["/recent-work", "/"],
+  ]
+  for (const [from, to] of routes) {
+    const res = await request.get(from, { maxRedirects: 0 })
+    expect(res.status(), from).toBe(308)
+    expect(new URL(res.headers()["location"], "http://localhost:3000").pathname, from).toBe(to)
+  }
 })
 
 test("loader plays on Home only, never on client navigation", async ({ page }) => {

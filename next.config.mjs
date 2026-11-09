@@ -8,7 +8,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: "/request-a-job", destination: "/get-a-quote", permanent: true },
+      { source: "/pricing", destination: "/agents", permanent: true },
+      { source: "/get-a-quote", destination: "/agents", permanent: true },
+      { source: "/request-a-job", destination: "/agents", permanent: true },
+      { source: "/recent-work", destination: "/", permanent: true },
     ]
   },
 }
