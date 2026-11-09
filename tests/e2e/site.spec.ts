@@ -151,3 +151,38 @@ test("photographers page explains the partnership without the wholesale rate", a
     await expect(page.locator("#order").getByText(msg)).toBeVisible()
   }
 })
+
+test("about and contact show the people and the details", async ({ page }) => {
+  await page.goto("/about")
+  await expect(page.locator("h1")).toHaveText("Who makes your films.")
+  await expect(page.locator('img[alt="Andre Cronin-Nwofor"]')).toBeVisible()
+  await expect(page.locator('img[alt="Harry Wood"]')).toBeVisible()
+  await expect(page.locator('a[href="https://www.linkedin.com/in/andre-cronin-nwofor-71669a34b/"]')).toHaveCount(1)
+  await expect(page.locator('a[href="https://www.linkedin.com/in/harry-wood-a959ab337/"]')).toHaveCount(1)
+
+  await page.goto("/contact")
+  const main = page.locator("main")
+  await expect(main.locator('a[href="mailto:evince.help@gmail.com"]')).toHaveCount(1)
+  await expect(main.locator('a[href="tel:+64275057536"]')).toHaveCount(1)
+  await expect(main).toContainText("8am to 6pm, Monday to Friday")
+  await expect(main.locator('a[href="/agents"]').first()).toBeVisible()
+  await expect(main.locator('a[href="/photographers"]').first()).toBeVisible()
+})
+
+test("terms and privacy cover the new offer", async ({ page }) => {
+  await page.goto("/terms")
+  const terms = page.locator("main")
+  for (const text of [
+    "using AI video tools",
+    "14 days",
+    "Not available to real estate agents or agencies",
+    "fix it within 12 hours or refund you",
+    "Prices include GST",
+    "90 days after delivery",
+  ]) {
+    await expect(terms).toContainText(text)
+  }
+  await page.goto("/privacy")
+  await expect(page.locator("main")).toContainText("overseas")
+  await expect(page.locator("main")).toContainText("90 days after delivery")
+})
