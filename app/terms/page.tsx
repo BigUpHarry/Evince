@@ -2,46 +2,76 @@ import type { Metadata } from "next"
 import { LegalPage } from "@/components/site/legal-page"
 import { CONTACT } from "@/lib/site-nav"
 
-export const metadata: Metadata = { title: "Terms & Conditions | Evince" }
+export const metadata: Metadata = { title: "Terms | Evince" }
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms & Conditions" updated="25 September 2026">
+    <LegalPage title="Terms" updated="9 November 2026">
       <p>
-        These terms apply to your use of evincevideos.co.nz and to the property video services provided by Evince.
-        By using the site or engaging our services, you agree to them.
+        These terms apply to your use of evincevideos.co.nz and to the listing films Evince makes. By using the site or
+        ordering a film, you agree to them.
       </p>
-      <h2>Our services</h2>
+
+      <h2>How films are made</h2>
       <p>
-        Evince creates cinematic property videos, visual enhancements and social media cuts from listing photos and
-        floor plans you supply. The scope, price and timeline for each job are confirmed in writing before we start.
+        Films are made from your photos using AI video tools. A person checks every shot and watches every film before
+        it is delivered.
       </p>
-      <h2>Your materials</h2>
+
+      <h2>What you get</h2>
+      <ul>
+        <li>Listing Film: a 60 to 90 second film, a vertical reel, your branding, captions and music.</li>
+        <li>Staged Film: everything in the Listing Film, plus up to 4 empty rooms shown furnished.</li>
+        <li>
+          Campaign Pack: everything in the Staged Film, plus 4 reels across the sale, 3 short ad cuts and same day
+          delivery.
+        </li>
+        <li>Every film includes 1 revision round. Further changes are by agreement.</li>
+      </ul>
+
+      <h2>Free film for photography businesses</h2>
       <p>
-        You confirm that you own, or have permission to use, the photos, floor plans and other materials you send us,
-        and that we may use them to create your deliverables.
+        We make one free film per photography business, from a recent shoot, in your branding. You have 14 days from
+        delivery to try it with your agents before we talk about paid terms. Not available to real estate agents or
+        agencies.
       </p>
-      <h2>Deliverables and use</h2>
+
+      <h2>Accuracy promise</h2>
       <p>
-        Once paid for, you may use the delivered videos and images to market the property on listing sites, social
-        media, advertising and your own channels. Unless you ask us not to, we may show your deliverables in our
-        portfolio and marketing.
+        Nothing in the home is changed. Staged rooms are labelled &ldquo;Virtually staged&rdquo; for as long as they are
+        on screen. If anything in a film is wrong, tell us and we will fix it within 12 hours or refund you.
       </p>
+
+      <h2>Your photos</h2>
+      <p>
+        Whoever sends us photos confirms they are allowed to use them for marketing the listing, and that we may use
+        them to make the films ordered. We use photos only for the films you order.
+      </p>
+
       <h2>Payment</h2>
-      <p>Payment terms are set out in your quote. Deliverables are released once payment has been received.</p>
-      <h2>Revisions</h2>
-      <p>Each quote includes the number of revision rounds agreed. Additional changes may be charged separately.</p>
+      <ul>
+        <li>Agents pay by payment link when the film is delivered.</li>
+        <li>Photography partners are invoiced monthly, on 7 day terms.</li>
+        <li>Office packs are paid upfront.</li>
+        <li>Prices include GST.</li>
+      </ul>
+
+      <h2>Your data</h2>
+      <p>Raw photos are deleted 90 days after delivery.</p>
+
       <h2>Liability</h2>
       <p>
-        We take care to deliver high-quality work but provide the website &ldquo;as is&rdquo;. To the extent permitted
-        by law, including the Consumer Guarantees Act 1993 where it applies, our liability is limited to the amount
-        you paid for the relevant service.
+        To the extent permitted by law, including the Consumer Guarantees Act 1993 where it applies, our liability is
+        limited to the amount you paid for the relevant film.
       </p>
+
       <h2>Governing law</h2>
       <p>These terms are governed by the laws of New Zealand.</p>
+
       <h2>Contact</h2>
       <p>
-        Questions about these terms? Email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+        Questions about these terms? Email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> or call{" "}
+        <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>.
       </p>
     </LegalPage>
   )
