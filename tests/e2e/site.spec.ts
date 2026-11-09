@@ -40,7 +40,7 @@ test("nav and CTAs point at the right places", async ({ page }) => {
   await expect(footer.locator('a[href="tel:+64275057536"]')).toHaveCount(1)
 })
 
-test.fixme("funnel pages have their own nav CTA", async ({ page }) => {
+test("funnel pages have their own nav CTA", async ({ page }) => {
   await page.goto("/agents")
   await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Get my first film" })).toBeVisible()
   await page.goto("/photographers")
@@ -132,4 +132,22 @@ test("agents order link from outreach keeps the tier", async ({ page }) => {
   await expect(page.locator("h1")).toBeVisible()
   await expect(page.getByText("You picked")).toHaveCount(0)
   expect(errors).toEqual([])
+})
+
+test("photographers page explains the partnership without the wholesale rate", async ({ page }) => {
+  await page.goto("/photographers")
+  await expect(page.locator("h1")).toHaveText("Add video to every shoot. Without filming it.")
+  const main = page.locator("main")
+  await expect(main.getByText("1 free film from a recent shoot. For photography businesses. No contract, no minimum.")).toBeVisible()
+  await expect(main.getByText("We never contact your agents. Your clients stay yours.")).toBeVisible()
+  await expect(main).toContainText("$229 to $279")
+  for (const rate of ["$129", "$109", "+$49"]) await expect(main).not.toContainText(rate)
+  await expect(main.getByText("We're taking 5 partners this summer.")).toBeVisible()
+  await expect(main).not.toContainText("Auckland and Taranaki")
+  await expect(main).toContainText("You have 14 days to try it with them.")
+
+  await page.getByRole("button", { name: "Send my gallery" }).click()
+  for (const msg of ["Enter your name", "Enter a phone number or email", "Enter your business name", "Paste a link to a recent gallery"]) {
+    await expect(page.locator("#order").getByText(msg)).toBeVisible()
+  }
 })
