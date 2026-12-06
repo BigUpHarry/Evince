@@ -32,7 +32,7 @@ export function Header() {
   return (
     <header className="fixed z-50 w-full bg-card/80 shadow-sm backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="/" className="flex items-center gap-2.5 font-serif text-xl tracking-tight text-foreground">
+        <Link href="/" className="flex items-center gap-2.5 font-wordmark text-xl tracking-tight text-foreground">
           <LogoMark size={28} />
           Evince
         </Link>

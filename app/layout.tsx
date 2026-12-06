@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from 'next'
-import { DM_Sans, DM_Serif_Display } from 'next/font/google'
+import { DM_Serif_Display, Hanken_Grotesk, Newsreader } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { GrainOverlay } from '@/components/site/grain-overlay'
 import { SmoothScroll } from '@/components/site/smooth-scroll'
 import { RevealOffHome } from '@/components/site/loader/reveal-off-home'
 import './globals.css'
 
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" })
+// Headings: Newsreader (optical sizes, italics). Body: Hanken Grotesk. DM Serif Display is kept for the "Evince" wordmark only.
+const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-newsreader" })
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" })
 const dmSerif = DM_Serif_Display({ weight: "400", subsets: ["latin"], variable: "--font-dm-serif" })
 
 export const metadata: Metadata = {
@@ -28,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${dmSerif.variable}`}>
+    <html lang="en" className={`${newsreader.variable} ${hanken.variable} ${dmSerif.variable}`}>
       <body className="font-sans antialiased" suppressHydrationWarning>
         <noscript>
           <style>{".site-loader{display:none}"}</style>

@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="border-t border-border bg-card">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Link href="/" className="flex items-center gap-2.5 font-serif text-2xl text-foreground">
+          <Link href="/" className="flex items-center gap-2.5 font-wordmark text-2xl text-foreground">
             <LogoMark size={32} />
             Evince
           </Link>

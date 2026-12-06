@@ -18,6 +18,8 @@ const SKIP = [
   "lib/session-flag.ts",
 ]
 const AI_ALLOWED = ["app/terms/page.tsx", "app/privacy/page.tsx"]
+// Harry, 6 Dec 2026: no pricing on the site for now. Home is clear; /agents follows when we redesign it.
+const HOME_FILES = ["app/page.tsx", "components/home/", "components/site/"]
 const AGENT_FILES = ["app/agents/", "components/agents/", "components/forms/agent-order-form.tsx"]
 
 const BANNED: [RegExp, string][] = [
@@ -66,6 +68,14 @@ describe("copy rules", () => {
     const hits = files
       .filter(({ file }) => AGENT_FILES.some((a) => file.startsWith(a)))
       .filter(({ text }) => /\bfree\b/i.test(text))
+      .map(({ file }) => file)
+    expect(hits).toEqual([])
+  })
+
+  it("shows no prices on Home", () => {
+    const hits = files
+      .filter(({ file }) => HOME_FILES.some((h) => file.startsWith(h)))
+      .filter(({ text }) => /\$\d|formatPrice|FROM_PRICE|GST_LINE/.test(text))
       .map(({ file }) => file)
     expect(hits).toEqual([])
   })

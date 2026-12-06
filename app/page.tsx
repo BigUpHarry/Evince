@@ -1,7 +1,7 @@
 import { Header } from "@/components/site/header"
 import { Footer } from "@/components/site/footer"
 import { Section } from "@/components/site/section"
-import { ClickToPlayFilm } from "@/components/site/film"
+import { ScrollPlayFilm } from "@/components/site/film"
 import { TwoDoors } from "@/components/site/two-doors"
 import { Loader } from "@/components/site/loader/loader"
 import { Hero } from "@/components/home/hero"
@@ -18,7 +18,7 @@ export default function Page() {
       <main>
         <Hero />
         <Section id="film">
-          <ClickToPlayFilm project={getProject(FEATURED_FILM_ID)} className="mx-auto max-w-4xl" />
+          <ScrollPlayFilm project={getProject(FEATURED_FILM_ID)} className="mx-auto max-w-4xl" />
         </Section>
         <ListingCount />
         <TwoDoors />

@@ -2,28 +2,25 @@
 
 import Image from "next/image"
 import { motion, useScroll, useTransform, type Variants } from "framer-motion"
-import { DoorButtons } from "@/components/site/two-doors"
+import { DoorRows } from "@/components/site/two-doors"
 import { useRevealed } from "@/components/site/loader/use-revealed"
 import { useReducedMotionSafe } from "@/components/site/use-reduced-motion-safe"
-import { useScrollTo } from "@/components/site/use-scroll-to"
 import { EASE_OUT } from "@/lib/motion"
-import { FROM_PRICE, GST_LINE, formatPrice } from "@/lib/pricing"
 
 export function Hero() {
   const revealed = useRevealed()
   const reduce = useReducedMotionSafe()
-  const scrollTo = useScrollTo()
   const { scrollY } = useScroll()
   const bgY = useTransform(scrollY, [0, 500], [0, 150])
 
   const rise: Variants = {
     hidden: { opacity: 0, y: reduce ? 0 : 22 },
-    shown: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.8, delay: i * 0.1, ease: EASE_OUT } }),
+    shown: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.9, delay: i * 0.12, ease: EASE_OUT } }),
   }
   const anim = { variants: rise, initial: "hidden", animate: revealed ? "shown" : "hidden" } as const
 
   return (
-    <section className="relative flex min-h-[92svh] items-center overflow-hidden px-6 pt-32 pb-28">
+    <section className="relative flex min-h-[100svh] flex-col overflow-hidden px-6 pt-32 pb-12 md:pb-16">
       <motion.div className="absolute inset-0 z-0" style={{ y: reduce ? 0 : bgY }}>
         <Image
           src="/images/hero-property.jpg"
@@ -36,25 +33,22 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/70 to-background" />
       </motion.div>
 
-      <div className="relative z-10 mx-auto max-w-4xl text-center">
-        <motion.h1 {...anim} custom={0} className="font-serif text-4xl leading-tight text-balance text-foreground md:text-6xl lg:text-7xl">
-          Listing films from the photos you already have.
-        </motion.h1>
-        <motion.p {...anim} custom={1} className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl">
-          Live in 48 hours. No shoot. Made for New Zealand real estate.
-        </motion.p>
-        <motion.div {...anim} custom={2} className="mt-10">
-          <DoorButtons />
+      <div className="relative z-10 mx-auto mt-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
+        <div>
+          <motion.h1
+            {...anim}
+            custom={0}
+            className="max-w-[13ch] font-serif text-[clamp(2.75rem,8.4vw,6.25rem)] leading-[0.98] font-[350] tracking-[-0.02em] text-balance text-foreground"
+          >
+            Listing films from the photos you <em className="font-light text-primary-deeper">already have.</em>
+          </motion.h1>
+          <motion.p {...anim} custom={1} className="mt-5 max-w-[40ch] text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl">
+            Live in 48 hours. No shoot. Made for New Zealand real estate.
+          </motion.p>
+        </div>
+        <motion.div {...anim} custom={2}>
+          <DoorRows />
         </motion.div>
-        <motion.p {...anim} custom={3} className="mt-6 text-sm text-muted-foreground">
-          Films from {formatPrice(FROM_PRICE)}. {GST_LINE}
-        </motion.p>
-      </div>
-
-      <div className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2">
-        <motion.button {...anim} custom={6} type="button" onClick={() => scrollTo("film")} aria-label="Scroll to the film" className="p-2">
-          <span className="scroll-cue" />
-        </motion.button>
       </div>
     </section>
   )

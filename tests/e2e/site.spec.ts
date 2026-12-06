@@ -55,7 +55,7 @@ test("funnel pages have their own nav CTA", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Get my free film" })).toBeVisible()
 })
 
-test("reduced motion skips the leaf gust", async ({ browser }) => {
+test("reduced motion skips the aperture", async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: "reduce" })
   const page = await context.newPage()
 
