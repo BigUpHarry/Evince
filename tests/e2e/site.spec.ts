@@ -86,18 +86,22 @@ test("home says what we are and splits visitors", async ({ page }) => {
   await page.goto("/")
   await expect(page.locator("[data-loader]")).toHaveCount(0, { timeout: 8_000 })
   await expect(page.locator("h1")).toHaveText("Listing films from the photos you already have.")
-  await expect(page.getByText("Films from $249. Prices include GST.")).toBeVisible()
+  // No pricing on the site for now (Harry, 6 Dec 2026).
+  await expect(page.getByText(/\$\d/)).toHaveCount(0)
 
-  const doors = page.locator("#doors")
-  await expect(doors.getByRole("link", { name: "See films and prices" })).toHaveAttribute("href", "/agents")
-  await expect(doors.getByRole("link", { name: "Become a partner" })).toHaveAttribute("href", "/photographers")
+  // Pick your path: a split screen, photographers first.
+  const doors = page.locator("#doors").getByRole("link")
+  await expect(doors.nth(0)).toHaveAttribute("href", "/photographers")
+  await expect(doors.nth(0)).toContainText("Become a partner")
+  await expect(doors.nth(1)).toHaveAttribute("href", "/agents")
+  await expect(doors.nth(1)).toContainText("See films for agents")
 
-  await expect(page.getByText("124 of 200 listings had no video.")).toBeVisible()
-  await expect(page.getByRole("button", { name: /^Play / })).toHaveCount(4)
+  await expect(page.getByText("7 in 10 New Zealand listings have no video.")).toBeVisible()
+  await expect(page.getByRole("button", { name: /^Play / })).toHaveCount(3)
 
-  // Films play on click: nothing loads from Vimeo until a play button is pressed.
+  // The example films play on click: nothing loads from Vimeo until a play button is pressed.
   await expect(page.locator('iframe[src*="vimeo"]')).toHaveCount(0)
-  await page.locator("#film").getByRole("button", { name: "Play Modern Family Residence" }).click()
+  await page.getByRole("button", { name: "Play Modern Family Residence" }).click()
   await expect(page.locator('iframe[src*="vimeo"]')).toHaveCount(1)
 
   await expect(page.getByRole("link", { name: "Meet the founders" })).toHaveAttribute("href", "/about")

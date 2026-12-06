@@ -45,3 +45,10 @@
 - Film: 40 Tralee Terrace for now. Swappable in one line (`PHOTOS_TO_FILM_ID` in `lib/photos-to-film.ts`); stills for all four library films are in `public/images/films/<film>/`.
 - Phones: the photos spread less so they stay on screen. Reduced motion: a still grid of the photos, then the film with controls.
 - The photos are frames from the film until Harry supplies the real listing photos.
+
+## 7 Dec 2026 · Pick your path
+
+- Harry wasn't a fan of the two white cards and picked option C of `docs/redesign/mocks/doors.html`: an "I'm a photographer / I'm an agent" switch that swaps the words and the film (72 Waiheke Road / Bayleys New Plymouth). Photographers first.
+- `components/home/pick-your-path.tsx` (tabs with arrow keys, Home and End), content in `lib/doors.ts` with tests (no "free" or prices for agents, 48 hours only, films on disk). Agent link is now "See films for agents" (no prices).
+- The Home e2e test is updated to the new page (no price line, 7 in 10, the switch, three example films). It has not been run yet: run `pnpm test:e2e` with the dev server stopped.
+- Later the same day Harry compared C with A (the split screen) side by side in the full page flow and chose **A**. The switch was removed; `components/home/pick-your-path.tsx` is now the split screen, using the same `lib/doors.ts` content. The e2e Home test is updated to match (still not run).

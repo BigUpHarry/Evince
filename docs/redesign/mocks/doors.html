@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick your path options</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--surface:#fffdf9;--ink:#1a1a1a;--muted:#5c5850;--teal:#39998e;--deeper:#1f5f58;--rule:rgba(26,26,26,.15)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+.label{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;font-size:13px;padding:8px 24px}
+.wrap{max-width:1152px;margin:0 auto;padding:0 24px}
+.serif{font-family:'Newsreader',serif;font-optical-sizing:auto}
+h2{font-family:'Newsreader',serif;font-weight:350;letter-spacing:-.02em;line-height:1.04;margin:0;font-size:clamp(32px,4.6vw,56px)}
+h2 em,h3 em{font-weight:300;color:var(--deeper)}
+h3{font-family:'Newsreader',serif;font-weight:350;letter-spacing:-.015em;margin:0;line-height:1.05}
+ul.pts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;font-size:16px}
+ul.pts li{display:flex;gap:12px;align-items:baseline}
+ul.pts li:before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--teal);transform:translateY(-3px)}
+.go{display:inline-flex;align-items:center;gap:14px;margin-top:30px;font-size:17px;font-weight:500;text-decoration:none;color:inherit}
+.go .ring{width:46px;height:46px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;transition:transform .5s cubic-bezier(.22,1,.36,1),background .3s,color .3s}
+.go:hover .ring{transform:rotate(-45deg);background:var(--ink);color:var(--bg)}
+.lead{font-size:18px;line-height:1.5;margin:14px 0 0;color:var(--muted);max-width:36ch}
+
+/* ---- A: split screen with films ---- */
+.A{display:flex;flex-direction:column;min-height:88vh}
+@media(min-width:900px){.A{flex-direction:row}}
+.half{position:relative;flex:1;overflow:hidden;display:flex;align-items:flex-end;min-height:62vh;transition:flex-grow .7s cubic-bezier(.22,1,.36,1);color:var(--ink);text-decoration:none}
+@media(min-width:900px){.A:hover .half{flex-grow:.8}.A .half:hover{flex-grow:1.35}}
+.half video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.05)}
+.half:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(246,241,232,.55),rgba(246,241,232,.82) 55%,rgba(246,241,232,.96))}
+.half .body{position:relative;z-index:1;padding:40px 32px 44px;max-width:480px}
+.half h3{font-size:clamp(34px,3.6vw,52px)}
+.half + .half{border-top:1px solid var(--rule)}
+@media(min-width:900px){.half + .half{border-top:0;border-left:1px solid var(--rule)}}
+.A-head{padding:80px 0 36px}
+
+/* ---- B: ledger ---- */
+.B{padding:96px 0}
+.B .cols{display:grid;margin-top:48px;border-top:1px solid var(--rule)}
+@media(min-width:900px){.B .cols{grid-template-columns:1fr 1fr}}
+.B .col{padding:40px 0}
+@media(min-width:900px){.B .col{padding:44px 56px 8px 0}.B .col+.col{padding-left:56px;border-left:1px solid var(--rule)}}
+@media(max-width:899px){.B .col+.col{border-top:1px solid var(--rule)}}
+.B .who{font-size:14px;color:var(--muted);margin:0 0 14px}
+.B h3{font-size:clamp(30px,3vw,42px);max-width:15ch}
+.B .thumb{margin-top:28px;aspect-ratio:3/2;border-radius:10px;overflow:hidden}
+.B .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---- C: switch ---- */
+.C{padding:96px 0}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:4px;margin-top:32px}
+.seg button{font:inherit;font-size:15px;border:0;background:transparent;padding:10px 20px;border-radius:999px;cursor:pointer;color:var(--muted);min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.panel{display:grid;gap:36px;margin-top:40px;align-items:center}
+@media(min-width:900px){.panel{grid-template-columns:1fr 1.15fr;gap:64px}}
+.panel h3{font-size:clamp(32px,3.4vw,48px)}
+.panel .media{aspect-ratio:16/10;border-radius:14px;overflow:hidden}
+.panel .media video{width:100%;height:100%;object-fit:cover;display:block}
+</style></head><body>
+
+<div class="label"><b>A · Split screen.</b> Two halves, each with its own film playing softly behind. Hover a half and it widens. Big, cinematic, and the clearest "two doors".</div>
+<div class="wrap A-head"><h2>Pick your <em>path.</em></h2></div>
+<section class="A">
+  <a class="half" href="#"><video src="media/72-waiheke-road.mp4" muted loop playsinline autoplay></video>
+    <div class="body"><h3>For <em>photographers</em></h3><p class="lead">Add video to every shoot. Without filming it.</p>
+      <ul class="pts"><li>Films in your branding, to sell to your agents</li><li>Your first film is on us, from a recent shoot</li><li>We never contact your agents</li></ul>
+      <span class="go">Become a partner <span class="ring">→</span></span></div></a>
+  <a class="half" href="#"><video src="media/bayleys-new-plymouth.mp4" muted loop playsinline autoplay></video>
+    <div class="body"><h3>For <em>agents</em></h3><p class="lead">A film for every listing that doesn't get one.</p>
+      <ul class="pts"><li>A landscape film and a vertical reel</li><li>From your listing photos, live in 48 hours</li><li>A person checks every film</li></ul>
+      <span class="go">See films for agents <span class="ring">→</span></span></div></a>
+</section>
+
+<div class="label"><b>B · Ledger.</b> Two columns split by a thin rule, no boxes. The same dots and round arrows as the hero, with one still from a real film under each.</div>
+<section class="B"><div class="wrap">
+  <h2>Pick your <em>path.</em></h2>
+  <div class="cols">
+    <div class="col"><p class="who">For photographers</p><h3>Add video to every shoot. <em>Without filming it.</em></h3>
+      <ul class="pts"><li>Films in your branding, to sell to your agents</li><li>Your first film is on us, from a recent shoot</li><li>We never contact your agents</li></ul>
+      <a class="go" href="#">Become a partner <span class="ring">→</span></a>
+      <div class="thumb"><img src="media/72-waiheke-road-still-3.jpg" alt=""></div></div>
+    <div class="col"><p class="who">For agents</p><h3>A film for every listing <em>that doesn't get one.</em></h3>
+      <ul class="pts"><li>A landscape film and a vertical reel</li><li>From your listing photos, live in 48 hours</li><li>A person checks every film</li></ul>
+      <a class="go" href="#">See films for agents <span class="ring">→</span></a>
+      <div class="thumb"><img src="media/bayleys-new-plymouth-still-4.jpg" alt=""></div></div>
+  </div>
+</div></section>
+
+<div class="label"><b>C · Switch.</b> One panel. "I'm a photographer / I'm an agent" swaps the words and the film. Compact, and the visitor chooses before reading.</div>
+<section class="C"><div class="wrap">
+  <h2>Pick your <em>path.</em></h2>
+  <div class="seg" role="group" aria-label="I am"><button aria-pressed="true" data-r="p">I'm a photographer</button><button aria-pressed="false" data-r="a">I'm an agent</button></div>
+  <div class="panel">
+    <div><h3 id="ct"></h3><ul class="pts" id="cp"></ul><a class="go" href="#"><span id="cg"></span> <span class="ring">→</span></a></div>
+    <div class="media"><video id="cv" muted loop playsinline autoplay></video></div>
+  </div>
+</div></section>
+<script>
+const roles={p:{t:'Add video to every shoot. <em>Without filming it.</em>',p:['Films in your branding, to sell to your agents','Your first film is on us, from a recent shoot','We never contact your agents'],g:'Become a partner',v:'media/72-waiheke-road.mp4'},
+a:{t:'A film for every listing <em>that doesn\'t get one.</em>',p:['A landscape film and a vertical reel','From your listing photos, live in 48 hours','A person checks every film'],g:'See films for agents',v:'media/bayleys-new-plymouth.mp4'}};
+function set(k){const r=roles[k];ct.innerHTML=r.t;cp.innerHTML=r.p.map(x=>`<li>${x}</li>`).join('');cg.textContent=r.g;if(!cv.src.endsWith(r.v)){cv.src=r.v;cv.play().catch(()=>{})}document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===k))}
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>set(b.dataset.r));set('p');
+</script></body></html>
