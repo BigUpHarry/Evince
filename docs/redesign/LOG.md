@@ -32,3 +32,9 @@
 - `lib/listing-count.ts` rewritten (places, months, method, per-100 and dot helpers) with tests. The teal dots fill in row by row the first time the grid scrolls into view.
 - New "worked with" section: grey agency logos (Waiheke Homes, Bayleys, Harcourts, Ray White, Barfoot & Thompson) rolling upward like end credits; still for reduced motion. **Each agency's OK is needed before launch.**
 - `Section` now pads inside its width limit, like the header, so every section lines up with the logo.
+
+## 7 Dec 2026 · Film library
+
+- Harry added three films: 40 Tralee Terrace, Bayleys New Plymouth (demo), 72 Waiheke Road. The originals (240–630 MB, with sound and end cards) are too big for GitHub's 100 MB limit, so they stay with Harry.
+- Clean web copies are in `public/videos/films/`, each cut before its first logo or agent card, with no sound (720p, 30 fps, about 1 Mbps): 40-tralee-terrace.mp4 (0–39.5 s, 5.7 MB), bayleys-new-plymouth.mp4 (0–89 s, 11.3 MB), 72-waiheke-road.mp4 (0–78 s, 9.9 MB). First-frame posters are in `public/images/films/`.
+- Film section: Harry picked option A (photos fly together into the film), with the line "From the listing photos to one film." and a film other than the hero's. Mockup: `docs/redesign/mocks/film-a.html`.
