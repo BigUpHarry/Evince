@@ -36,5 +36,5 @@
 ## 7 Dec 2026 · Film library
 
 - Harry added three films: 40 Tralee Terrace, Bayleys New Plymouth (demo), 72 Waiheke Road. The originals (240–630 MB, with sound and end cards) are too big for GitHub's 100 MB limit, so they stay with Harry.
-- Clean web copies are in `public/videos/films/`, each cut before its first logo or agent card, with no sound (720p, 30 fps, about 1 Mbps): 40-tralee-terrace.mp4 (0–39.5 s, 5.7 MB), bayleys-new-plymouth.mp4 (0–89 s, 11.3 MB), 72-waiheke-road.mp4 (0–78 s, 9.9 MB). First-frame posters are in `public/images/films/`.
+- Clean web copies are in `public/videos/films/`, each cut before its first logo or agent card, with no sound (720p, 30 fps, about 1 Mbps): 40-tralee-terrace.mp4 (0–39.5 s, 5.7 MB), bayleys-new-plymouth.mp4 (0–89 s, 11.3 MB), 72-waiheke-road.mp4 (0–78 s, 9.9 MB). First-frame posters are in `public/images/films/`. Added the same day: 22-wharf-road.mp4 (from "22 wharf blank video", which has no text; 0–68.6 s, before a cut to black; 8.7 MB).
 - Film section: Harry picked option A (photos fly together into the film), with the line "From the listing photos to one film." and a film other than the hero's. Mockup: `docs/redesign/mocks/film-a.html`.
