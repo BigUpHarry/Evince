@@ -38,14 +38,21 @@ export function Hero() {
           <span className="block whitespace-nowrap">the photos you</span>{" "}
           <em className="block font-light whitespace-nowrap text-primary-deeper">already have.</em>
         </motion.h1>
-        <div className="mt-8 grid gap-8 md:mt-12 lg:grid-cols-[1fr_1.1fr] lg:items-end lg:gap-16">
-          <motion.p {...anim} custom={1} className="max-w-[36ch] text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl">
-            Live in 48 hours. No shoot. Made for New Zealand real estate.
-          </motion.p>
-          <motion.div {...anim} custom={2}>
-            <DoorRows />
-          </motion.div>
-        </div>
+        {/* Fact strip. On phones the last fact takes its own line, so no dot is left hanging. */}
+        <motion.ul
+          {...anim}
+          custom={1}
+          className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-foreground/75 md:text-lg"
+        >
+          <li>Live in 48 hours</li>
+          <li aria-hidden className="h-1 w-1 rounded-full bg-primary" />
+          <li>No shoot</li>
+          <li aria-hidden className="hidden h-1 w-1 rounded-full bg-primary sm:block" />
+          <li className="basis-full sm:basis-auto">Made for New Zealand real estate</li>
+        </motion.ul>
+        <motion.div {...anim} custom={2} className="mt-10 lg:mt-16">
+          <DoorRows className="lg:grid lg:grid-cols-2 lg:gap-x-12" />
+        </motion.div>
       </div>
     </section>
   )
