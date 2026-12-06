@@ -38,3 +38,10 @@
 - Harry added three films: 40 Tralee Terrace, Bayleys New Plymouth (demo), 72 Waiheke Road. The originals (240–630 MB, with sound and end cards) are too big for GitHub's 100 MB limit, so they stay with Harry.
 - Clean web copies are in `public/videos/films/`, each cut before its first logo or agent card, with no sound (720p, 30 fps, about 1 Mbps): 40-tralee-terrace.mp4 (0–39.5 s, 5.7 MB), bayleys-new-plymouth.mp4 (0–89 s, 11.3 MB), 72-waiheke-road.mp4 (0–78 s, 9.9 MB). First-frame posters are in `public/images/films/`. Added the same day: 22-wharf-road.mp4 (from "22 wharf blank video", which has no text; 0–68.6 s, before a cut to black; 8.7 MB).
 - Film section: Harry picked option A (photos fly together into the film), with the line "From the listing photos to one film." and a film other than the hero's. Mockup: `docs/redesign/mocks/film-a.html`.
+
+## 7 Dec 2026 · Photos to film
+
+- The plain demo film under the hero is gone. Harry first placed it after the listing count, then compared and moved it right under the hero: "From the listing photos to one film.", where eight scattered photos gather as you scroll and become the playing film (`components/home/photos-to-film.tsx`).
+- Film: 40 Tralee Terrace for now. Swappable in one line (`PHOTOS_TO_FILM_ID` in `lib/photos-to-film.ts`); stills for all four library films are in `public/images/films/<film>/`.
+- Phones: the photos spread less so they stay on screen. Reduced motion: a still grid of the photos, then the film with controls.
+- The photos are frames from the film until Harry supplies the real listing photos.

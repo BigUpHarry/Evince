@@ -1,16 +1,15 @@
 import { Header } from "@/components/site/header"
 import { Footer } from "@/components/site/footer"
 import { Section } from "@/components/site/section"
-import { ScrollPlayFilm } from "@/components/site/film"
 import { TwoDoors } from "@/components/site/two-doors"
 import { Loader } from "@/components/site/loader/loader"
 import { Hero } from "@/components/home/hero"
 import { ListingCount } from "@/components/home/listing-count"
 import { WorkedWith } from "@/components/home/worked-with"
+import { PhotosToFilm } from "@/components/home/photos-to-film"
 import { FilmRow } from "@/components/home/film-row"
 import { OurStory } from "@/components/home/our-story"
 import { Cta } from "@/components/home/cta"
-import { FEATURED_FILM_ID, getProject } from "@/lib/projects"
 
 export default function Page() {
   return (
@@ -18,9 +17,7 @@ export default function Page() {
       <Header />
       <main>
         <Hero />
-        <Section id="film">
-          <ScrollPlayFilm project={getProject(FEATURED_FILM_ID)} className="mx-auto max-w-4xl" />
-        </Section>
+        <PhotosToFilm />
         <ListingCount />
         <WorkedWith />
         <TwoDoors />
