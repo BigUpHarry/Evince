@@ -180,6 +180,17 @@
   .site-loader * { animation-duration: .01s !important; animation-delay: 0s !important; }
 }
 
+/* ---------- Worked with: rolling credits ---------- */
+.credits-window { mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
+.credits-roll { animation: credits-roll 18s linear infinite; }
+.credits-window:hover .credits-roll { animation-play-state: paused; }
+@keyframes credits-roll { to { transform: translateY(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .credits-window { height: auto; mask-image: none; -webkit-mask-image: none; }
+  .credits-roll { animation: none; }
+  .credits-roll > [aria-hidden] { display: none; }
+}
+
 /* ---------- Vimeo: crop letterboxing, player chrome is ours ---------- */
 .vimeo-fill iframe { position: absolute; inset: 0; width: 100%; height: 100%; transform: scale(1.35); transform-origin: center; pointer-events: none; }
 

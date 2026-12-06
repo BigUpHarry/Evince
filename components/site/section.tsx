@@ -15,8 +15,9 @@ export function Section({
   children: React.ReactNode
 }) {
   return (
-    <section id={id} className={cn("scroll-mt-24 px-6 py-20 md:py-28", className)}>
-      <div className="mx-auto max-w-6xl">
+    <section id={id} className={cn("scroll-mt-24 py-20 md:py-28", className)}>
+      {/* Padding inside the width limit, like the header, so content lines up with the logo. */}
+      <div className="mx-auto max-w-6xl px-6">
         {(eyebrow || heading) && (
           <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
             {eyebrow && (

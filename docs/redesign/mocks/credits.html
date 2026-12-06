@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rolling credits: names or logos</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--ink:#1a1a1a;--muted:#5c5850;--deeper:#1f5f58}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+.label{background:var(--ink);color:#fff;font-size:13px;padding:8px 24px}
+.wrap{max-width:1152px;margin:0 auto;padding:72px 24px}
+.roll{display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.roll{grid-template-columns:1fr 1fr;gap:72px}}
+h3{font-family:'Newsreader',serif;font-weight:350;font-size:clamp(30px,4vw,48px);margin:0;line-height:1.05;letter-spacing:-.02em}
+h3 em{font-weight:300;color:var(--deeper)}
+.window{height:260px;overflow:hidden;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.col{animation:up 16s linear infinite;display:flex;flex-direction:column;align-items:center}
+.col>*{height:72px;display:flex;align-items:center;justify-content:center}
+.col .t{font-family:'Newsreader',serif;font-size:30px}
+.col img{height:30px;width:auto}
+.col img.tall{height:44px}
+.col img.box{height:38px}
+.raster{mix-blend-mode:multiply;filter:grayscale(1) contrast(9)}
+.grey .raster{opacity:.5}
+@keyframes up{to{transform:translateY(-50%)}}
+@media(prefers-reduced-motion:reduce){.col{animation:none}}
+</style></head><body>
+<div class="label"><b>Names</b> (as before)</div>
+<div class="wrap roll"><h3>Already rolling for agents at <em>these agencies.</em></h3><div class="window"><div class="col" id="t"></div></div></div>
+<div class="label"><b>Black logos</b></div>
+<div class="wrap roll"><h3>Already rolling for agents at <em>these agencies.</em></h3><div class="window"><div class="col" id="b"></div></div></div>
+<div class="label"><b>Grey logos</b></div>
+<div class="wrap roll grey"><h3>Already rolling for agents at <em>these agencies.</em></h3><div class="window"><div class="col" id="g"></div></div></div>
+<script>
+const names=["Waiheke Homes","Bayleys","Harcourts","Ray White","Barfoot & Thompson"];
+const files=["waiheke-homes","bayleys","harcourts","ray-white","barfoot-thompson"];
+const twice=a=>[...a,...a];
+document.getElementById('t').innerHTML=twice(names).map(n=>`<div class="t">${n}</div>`).join('');
+for (const [id,v] of [['b','black'],['g','grey']]) document.getElementById(id).innerHTML=twice(files).map((f,i)=>`<div>${f==='waiheke-homes'?`<img class="tall" src="logos/waiheke-homes-${v}.png" alt="${names[i]}">`:`<img class="${/bayleys|barfoot/.test(f)?'box':''}" src="logos/${f}-${v}.svg" alt="${names[i]}">`}</div>`).join('');
+</script></body></html>

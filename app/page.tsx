@@ -6,6 +6,7 @@ import { TwoDoors } from "@/components/site/two-doors"
 import { Loader } from "@/components/site/loader/loader"
 import { Hero } from "@/components/home/hero"
 import { ListingCount } from "@/components/home/listing-count"
+import { WorkedWith } from "@/components/home/worked-with"
 import { FilmRow } from "@/components/home/film-row"
 import { OurStory } from "@/components/home/our-story"
 import { Cta } from "@/components/home/cta"
@@ -21,6 +22,7 @@ export default function Page() {
           <ScrollPlayFilm project={getProject(FEATURED_FILM_ID)} className="mx-auto max-w-4xl" />
         </Section>
         <ListingCount />
+        <WorkedWith />
         <TwoDoors />
         <FilmRow />
         <Section heading="How it works">

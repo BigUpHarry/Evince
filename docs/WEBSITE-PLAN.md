@@ -30,7 +30,7 @@ Build it in two phases. Phase 1 ships first and must be live while Harry's outre
 | Staging example | public/images/before-staging.jpg and after-staging.jpg |
 | Film pages | All delivered films live on a neutral domain (recommended: homefilm.nz), never on evincevideos.co.nz. See section 17. |
 | Company name, NZBN | Not shown for now. |
-| Proof number | Our count, November 2026: 200 current listings, 124 had no video. Auckland 73 of 100 had none. Taranaki 51 of 100 had none. |
+| Proof number | Our count, November 2026: 200 current listings, 124 had no video. Auckland 73 of 100 had none. Taranaki 51 of 100 had none. *Changed by Harry, 6 Dec 2026: Home shows Auckland (73 of 100, November 2026) and New Zealand (380 of 545 sampled on Trade Me, OneRoof and realestate.co.nz, December 2026: 7 in 10). Taranaki is no longer shown.* |
 | Loader | Home only. Not on /agents or /photographers. |
 | Films | Play on click. Never a looping background. *Changed by Harry, 6 Dec 2026: the Home demo film plays muted as it scrolls into view, and the Home hero has a muted, faded background film (see docs/redesign/LOG.md).* |
 
