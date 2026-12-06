@@ -20,28 +20,32 @@ export function Hero() {
   const anim = { variants: rise, initial: "hidden", animate: revealed ? "shown" : "hidden" } as const
 
   return (
-    <section className="relative flex min-h-[100svh] flex-col overflow-hidden px-6 pt-32 pb-12 md:pb-16">
+    <section className="relative flex min-h-[100svh] flex-col overflow-hidden pt-32 pb-12 md:pb-16">
       <motion.div className="absolute inset-0 z-0" style={{ y: reduce ? 0 : bgY }}>
         <HeroBackdrop className="scale-110" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/70 to-background" />
       </motion.div>
 
-      <div className="relative z-10 mx-auto mt-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
-        <div>
-          <motion.h1
-            {...anim}
-            custom={0}
-            className="max-w-[13ch] font-serif text-[clamp(2.75rem,8.4vw,6.25rem)] leading-[0.98] font-[350] tracking-[-0.02em] text-balance text-foreground"
-          >
-            Listing films from the photos you <em className="font-light text-primary-deeper">already have.</em>
-          </motion.h1>
-          <motion.p {...anim} custom={1} className="mt-5 max-w-[40ch] text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl">
+      {/* Same width and padding as the header, so the headline lines up with the logo. */}
+      <div className="relative z-10 mx-auto mt-auto w-full max-w-6xl px-6">
+        <motion.h1
+          {...anim}
+          custom={0}
+          className="font-serif text-[clamp(2.1rem,9.8vw,5.25rem)] leading-[1] font-[350] tracking-[-0.02em] text-foreground"
+        >
+          {/* Three lines at every width. */}
+          <span className="block whitespace-nowrap">Listing films from</span>{" "}
+          <span className="block whitespace-nowrap">the photos you</span>{" "}
+          <em className="block font-light whitespace-nowrap text-primary-deeper">already have.</em>
+        </motion.h1>
+        <div className="mt-8 grid gap-8 md:mt-12 lg:grid-cols-[1fr_1.1fr] lg:items-end lg:gap-16">
+          <motion.p {...anim} custom={1} className="max-w-[36ch] text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl">
             Live in 48 hours. No shoot. Made for New Zealand real estate.
           </motion.p>
+          <motion.div {...anim} custom={2}>
+            <DoorRows />
+          </motion.div>
         </div>
-        <motion.div {...anim} custom={2}>
-          <DoorRows />
-        </motion.div>
       </div>
     </section>
   )

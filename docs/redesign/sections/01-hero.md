@@ -14,7 +14,7 @@
 
 **Design (option A of `docs/redesign/mocks/hero.html`)**
 - **Type, site wide:** Newsreader (headings, optical sizes, italics) and Hanken Grotesk (body), both free (OFL) via `next/font/google`. DM Serif Display stays only for the "Evince" wordmark, since it is part of the logo.
-- **Layout:** the headline sits low and left, with "already have." in deep-teal italic. On wide screens the two doors sit to its right; on phones they stack under it.
+- **Layout:** the headline is three fixed lines ("Listing films from / the photos you / already have.", the last in deep-teal italic), lined up with the header logo at every width. Below it, the subline and the two doors sit side by side on wide screens and stack on phones. Harry asked for three lines, not four, on 6 Dec 2026.
 - **Doors:** two full-width rows separated by thin rules. Each has the audience in the heading face, one line of promise, and a round arrow that fills and turns on hover or focus. Photographers come first. They are real links with 44 px+ touch targets.
 - **Cut:** the scroll arrow and the price line.
 - **Motion:** the existing staggered rise (EASE_OUT) after the loader reveals the page; parallax on the background as now. Reduced motion: no movement.
