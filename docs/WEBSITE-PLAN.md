@@ -32,7 +32,7 @@ Build it in two phases. Phase 1 ships first and must be live while Harry's outre
 | Company name, NZBN | Not shown for now. |
 | Proof number | Our count, November 2026: 200 current listings, 124 had no video. Auckland 73 of 100 had none. Taranaki 51 of 100 had none. |
 | Loader | Home only. Not on /agents or /photographers. |
-| Films | Play on click. Never a looping background. |
+| Films | Play on click. Never a looping background. *Changed by Harry, 6 Dec 2026: the Home demo film plays muted as it scrolls into view, and the Home hero has a muted, faded background film (see docs/redesign/LOG.md).* |
 
 ## 3. Rules for the whole site
 

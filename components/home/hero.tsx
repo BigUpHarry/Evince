@@ -1,7 +1,7 @@
 "use client"
 
-import Image from "next/image"
 import { motion, useScroll, useTransform, type Variants } from "framer-motion"
+import { HeroBackdrop } from "@/components/home/hero-backdrop"
 import { DoorRows } from "@/components/site/two-doors"
 import { useRevealed } from "@/components/site/loader/use-revealed"
 import { useReducedMotionSafe } from "@/components/site/use-reduced-motion-safe"
@@ -22,14 +22,7 @@ export function Hero() {
   return (
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden px-6 pt-32 pb-12 md:pb-16">
       <motion.div className="absolute inset-0 z-0" style={{ y: reduce ? 0 : bgY }}>
-        <Image
-          src="/images/hero-property.jpg"
-          alt="Property interior with warm golden sunlight"
-          fill
-          priority
-          sizes="100vw"
-          className="scale-110 object-cover"
-        />
+        <HeroBackdrop className="scale-110" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/70 to-background" />
       </motion.div>
 

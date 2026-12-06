@@ -18,3 +18,10 @@
 - Copy test: no prices on Home.
 
 **Specs:** `docs/redesign/sections/00-loader.md`, `01-hero.md`, `02-film.md`. Mockups in `docs/redesign/mocks/`.
+
+## 6 Dec 2026 · Hero background film
+
+- Harry tried a film behind the hero (first the Boutique Hotel film, then his 11 Pacific Parade film from the bedroom shot) and chose to keep it.
+- Clip: first 57.5–89.4 s of the Pacific Parade film (4.0 MB). Harry then asked for a longer loop: it now continues with 0–4.8 s and 9.8–57.5 s, skipping the title card, for 84 s and 8.6 MB (720p, 30 fps, 0.8 Mbps). No logos, agent or sound; every second was checked. Harry then chose to start from the film's own opening instead: 0–4.8 s and 9.8–89.4 s (84 s, 8.6 MB), with a new beach poster.
+- `HeroBackdrop` shows the poster first, plays the film only when reduced motion, Save-Data and slow connections allow, and pauses it off screen. Logic in `lib/hero-film.ts` with tests.
+- Plan rule "never a looping background" amended for the Home hero (WEBSITE-PLAN.md §2).
