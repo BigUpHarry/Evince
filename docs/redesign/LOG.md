@@ -106,3 +106,9 @@
 - Prices and the GST line are gone from /photographers; copy-rules now checks it. The old Vimeo click-to-play test went with the old demo film.
 - Partner spots come from `lib/partner-spots.ts` (5 total, 1 taken). Details in `docs/redesign/sections/photographers.md`.
 - Form B picked and built (all four fields on the teal band). "Or call Harry" became "Or email us:". Founders titled "Co-founder" in the questions section.
+
+## 7 Dec 2026: /about rebuilt (idea C)
+
+- Three whole-page ideas in `docs/redesign/mocks/about/index.html`; Harry tried A, then picked C, a note from us.
+- Order: "Who makes *your films.*", then a short note signed "Harry & Andre" in the plan's own words, with both founders (Co-founder, LinkedIn) fixed beside it on desktop; "What we *promise.*" in three ruled columns on white; "For *photographers.*" on the deep teal band with a row to /photographers; "Talk to *us.*" with email first, phone, the reply line and Pick your path.
+- Nothing new claimed.
