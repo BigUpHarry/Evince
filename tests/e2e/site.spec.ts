@@ -149,18 +149,19 @@ test("agents order link from outreach keeps the tier", async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-test("photographers page explains the partnership without the wholesale rate", async ({ page }) => {
+test("photographers page explains the partnership without prices", async ({ page }) => {
   await page.goto("/photographers")
   await expect(page.locator("h1")).toHaveText("Add video to every shoot. Without filming it.")
   const main = page.locator("main")
-  await expect(main.getByText("1 free film from a recent shoot. For photography businesses. No contract, no minimum.")).toBeVisible()
-  await expect(main.getByText("We never contact your agents. Your clients stay yours.")).toBeVisible()
-  await expect(main).toContainText("$229 to $279")
-  for (const rate of ["$129", "$109", "+$49"]) await expect(main).not.toContainText(rate)
-  await expect(main.getByText("We're taking 5 partners this summer.")).toBeVisible()
-  await expect(main).not.toContainText("Auckland and Taranaki")
-  await expect(main).toContainText("You have 14 days to try it with them.")
+  await expect(main.getByText("1 free film from a recent shoot. No contract, no minimum.")).toBeVisible()
+  await expect(main.getByText("We never contact your agents.").first()).toBeVisible()
+  for (const price of ["$229", "$279", "$129", "$109", "+$49", "GST"]) await expect(main).not.toContainText(price)
+  await expect(main.getByText(/of 5 partner spots/)).toBeVisible()
+  await expect(main).toContainText("14 days to try it with them")
+  await expect(main).toContainText("Virtually staged")
 
+  await main.getByRole("link", { name: /Get my free film/ }).click()
+  await expect(page.locator("#order")).toBeInViewport()
   await page.getByRole("button", { name: "Send my gallery" }).click()
   for (const msg of ["Enter your name", "Enter a phone number or email", "Enter your business name", "Paste a link to a recent gallery"]) {
     await expect(page.locator("#order").getByText(msg)).toBeVisible()
@@ -225,16 +226,6 @@ test("hero button keeps the tier from an outreach link", async ({ page }) => {
   await expect(page.locator("#order")).toBeInViewport()
   await expect(page).toHaveURL(/tier=campaign-pack/)
   await expect(page.locator("#order").getByText("Your film:")).toContainText("Campaign Pack")
-})
-
-test("pressing play starts the film once and keeps keyboard focus", async ({ browser }) => {
-  const context = await browser.newContext({ reducedMotion: "reduce" })
-  const page = await context.newPage()
-  await page.goto("/photographers")
-  await page.getByRole("button", { name: "Play Modern Family Residence" }).click()
-  await expect(page.locator('iframe[src*="vimeo"]')).toHaveAttribute("src", /autoplay=1/)
-  await expect(page.locator(":focus")).toHaveAttribute("aria-label", /video/)
-  await context.close()
 })
 
 test("forms can't be sent before the page is ready", async ({ browser }) => {

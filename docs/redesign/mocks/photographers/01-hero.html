@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photographers hero ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f6f1e8; --surface: #fffdf9; --white: #ffffff; --ink: #1a1a1a; --muted: #5c5850;
+    --teal: #39998e; --teal-deep: #1f5f58; --sage-light: #a8d5cd; --sage: #7fbfb5; --butter: #ffdc7c;
+    --rule: rgba(26,26,26,.15); --ease: cubic-bezier(.22,1,.36,1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--cream); color: var(--ink); font-family: "Hanken Grotesk", system-ui, sans-serif; font-size: 16px; line-height: 1.55; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: 100%; max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+  .serif { font-family: "Newsreader", Georgia, serif; font-optical-sizing: auto; font-weight: 350; letter-spacing: -0.02em; }
+  h1 { margin: 0; font-family: "Newsreader", Georgia, serif; font-optical-sizing: auto; font-weight: 350; letter-spacing: -0.02em; line-height: 1; }
+  h1 em, .cta-title em { font-style: italic; font-weight: 300; color: var(--teal-deep); }
+  h1 .line { display: block; }
+  .proposed { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--muted); border: 1px dashed rgba(26,26,26,.3); border-radius: 4px; padding: 2px 8px; }
+
+  /* Mock label bar */
+  .label-bar { background: var(--ink); color: var(--cream); font-size: 14px; padding: 10px 0; }
+  .label-bar b { font-weight: 600; }
+
+  /* Fake site header for context */
+  .site-header { position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding-top: 24px; }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .wordmark { display: flex; align-items: center; gap: 8px; font-family: "DM Serif Display", Georgia, serif; font-size: 26px; line-height: 1; }
+  .wordmark svg { width: 30px; height: 30px; }
+  .site-header .menu { font-size: 15px; color: var(--muted); }
+
+  /* Fact strip */
+  .facts { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 16px; color: rgba(26,26,26,.75); }
+  .facts .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--teal); }
+  @media (min-width: 768px) { .facts { font-size: 18px; } }
+
+  /* Ruled-row call to action (same as /agents) */
+  .cta { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 24px; row-gap: 4px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 20px 0; transition: padding .5s var(--ease); }
+  .cta:hover, .cta:focus-visible { padding-left: 12px; outline: none; }
+  .cta-title { font-family: "Newsreader", Georgia, serif; font-optical-sizing: auto; font-weight: 350; letter-spacing: -0.02em; font-size: 28px; line-height: 1.15; }
+  .cta-note { grid-column: 1; font-size: 15px; color: var(--muted); }
+  .cta-arrow { grid-column: 2; grid-row: 1 / span 2; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; transition: transform .5s var(--ease), background .5s var(--ease), color .5s var(--ease); }
+  .cta:hover .cta-arrow, .cta:focus-visible .cta-arrow { transform: rotate(-45deg); background: var(--ink); color: var(--cream); }
+  @media (min-width: 768px) { .cta-title { font-size: 40px; } }
+
+  /* Example studio logo (placeholder white label branding) */
+  .studio { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-family: "Newsreader", Georgia, serif; line-height: 1; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+  .studio svg { width: 22px; height: 22px; flex: none; }
+  .studio .name { font-size: 15px; font-weight: 400; letter-spacing: 0.01em; }
+  .studio .name small { display: block; font-family: "Hanken Grotesk", sans-serif; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; opacity: .85; margin-top: 3px; }
+  .example-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .example-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+  .watch { position: absolute; display: inline-flex; align-items: center; gap: 6px; background: rgba(26,26,26,.78); color: #fff; font-size: 12px; padding: 5px 10px; border-radius: 999px; }
+
+  /* Reveal motion */
+  .rise { opacity: 0; transform: translateY(22px); animation: rise .9s var(--ease) forwards; }
+  .rise.d1 { animation-delay: .12s; } .rise.d2 { animation-delay: .24s; } .rise.d3 { animation-delay: .36s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  /* ================= A · Signed reel ================= */
+  .a { position: relative; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; padding: 128px 0 48px; }
+  .a-back { position: absolute; inset: 0; z-index: 0; }
+  .a-back video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); }
+  .a-back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(246,241,232,.9), rgba(246,241,232,.7) 50%, var(--cream)); }
+  .a .wrap { position: relative; z-index: 1; margin-top: auto; }
+  .a-grid { display: grid; gap: 28px; }
+  .a h1 { font-size: clamp(2.5rem, 10.4vw, 6rem); }
+  .a-sub { max-width: 36ch; font-size: 17px; margin: 20px 0 0; }
+  .a .cta { margin-top: 32px; }
+  .reel { position: relative; width: 180px; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #222; box-shadow: 0 24px 48px -24px rgba(26,26,26,.45); }
+  .reel video { width: 100%; height: 100%; object-fit: cover; }
+  .reel .studio { position: absolute; left: 12px; top: 14px; }
+  .reel .endcard { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 12px 14px; background: linear-gradient(to top, rgba(26,26,26,.7), transparent); color: #fff; font-size: 12px; line-height: 1.35; }
+  .reel .endcard b { display: block; font-family: "Newsreader", serif; font-weight: 400; font-size: 15px; }
+  .a-reel-col { display: flex; flex-direction: column; align-items: flex-start; }
+  .a-reel-col .pair { display: flex; gap: 12px; align-items: flex-end; }
+  .a-reel-col .pair .reel + .reel { width: 120px; opacity: .95; }
+  @media (min-width: 1024px) {
+    .a-grid { grid-template-columns: 1.3fr .7fr; align-items: end; gap: 48px; }
+    .a-sub { font-size: 20px; }
+    .reel { width: 230px; }
+    .a-reel-col { align-items: flex-end; }
+  }
+  @media (max-width: 1023px) { .a-reel-col { order: 3; } }
+
+  /* ================= B · Gallery in, film out (teal band) ================= */
+  .b { background: var(--teal-deep); color: var(--cream); padding: 128px 0 64px; position: relative; overflow: hidden; }
+  .b .site-header .wordmark, .b .site-header .menu { color: var(--cream); }
+  .b h1 { font-size: clamp(2.6rem, 11vw, 6.25rem); }
+  .b h1 em { color: var(--sage-light); }
+  .b-top { display: grid; gap: 20px; }
+  .b-sub { max-width: 40ch; font-size: 17px; margin: 0; color: rgba(246,241,232,.9); }
+  .b .proposed { color: rgba(246,241,232,.75); border-color: rgba(246,241,232,.35); }
+  .flow { margin-top: 44px; display: grid; gap: 16px; align-items: center; }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .gallery img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; }
+  .flow-cap { font-size: 14px; color: rgba(246,241,232,.75); margin-top: 8px; }
+  .link { display: flex; align-items: center; gap: 12px; color: var(--sage-light); font-family: "Newsreader", serif; font-style: italic; font-weight: 300; font-size: 22px; }
+  .link .bar { flex: 1; height: 1px; background: rgba(246,241,232,.35); position: relative; overflow: hidden; }
+  .link .bar::after { content: ""; position: absolute; inset: 0; background: var(--sage-light); transform: scaleX(0); transform-origin: left; animation: draw 1.4s var(--ease) .9s forwards; }
+  @keyframes draw { to { transform: scaleX(1); } }
+  .film { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #111; }
+  .film video { width: 100%; height: 100%; object-fit: cover; }
+  .film .studio { position: absolute; right: 14px; bottom: 14px; }
+  .film .watch { left: 12px; top: 12px; }
+  .b .cta { margin-top: 40px; border-color: rgba(246,241,232,.25); }
+  .b .cta-title em { color: var(--sage-light); }
+  .b .cta-note { color: rgba(246,241,232,.75); }
+  .b .cta-arrow { border-color: var(--cream); }
+  .b .cta:hover .cta-arrow, .b .cta:focus-visible .cta-arrow { background: var(--cream); color: var(--teal-deep); }
+  .b .example-tag { color: rgba(246,241,232,.75); }
+  .b .example-tag::before { background: var(--sage-light); }
+  .gallery img { opacity: 0; animation: fade .6s var(--ease) forwards; }
+  .gallery img:nth-child(2) { animation-delay: .08s; } .gallery img:nth-child(3) { animation-delay: .16s; } .gallery img:nth-child(4) { animation-delay: .24s; }
+  .gallery img:nth-child(5) { animation-delay: .32s; } .gallery img:nth-child(6) { animation-delay: .4s; } .gallery img:nth-child(7) { animation-delay: .48s; } .gallery img:nth-child(8) { animation-delay: .56s; }
+  @keyframes fade { to { opacity: 1; } }
+  @media (min-width: 900px) {
+    .b-top { grid-template-columns: 1.2fr 1fr; align-items: end; gap: 48px; }
+    .b-sub { font-size: 20px; }
+    .flow { grid-template-columns: 1fr 140px 1.25fr; gap: 24px; }
+    .link { flex-direction: column; gap: 8px; text-align: center; }
+    .link .bar { width: 100%; flex: none; }
+  }
+  @media (max-width: 899px) { .gallery { grid-template-columns: repeat(4, 1fr); } }
+
+  /* ================= C · Put your name on it (white) ================= */
+  .c { background: var(--white); padding: 128px 0 72px; position: relative; overflow: hidden; }
+  .c-grid { display: grid; gap: 32px; }
+  .c h1 { font-size: clamp(2.5rem, 10.6vw, 5.5rem); }
+  .c-sub { max-width: 36ch; font-size: 17px; margin: 20px 0 0; }
+  .c .cta { margin-top: 32px; }
+  .c-film { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #111; }
+  .c-film video { width: 100%; height: 100%; object-fit: cover; }
+  .c-film .studio { position: absolute; left: 16px; top: 16px; }
+  .c-film .studio .name { font-size: 17px; }
+  .c-film .lower { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 16px 16px; background: linear-gradient(to top, rgba(26,26,26,.72), transparent); color: #fff; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .c-film .lower .addr { font-family: "Newsreader", serif; font-size: 20px; line-height: 1.1; }
+  .c-film .lower .addr small { display: block; font-family: "Hanken Grotesk", sans-serif; font-size: 12px; opacity: .85; margin-top: 4px; }
+  .c-film .lower .by { font-size: 12px; text-align: right; opacity: .9; }
+  .c-film .lower .by b { display: block; font-family: "Newsreader", serif; font-weight: 400; font-size: 15px; }
+  .swap { display: inline-block; transition: opacity .35s var(--ease); }
+  .try { margin-top: 14px; display: grid; gap: 6px; }
+  .try label { font-size: 14px; color: var(--muted); }
+  .try input { font: inherit; font-family: "Newsreader", serif; font-size: 22px; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--rule); padding: 6px 0; width: 100%; max-width: 420px; border-radius: 0; }
+  .try input:focus { outline: none; border-bottom-color: var(--teal); }
+  .try .hint { font-size: 13px; color: var(--muted); }
+  @media (min-width: 1024px) {
+    .c-grid { grid-template-columns: 1fr 1.1fr; align-items: center; gap: 56px; }
+    .c-sub { font-size: 20px; }
+  }
+  @media (max-width: 1023px) { .c-media { order: 2; } }
+  @media (max-width: 480px) { .c-film .lower .addr { font-size: 16px; } .c-film .lower .by { display: none; } }
+
+  .notes { background: var(--surface); border-top: 1px solid var(--rule); padding: 20px 0 28px; font-size: 14px; color: var(--muted); }
+  .notes p { margin: 6px 0; max-width: 80ch; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise, .gallery img { animation: none; opacity: 1; transform: none; }
+    .link .bar::after { animation: none; transform: none; }
+    .cta, .cta-arrow, .swap { transition: none; }
+    .a-back video { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ A -->
+<div class="label-bar"><div class="wrap"><b>A · Signed reel.</b> The /agents hero structure (film behind a cream fade, big type, one ruled row), plus a vertical reel signed with the photographer's studio name. Cream.</div></div>
+<section class="a" aria-label="Idea A">
+  <header class="site-header"><div class="wrap">
+    <span class="wordmark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#39998e" stroke-width="2"/><path d="M26 13H15v14h11M15 20h9" fill="none" stroke="#1a1a1a" stroke-width="2"/></svg>Evince</span>
+    <span class="menu">Menu</span>
+  </div></header>
+  <div class="a-back"><video data-inview muted loop playsinline preload="metadata" poster="../media/bayleys-new-plymouth-poster.jpg"><source src="../media/bayleys-new-plymouth.mp4" type="video/mp4"></video></div>
+  <div class="wrap">
+    <div class="a-grid">
+      <div>
+        <h1 class="rise">
+          <span class="line">Add video to</span>
+          <span class="line">every shoot.</span>
+          <em class="line">Without filming it.</em>
+        </h1>
+        <p class="a-sub rise d1">We turn your delivered gallery into a listing film and vertical reel in your branding, in 48 hours. You sell it to your agents. We make it.</p>
+        <ul class="facts rise d1">
+          <li>48 hours</li><li class="dot" aria-hidden="true"></li>
+          <li>Your branding only</li><li class="dot" aria-hidden="true"></li>
+          <li>No time on site</li>
+        </ul>
+      </div>
+      <div class="a-reel-col rise d2">
+        <div class="reel">
+          <video data-inview muted loop playsinline preload="metadata" poster="../media/22-wharf-road-reel-poster.jpg"><source src="../media/22-wharf-road-reel.mp4" type="video/mp4"></video>
+          <span class="studio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M5 15h14M8 11h8" stroke="#fff" stroke-width="1.5"/></svg><span class="name">Harbour Light<small>Photography</small></span></span>
+          <div class="endcard">Film by<b>Harbour Light Photography</b></div>
+        </div>
+        <span class="example-tag">Example branding. Yours goes here.</span>
+      </div>
+    </div>
+    <a class="cta rise d3" href="#order">
+      <span class="cta-title">Get my <em>free film</em></span>
+      <span class="cta-note">1 free film from a recent shoot. For photography businesses. No contract, no minimum.</span>
+      <span class="cta-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================ B -->
+<div class="label-bar"><div class="wrap"><b>B · Gallery in, film out.</b> The whole deal in one picture: your stills, 48 hours, a film with your logo on it. On the deep teal band, so the page opens off the beige.</div></div>
+<section class="b" aria-label="Idea B">
+  <header class="site-header"><div class="wrap">
+    <span class="wordmark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#a8d5cd" stroke-width="2"/><path d="M26 13H15v14h11M15 20h9" fill="none" stroke="#f6f1e8" stroke-width="2"/></svg>Evince</span>
+    <span class="menu">Menu</span>
+  </div></header>
+  <div class="wrap">
+    <div class="b-top">
+      <div class="rise">
+        <h1><span class="line">Send a gallery.</span><em class="line">Sell a film.</em></h1>
+        <span class="proposed">Proposed headline</span>
+      </div>
+      <p class="b-sub rise d1">Forward us a delivered gallery. In 48 hours you get a listing film and a vertical reel in your branding, made from those photos. You offer it to your agents at your price. You never film a thing.</p>
+    </div>
+
+    <div class="flow" aria-label="Your gallery becomes a listing film in your branding within 48 hours">
+      <div>
+        <div class="gallery">
+          <img src="../media/40-tralee-terrace-still-1.jpg" alt="">
+          <img src="../media/40-tralee-terrace-still-2.jpg" alt="">
+          <img src="../media/40-tralee-terrace-still-3.jpg" alt="">
+          <img src="../media/40-tralee-terrace-still-4.jpg" alt="">
+          <img src="../media/40-tralee-terrace-still-5.jpg" alt="">
+          <img src="../media/40-tralee-terrace-still-6.jpg" alt="">
+          <img src="../media/40-tralee-terrace-still-7.jpg" alt="">
+          <img src="../media/40-tralee-terrace-still-8.jpg" alt="">
+        </div>
+        <div class="flow-cap">Your delivered gallery</div>
+      </div>
+      <div class="link" aria-hidden="true"><span class="bar"></span><span>48 hours</span><span class="bar"></span></div>
+      <div>
+        <div class="film">
+          <video data-inview muted loop playsinline preload="metadata" poster="../media/40-tralee-terrace-poster.jpg"><source src="../media/40-tralee-terrace.mp4" type="video/mp4"></video>
+          <span class="watch">&#9654; Watch</span>
+          <span class="studio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M5 15h14M8 11h8" stroke="#fff" stroke-width="1.5"/></svg><span class="name">Your Studio<small>Real estate photography</small></span></span>
+        </div>
+        <span class="example-tag">Your listing film, carrying your branding only (example)</span>
+      </div>
+    </div>
+
+    <a class="cta" href="#order">
+      <span class="cta-title">Send my <em>gallery</em></span>
+      <span class="cta-note">Your first film is free, from a recent shoot. No contract, no minimum.</span>
+      <span class="cta-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================ C -->
+<div class="label-bar"><div class="wrap"><b>C · Put your name on it.</b> A listing film with a live name slot: type your studio name and watch it land on the film. Makes "white label" personal in two seconds. White section.</div></div>
+<section class="c" aria-label="Idea C">
+  <header class="site-header"><div class="wrap">
+    <span class="wordmark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#39998e" stroke-width="2"/><path d="M26 13H15v14h11M15 20h9" fill="none" stroke="#1a1a1a" stroke-width="2"/></svg>Evince</span>
+    <span class="menu">Menu</span>
+  </div></header>
+  <div class="wrap">
+    <div class="c-grid">
+      <div>
+        <h1 class="rise"><span class="line">Your name on</span><span class="line">every</span><em class="line">listing film.</em></h1>
+        <span class="proposed rise d1">Proposed headline</span>
+        <p class="c-sub rise d1">Add video to every shoot without filming it. Send us a delivered gallery and in 48 hours you get a listing film and vertical reel in your branding, ready to sell to your agents.</p>
+        <ul class="facts rise d1">
+          <li>48 hours</li><li class="dot" aria-hidden="true"></li>
+          <li>Your branding only</li><li class="dot" aria-hidden="true"></li>
+          <li>We never contact your agents</li>
+        </ul>
+        <a class="cta rise d2" href="#order">
+          <span class="cta-title">Get my <em>free film</em></span>
+          <span class="cta-note">1 free film from a recent shoot. No contract, no minimum.</span>
+          <span class="cta-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+      <div class="c-media rise d2">
+        <div class="c-film">
+          <video data-inview muted loop playsinline preload="metadata" poster="../media/72-waiheke-road-poster.jpg"><source src="../media/72-waiheke-road.mp4" type="video/mp4"></video>
+          <span class="studio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M5 15h14M8 11h8" stroke="#fff" stroke-width="1.5"/></svg><span class="name"><span class="swap" data-studio>Your Studio</span><small>Photography</small></span></span>
+          <div class="lower">
+            <div class="addr">72 Waiheke Road<small>Listing film</small></div>
+            <div class="by">Film by<b class="swap" data-studio>Your Studio</b></div>
+          </div>
+        </div>
+        <div class="try">
+          <label for="studio-name">Try your studio name on the film</label>
+          <input id="studio-name" type="text" maxlength="32" placeholder="Your Studio" autocomplete="organization">
+          <span class="hint">Just a preview. Nothing is sent or saved.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="notes"><div class="wrap">
+  <p>All studio names and logos are placeholders. Films and photos are Evince's own sample listings. "Proposed headline" marks copy that differs from the current hero.</p>
+  <p>Every button goes to #order. No prices, and one speed claim (48 hours).</p>
+</div></div>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var vids = document.querySelectorAll("video[data-inview]");
+    if (!reduce && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+          else e.target.pause();
+        });
+      }, { threshold: 0.25 });
+      vids.forEach(function (v) { io.observe(v); });
+    }
+
+    // C: live studio name preview
+    var input = document.getElementById("studio-name");
+    var slots = document.querySelectorAll("[data-studio]");
+    var t;
+    input.addEventListener("input", function () {
+      var name = input.value.trim() || "Your Studio";
+      clearTimeout(t);
+      slots.forEach(function (s) { s.style.opacity = reduce ? 1 : 0; });
+      t = setTimeout(function () {
+        slots.forEach(function (s) { s.textContent = name; s.style.opacity = 1; });
+      }, reduce ? 0 : 180);
+    });
+  })();
+</script>
+</body>
+</html>

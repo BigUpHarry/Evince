@@ -212,3 +212,6 @@
 }
 @keyframes aurora { from { transform: translate3d(-4%,-2%,0) rotate(0deg); } to { transform: translate3d(4%,3%,0) rotate(8deg); } }
 @media (prefers-reduced-motion: reduce) { .cta-aurora { animation: none; } }
+
+/* /photographers partner spots: the open spots breathe gently (off with reduced motion). */
+@keyframes spot-breathe { to { background-color: rgb(255 220 124 / 0.16); } }

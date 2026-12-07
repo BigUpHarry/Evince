@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partnership section mocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f6f1e8; --surface: #fffdf9; --white: #ffffff; --ink: #1a1a1a; --muted: #5c5850;
+    --teal: #39998e; --deep: #1f5f58; --lsage: #a8d5cd; --sage: #7fbfb5; --butter: #ffdc7c;
+    --rule: rgba(26,26,26,.15); --rule-light: rgba(246,241,232,.2);
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.6 "Hanken Grotesk", system-ui, sans-serif; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+  section.idea { padding: 96px 0 112px; }
+  @media (min-width: 768px) { section.idea { padding: 120px 0 128px; } }
+
+  /* label bar */
+  .label { background: #222; color: #eee; font-size: 14px; line-height: 1.45; padding: 12px 0; }
+  .label b { color: #fff; }
+
+  h2 { font-family: "Newsreader", Georgia, serif; font-optical-sizing: auto; font-weight: 350; letter-spacing: -0.02em;
+       font-size: clamp(2rem, 4.6vw, 3.5rem); line-height: 1.04; margin: 0; }
+  h2 em, h3 em { font-weight: 300; font-style: italic; color: var(--deep); }
+  h3 { font-family: "Newsreader", Georgia, serif; font-weight: 350; letter-spacing: -0.01em; margin: 0; }
+  .lede { margin: 16px 0 0; max-width: 42ch; font-size: 1.125rem; color: var(--muted); }
+  .proposed { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--muted); border: 1px dashed var(--rule); padding: 2px 8px; border-radius: 6px; }
+
+  /* arrow link */
+  .go { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; color: inherit; text-decoration: none; font-weight: 500; font-size: 1.05rem; }
+  .go .ring { width: 46px; height: 46px; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center;
+              transition: transform .5s var(--ease), background-color .5s var(--ease), color .5s var(--ease); }
+  .go:hover .ring, .go:focus-visible .ring { transform: rotate(-45deg); background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .go:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
+  .reply { margin: 8px 0 0; font-size: .95rem; color: var(--muted); }
+
+  .dots { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+  .dots li { display: flex; align-items: center; gap: 12px; }
+  .dots li + li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--teal); }
+
+  /* example branding chip */
+  .brand { display: inline-flex; flex-direction: column; line-height: 1; }
+  .brand b { font-family: "Newsreader", serif; font-weight: 400; font-size: 15px; letter-spacing: .01em; }
+  .brand small { font-size: 10.5px; margin-top: 4px; opacity: .7; }
+
+  /* =========== A: who sees what, on teal =========== */
+  .a { background: var(--deep); color: var(--cream); }
+  .a h2 em, .a h3 em { color: var(--lsage); }
+  .a .lede, .a .reply { color: rgba(246,241,232,.78); }
+  .a .proposed { color: rgba(246,241,232,.7); border-color: var(--rule-light); }
+  .a-grid { display: grid; gap: 40px; margin-top: 48px; }
+  .lanes-head, .track { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .lanes-head { padding-bottom: 14px; border-bottom: 1px solid var(--rule-light); text-align: center; align-items: end; gap: 4px; }
+  .lane-who { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 14px; }
+  .lane-who .badge { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+  .lane-who.you .badge { background: var(--cream); color: var(--deep); }
+  .lane-who.you { color: var(--cream); }
+  .lane-who .cap { color: rgba(246,241,232,.7); font-size: 13px; }
+  .lane-who.you .cap { color: var(--cream); font-weight: 600; }
+  .badge.ev { border: 1px solid var(--rule-light); }
+  .badge.ag { border: 1px solid var(--rule-light); }
+
+  .flow { list-style: none; margin: 0; padding: 0; }
+  .flow > li { display: grid; gap: 14px; padding: 26px 0; border-bottom: 1px solid var(--rule-light); }
+  .step-t { display: flex; gap: 14px; align-items: baseline; }
+  .step-t .n { font-family: "Newsreader", serif; color: var(--lsage); font-size: 1rem; flex: none; width: 1ch; }
+  .step-t h3 { font-size: clamp(1.35rem, 2.2vw, 1.65rem); line-height: 1.15; }
+  .step-t p { margin: 6px 0 0; color: rgba(246,241,232,.75); font-size: 1rem; max-width: 40ch; }
+
+  .track { position: relative; height: 78px; }
+  .track .line { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--rule-light); }
+  .track .line:nth-child(1) { left: 16.666%; } .track .line:nth-child(2) { left: 50%; } .track .line:nth-child(3) { left: 83.333%; }
+  .track .line.you { background: rgba(246,241,232,.45); width: 2px; margin-left: -.5px; }
+  .arrow { position: absolute; top: 52px; height: 2px; background: var(--lsage); transform-origin: left center; }
+  .arrow.from-1 { left: 16.666%; } .arrow.from-2 { left: 50%; }
+  .arrow { width: 33.333%; }
+  .arrow::before { content: ""; position: absolute; top: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--deep); border: 2px solid var(--lsage); }
+  .arrow::after { content: ""; position: absolute; top: -6px; border: 7px solid transparent; }
+  .arrow.right::before { left: -6px; } .arrow.right::after { right: -2px; border-left: 11px solid var(--lsage); border-right: 0; }
+  .arrow.left::before { right: -6px; } .arrow.left::after { left: -2px; border-right: 11px solid var(--lsage); border-left: 0; }
+  .arrow span { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 150%; text-align: center;
+                font-size: 13px; line-height: 1.25; color: var(--cream); }
+  .arrow span i { font-style: normal; color: var(--lsage); }
+  .arrow.blocked { background: none; border-top: 2px dashed rgba(246,241,232,.35); height: 0; width: 66.666%; left: 16.666%; }
+  .arrow.blocked::after, .arrow.blocked::before { display: none; }
+  .stop { position: absolute; top: 41px; left: 50%; transform: translateX(-50%); width: 24px; height: 24px; border-radius: 50%; background: var(--cream); color: var(--deep);
+          display: grid; place-items: center; font-size: 16px; line-height: 1; font-weight: 600; }
+  .flow > li.never .step-t h3 { font-style: italic; font-weight: 300; color: var(--lsage); }
+  .flow > li.never .step-t .n { visibility: hidden; }
+
+  /* draw-in */
+  .js .arrow:not(.blocked) { transform: scaleX(0); transition: transform .9s var(--ease); }
+  .js .arrow.left { transform-origin: right center; }
+  .js .in .arrow { transform: scaleX(1); }
+
+  .earn { margin-top: 64px; }
+  .earn h3 { font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.1; }
+  .earn-list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; border-top: 1px solid var(--rule-light); }
+  .earn-list li { padding: 18px 0; border-bottom: 1px solid var(--rule-light); display: grid; gap: 4px; }
+  .earn-list b { font-weight: 500; font-size: 1.1rem; }
+  .earn-list span { color: rgba(246,241,232,.72); font-size: .98rem; }
+  .a .go .ring { border-color: var(--cream); }
+  .a .go:hover .ring, .a .go:focus-visible .ring { background: var(--cream); color: var(--deep); border-color: var(--cream); }
+  .a-cta { margin-top: 40px; }
+  @media (min-width: 720px) { .earn-list { grid-template-columns: 1fr 1fr; column-gap: 40px; } }
+  @media (min-width: 1024px) {
+    .flow > li { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: 40px; }
+    .lanes-wrap { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 40px; }
+    .lanes-wrap .lanes-head { grid-column: 2; }
+    .lanes-wrap .lanes-note { grid-column: 1; grid-row: 1; align-self: end; margin: 0; padding-bottom: 14px; }
+  }
+  .lanes-note { color: rgba(246,241,232,.72); font-size: .95rem; margin: 0 0 18px; max-width: 38ch; }
+
+  /* =========== B: ruled list, cream =========== */
+  .b-grid { display: grid; gap: 40px; }
+  @media (min-width: 1024px) { .b-grid { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 64px; } .b-side { position: sticky; top: 32px; align-self: start; } }
+  .b-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .b-steps > li { padding: 28px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 18px; }
+  @media (min-width: 640px) { .b-steps > li { grid-template-columns: minmax(0,1fr) 200px; gap: 28px; align-items: center; } }
+  .b-num { font-family: "Newsreader", serif; color: var(--teal); font-size: 1rem; display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+  .b-num::after { content: ""; height: 1px; width: 40px; background: var(--rule); }
+  .b-steps h3 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.12; }
+  .b-steps p { margin: 8px 0 0; color: var(--muted); max-width: 40ch; }
+  .b-art { height: 128px; position: relative; }
+  .b-art .ph { position: absolute; width: 58%; aspect-ratio: 3/2; border-radius: 6px; overflow: hidden; box-shadow: 0 8px 20px -10px rgba(26,26,26,.45); }
+  .b-art .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .b-art .ph:nth-child(1) { left: 2%; top: 26px; transform: rotate(-7deg); }
+  .b-art .ph:nth-child(2) { left: 22%; top: 6px; transform: rotate(-1deg); }
+  .b-art .ph:nth-child(3) { left: 40%; top: 30px; transform: rotate(6deg); }
+  .b-film { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 16/9; max-height: 128px; }
+  .b-film img { width: 100%; height: 100%; object-fit: cover; }
+  .b-film .wm { position: absolute; left: 8px; bottom: 8px; background: rgba(255,253,249,.94); color: var(--ink); border-radius: 6px; padding: 5px 8px; }
+  .b-film .wm .brand b { font-size: 12px; } .b-film .wm .brand small { font-size: 9px; }
+  .b-film .pill { position: absolute; right: 8px; top: 8px; background: rgba(26,26,26,.82); color: #fff; font-size: 11.5px; border-radius: 999px; padding: 3px 9px; }
+  .b-msg { background: var(--surface); border-radius: 18px 18px 6px 18px; padding: 12px 14px; font-size: 14px; line-height: 1.45; box-shadow: 0 1px 0 rgba(26,26,26,.06); }
+  .b-msg .from { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .b-inv { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; }
+  .b-inv .row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; }
+  .b-inv .row + .row { border-top: 1px solid var(--rule); }
+  .b-inv .row span:last-child { color: var(--muted); }
+  .b-promise { margin: 48px 0 0; font-family: "Newsreader", serif; font-weight: 300; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.12; letter-spacing: -0.015em; }
+  .b-promise em { color: var(--deep); }
+  .b-earn { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--ink); }
+  .b-earn h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  .b-earn ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+  .b-earn li { display: flex; gap: 12px; align-items: baseline; }
+  .b-earn li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); transform: translateY(-3px); }
+  @media (min-width: 720px) { .b-earn ul { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+
+  /* =========== C: before and after, white =========== */
+  .c { background: var(--white); }
+  .c-steps { list-style: none; padding: 0; margin: 28px 0 0; counter-reset: s; display: grid; gap: 0; border-top: 1px solid var(--rule); }
+  .c-steps li { counter-increment: s; display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .c-steps li::before { content: counter(s); font-family: "Newsreader", serif; color: var(--teal); width: 1ch; flex: none; }
+  @media (min-width: 900px) { .c-steps { grid-template-columns: repeat(4, 1fr); column-gap: 24px; } .c-steps li { flex-direction: column; gap: 6px; } }
+  .c-note { margin: 16px 0 0; font-family: "Newsreader", serif; font-style: italic; font-weight: 300; color: var(--deep); font-size: 1.3rem; }
+
+  .switch { display: inline-flex; margin-top: 48px; padding: 4px; border-radius: 999px; background: var(--cream); border: 1px solid var(--rule); }
+  .switch button { appearance: none; border: 0; background: none; font: inherit; font-size: 15px; padding: 10px 18px; min-height: 44px; border-radius: 999px; cursor: pointer; color: var(--muted);
+                   transition: background-color .4s var(--ease), color .4s var(--ease); }
+  .switch button[aria-pressed="true"] { background: var(--deep); color: var(--cream); }
+  .switch button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+  .cmp { margin-top: 20px; border-top: 1px solid var(--ink); }
+  .cmp-head { display: none; }
+  .cmp-row { display: grid; grid-template-columns: 112px minmax(0,1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .cmp-row .k { font-size: 14px; color: var(--muted); }
+  .cmp-row .v { position: relative; }
+  .cmp-row .v.after { display: none; }
+  .cmp[data-view="after"] .v.before { display: none; }
+  .cmp[data-view="after"] .v.after { display: block; animation: rise .5s var(--ease); }
+  .v.same { color: var(--muted); }
+  .v.after.gain { font-weight: 500; }
+  .v.after.gain::before { content: ""; position: absolute; left: -12px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+  .cmp-row.agent { background: linear-gradient(var(--cream), var(--cream)) no-repeat; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 500; color: var(--deep); background: var(--lsage); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  @media (min-width: 900px) {
+    .switch { display: none; }
+    .cmp { margin-top: 48px; }
+    .cmp-head { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 32px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+    .cmp-head h3 { font-size: 1.5rem; }
+    .cmp-row { grid-template-columns: 200px 1fr 1fr; gap: 32px; }
+    .cmp-row .v.after, .cmp[data-view] .v.before { display: block; animation: none; }
+    .cmp-row .v.after { padding-left: 18px; }
+    .v.after.gain::before { left: 0; }
+  }
+  .c-foot { margin-top: 40px; display: grid; gap: 28px; }
+  @media (min-width: 900px) { .c-foot { grid-template-columns: 1fr auto; align-items: end; } }
+  .c-foot .film { display: flex; align-items: center; gap: 14px; font-size: 15px; color: var(--muted); max-width: 52ch; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .js .arrow:not(.blocked) { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= A ======================= -->
+<div class="label"><div class="wrap"><b>A · Who sees what.</b> On the deep teal band. A three-lane flow (Evince · You · Your agents) where every arrow touches you and none ever joins us to your agents, so the poaching worry is answered by the drawing itself. What it earns sits underneath as ruled rows.</div></div>
+<section class="idea a" aria-labelledby="a-h">
+  <div class="wrap">
+    <h2 id="a-h">You stay in the middle. <em>Always.</em></h2>
+    <p class="lede">Four steps, and your agents only ever deal with you. Here's who sees what.</p>
+    <span class="proposed">Heading and intro are proposed copy</span>
+
+    <div class="a-grid">
+      <div>
+        <div class="lanes-wrap">
+          <p class="lanes-note">Read each row left to right: who sends what, to whom.</p>
+          <div class="lanes-head" aria-hidden="true">
+            <div class="lane-who"><span class="badge ev"><svg width="28" height="28" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#7fbfb5" stroke-width="2"/><path d="M26 13H15v14h11M15 20h9" fill="none" stroke="#f6f1e8" stroke-width="2.2"/></svg></span><span class="cap">Evince</span></div>
+            <div class="lane-who you"><span class="badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="cap">You</span></div>
+            <div class="lane-who"><span class="badge ag"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-6 8 6M6 10v9h12v-9"/></svg></span><span class="cap">Your agents</span></div>
+          </div>
+        </div>
+
+        <ol class="flow">
+          <li>
+            <div class="step-t"><span class="n" aria-hidden="true">1</span><div><h3>You send us <em>a gallery.</em></h3><p>A link, or forward the gallery email. That's the whole order.</p></div></div>
+            <div class="track" aria-hidden="true"><span class="line"></span><span class="line you"></span><span class="line"></span>
+              <span class="arrow from-1 left"><span>Gallery link</span></span></div>
+          </li>
+          <li>
+            <div class="step-t"><span class="n" aria-hidden="true">2</span><div><h3>We deliver it in your branding, <em>in 48 hours.</em></h3><p>The listing film and vertical reel, with your logo and only yours. A person watches every film before it's sent.</p></div></div>
+            <div class="track" aria-hidden="true"><span class="line"></span><span class="line you"></span><span class="line"></span>
+              <span class="arrow from-1 right"><span>Film + reel,<br><i>your logo</i></span></span></div>
+          </li>
+          <li>
+            <div class="step-t"><span class="n" aria-hidden="true">3</span><div><h3>You offer it to your agents <em>at your price.</em></h3><p>Sell it on its own or put it inside your bundle. It goes out from you, like your photos do.</p></div></div>
+            <div class="track" aria-hidden="true"><span class="line"></span><span class="line you"></span><span class="line"></span>
+              <span class="arrow from-2 right"><span>Your film,<br><i>your price</i></span></span></div>
+          </li>
+          <li>
+            <div class="step-t"><span class="n" aria-hidden="true">4</span><div><h3>We invoice you <em>monthly.</em></h3><p>One invoice for the month's films. Your agents never get a bill from us.</p></div></div>
+            <div class="track" aria-hidden="true"><span class="line"></span><span class="line you"></span><span class="line"></span>
+              <span class="arrow from-1 right"><span>One invoice<br><i>a month</i></span></span></div>
+          </li>
+          <li class="never">
+            <div class="step-t"><span class="n" aria-hidden="true">.</span><div><h3>We never contact your agents.</h3><p>Your clients stay yours. It's in the one page agreement.</p></div></div>
+            <div class="track" aria-hidden="true"><span class="line"></span><span class="line you"></span><span class="line"></span>
+              <span class="arrow blocked"></span><span class="stop">×</span></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="earn">
+      <h3>What it earns you, <em>without a day on site.</em></h3>
+      <ul class="earn-list">
+        <li><b>You set the price.</b><span>Charge what suits your market. Your agents pay you, not us.</span></li>
+        <li><b>It goes inside your bundle.</b><span>Video on every shoot, without another booking.</span></li>
+        <li><b>No time on site. No editing.</b><span>You shoot the stills you already shoot. We make the film from them.</span></li>
+        <li><b>Your partner rate comes with your free film.</b><span>See the work first, then the rate.</span></li>
+      </ul>
+      <div class="a-cta">
+        <a class="go" href="#order">Get my free film <span class="ring" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <p class="reply">We reply within 2 hours during business hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= B ======================= -->
+<div class="label"><div class="wrap"><b>B · Four ruled steps, each with the real thing.</b> On cream. The Home "how it works" pattern turned into ruled rows, each showing the actual object at that step (your gallery, your branded film, your message to your agent, our invoice), so it reads like a plain partner agreement.</div></div>
+<section class="idea b" aria-labelledby="b-h">
+  <div class="wrap b-grid">
+    <div class="b-side">
+      <h2 id="b-h">How the partnership <em>works.</em></h2>
+      <p class="lede">You keep shooting. We make the film. Your agents only ever see your name.</p>
+      <ul class="dots"><li>No contract</li><li>No minimum</li><li>Cancel any time</li></ul>
+      <div style="margin-top:32px">
+        <a class="go" href="#order">Send my gallery <span class="ring" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <p class="reply">We reply within 2 hours during business hours.</p>
+      </div>
+    </div>
+
+    <div>
+      <ol class="b-steps">
+        <li>
+          <div><div class="b-num" aria-hidden="true">1</div><h3>You send us <em>a gallery.</em></h3><p>A link, or forward the gallery email you already send your agent.</p></div>
+          <div class="b-art" aria-hidden="true">
+            <div class="ph"><img src="../media/72-waiheke-road-still-2.jpg" alt=""></div>
+            <div class="ph"><img src="../media/72-waiheke-road-still-1.jpg" alt=""></div>
+            <div class="ph"><img src="../media/72-waiheke-road-still-4.jpg" alt=""></div>
+          </div>
+        </li>
+        <li>
+          <div><div class="b-num" aria-hidden="true">2</div><h3>We deliver it in your branding <em>in 48 hours.</em></h3><p>Listing film and vertical reel, delivered as files. Your logo, no sign of us. A person watches every film first.</p></div>
+          <div class="b-film" aria-hidden="true"><img src="../media/40-tralee-terrace-poster.jpg" alt=""><span class="pill">▶ Watch</span><span class="wm"><span class="brand"><b>Harbour Light Photography</b><small>Example branding</small></span></span></div>
+        </li>
+        <li>
+          <div><div class="b-num" aria-hidden="true">3</div><h3>You offer it to your agents <em>at your price.</em></h3><p>On its own, or inside your bundle. It comes from you, the same as your photos.</p></div>
+          <div class="b-msg" aria-hidden="true"><span class="from">You, to your agent</span>Film and reel for Tralee Tce are in the folder. Added to your package as usual.</div>
+        </li>
+        <li>
+          <div><div class="b-num" aria-hidden="true">4</div><h3>We invoice you <em>monthly.</em></h3><p>One invoice to your business for the month's films. Nothing goes to your agents.</p></div>
+          <div class="b-inv" aria-hidden="true">
+            <div class="row"><span>To</span><span>Harbour Light Photography</span></div>
+            <div class="row"><span>For</span><span>This month's films</span></div>
+            <div class="row"><span>Sent to agents</span><span>Never</span></div>
+          </div>
+        </li>
+      </ol>
+
+      <p class="b-promise">We never contact your agents. <em>Your clients stay yours.</em></p>
+
+      <div class="b-earn">
+        <h3>What it <em>earns you.</em></h3>
+        <ul>
+          <li>You set the price.</li>
+          <li>Put it inside your bundle.</li>
+          <li>No time on site, and no editing.</li>
+          <li>We share your partner rate with your free film.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= C ======================= -->
+<div class="label"><div class="wrap"><b>C · Your shoot, before and after Evince.</b> On white. The four steps as one quiet ruled line, then a side-by-side of the photographer's own day and offer (a Today / With Evince switch on phones). It answers "how much extra work?" and "what do I earn?" in their terms: same shoot, more to sell.</div></div>
+<section class="idea c" aria-labelledby="c-h">
+  <div class="wrap">
+    <h2 id="c-h">Same shoot. <em>More to sell.</em></h2>
+    <p class="lede">The partnership in four steps, then what changes in your week. Hint: not much.</p>
+    <span class="proposed">Heading and intro are proposed copy</span>
+
+    <ol class="c-steps">
+      <li><span>You send us a gallery.</span></li>
+      <li><span>We deliver it in your branding in 48 hours.</span></li>
+      <li><span>You offer it to your agents at your price.</span></li>
+      <li><span>We invoice you monthly.</span></li>
+    </ol>
+    <p class="c-note">We never contact your agents. Your clients stay yours.</p>
+
+    <div class="switch" role="group" aria-label="Compare your shoot">
+      <button type="button" aria-pressed="true" data-v="before">Your shoot today</button>
+      <button type="button" aria-pressed="false" data-v="after">With Evince</button>
+    </div>
+
+    <div class="cmp" data-view="before">
+      <div class="cmp-head"><span></span><h3>Your shoot <em>today</em></h3><h3>Your shoot <em>with Evince</em></h3></div>
+      <div class="cmp-row"><span class="k">On site</span><span class="v before">You shoot the stills.</span><span class="v after same">You shoot the stills. Nothing extra.</span></div>
+      <div class="cmp-row"><span class="k">Editing</span><span class="v before">You edit the stills.</span><span class="v after same">You edit the stills. No video editing.</span></div>
+      <div class="cmp-row"><span class="k">You deliver</span><span class="v before">A gallery.</span><span class="v after gain">A gallery, a listing film and a vertical reel.</span></div>
+      <div class="cmp-row"><span class="k">Your agent sees</span><span class="v before">Your name.</span><span class="v after same">Your name. Only yours.<span class="tag">White label</span></span></div>
+      <div class="cmp-row"><span class="k">You charge</span><span class="v before">For the photos.</span><span class="v after gain">For the photos, plus video at your price, or inside your bundle.</span></div>
+      <div class="cmp-row"><span class="k">Extra admin</span><span class="v before">None.</span><span class="v after same">Forward a gallery. One invoice a month.</span></div>
+    </div>
+
+    <div class="c-foot">
+      <p class="film" style="margin:0">Your partner rate comes with your free film, so you can see the work before you work out your price.</p>
+      <div>
+        <a class="go" href="#order">Get my free film <span class="ring" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <p class="reply">We reply within 2 hours during business hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.documentElement.classList.add("js");
+  // A: draw the arrows when each row comes into view
+  const rows = document.querySelectorAll(".flow > li");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.5 });
+    rows.forEach((r) => io.observe(r));
+  } else rows.forEach((r) => r.classList.add("in"));
+  // C: today / with Evince switch (phones)
+  const cmp = document.querySelector(".cmp");
+  document.querySelectorAll(".switch button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".switch button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    cmp.dataset.view = b.dataset.v;
+  }));
+</script>
+</body>
+</html>

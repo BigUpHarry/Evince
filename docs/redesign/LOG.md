@@ -98,3 +98,11 @@
 
 - "What you can count on" moved onto the deep teal band (same as Home's agency logos): cream type, light sage italics, cream round buttons. Captions at 80% cream to keep 4.5:1 contrast.
 - "Three films" moved onto white, so the page runs beige, white, teal, beige, order form.
+
+## 7 Dec 2026: /photographers rebuilt
+
+- Six agents mocked three ideas per section from a shared brief; a second round for the partnership section; a hero D with a film behind the cream fade (as Home and /agents).
+- Harry's picks: hero D, what your agents get A (no button), partnership D (round two), free film C with a partner spots block, questions C. Form still to pick.
+- Prices and the GST line are gone from /photographers; copy-rules now checks it. The old Vimeo click-to-play test went with the old demo film.
+- Partner spots come from `lib/partner-spots.ts` (5 total, 1 taken). Details in `docs/redesign/sections/photographers.md`.
+- Form B picked and built (all four fields on the teal band). "Or call Harry" became "Or email us:". Founders titled "Co-founder" in the questions section.
