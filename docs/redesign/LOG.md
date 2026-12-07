@@ -91,3 +91,5 @@
 
 - Six sections redesigned from Harry's picks (see `docs/redesign/sections/agents.md`). The old priced tiers and old order form are removed; no prices or "free" anywhere on the page (enforced by the copy-rules test). Promises B and C both kept until Harry chooses (`?promise=c`).
 - New: `lib/agent-films.ts` (choices incl. office pack, order links), `LoopVideo`, `useOrderLink`, a one-question-at-a-time order form wired to the existing lead sending, tests in `tests/unit/agent-films.test.ts`; agents browser tests rewritten.
+
+- Promises: Harry kept **B** (ruled rows); C and the `?promise=c` switch are removed.

@@ -5,7 +5,7 @@ import { Footer } from "@/components/site/footer"
 import { AgentsHero } from "@/components/agents/agents-hero"
 import { WhatYouGet } from "@/components/agents/what-you-get"
 import { FilmChooser } from "@/components/agents/film-chooser"
-import { PromiseProof, PromiseRows } from "@/components/agents/promises"
+import { PromiseRows } from "@/components/agents/promises"
 import { HowThread } from "@/components/agents/how-thread"
 import { AgentOrderSteps, AgentOrderStepsFromUrl } from "@/components/forms/agent-order-steps"
 
@@ -14,9 +14,7 @@ export const metadata: Metadata = {
   description: "A listing film and vertical reel for every listing, from photos you already have. Live in 48 hours. No shoot.",
 }
 
-// Harry is choosing between two promises designs: ?promise=c shows idea C, otherwise idea B. Remove once he picks.
-export default async function AgentsPage({ searchParams }: { searchParams: Promise<{ promise?: string }> }) {
-  const { promise } = await searchParams
+export default function AgentsPage() {
   return (
     <div className="bg-background text-foreground">
       <Header />
@@ -24,7 +22,7 @@ export default async function AgentsPage({ searchParams }: { searchParams: Promi
         <AgentsHero />
         <WhatYouGet />
         <FilmChooser />
-        {promise === "c" ? <PromiseProof /> : <PromiseRows />}
+        <PromiseRows />
         <HowThread />
         <section id="order" className="scroll-mt-24 py-20 md:py-28">
           <div className="mx-auto max-w-3xl px-6">
