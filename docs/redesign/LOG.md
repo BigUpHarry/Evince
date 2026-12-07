@@ -117,3 +117,7 @@
 
 - Three ideas in `docs/redesign/mocks/contact/index.html`; Harry picked B, the email big.
 - "Talk to *us.*", the email set huge with the phone under it, Harry's photo beside "You'll talk to Harry." and the reply line, the hours; then "Here to *order?*" with the agent and photographer doors on the deep teal band.
+
+## 7 Dec 2026: header button
+
+- The black "Pick your path" button is gone. Ideas in `docs/redesign/mocks/header/index.html`; Harry picked C on desktop (a serif link, last words in teal italic, thin teal underline) and B in the phone menu (a full width deep teal pill with an arrow).

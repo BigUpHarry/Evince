@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Header button ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet">
+<style>
+  :root { --cream: #f6f1e8; --surface: #fffdf9; --ink: #1a1a1a; --muted: #5c5850; --teal: #39998e; --deep: #1f5f58; --lsage: #a8d5cd; --ease: cubic-bezier(.22,1,.36,1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e4da; color: var(--ink); font: 16px/1.55 "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+  .label { background: var(--ink); color: var(--cream); font-size: 14px; padding: 12px 0; }
+  .label b { font-weight: 600; }
+  .stage { position: relative; height: 300px; overflow: hidden; background: url(../media/40-tralee-terrace-poster.jpg) center/cover; }
+  .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(246,241,232,.9), rgba(246,241,232,.7) 50%, var(--cream)); }
+  .stage h1 { position: absolute; z-index: 1; left: 0; right: 0; bottom: 40px; margin: 0; font: 350 clamp(2.2rem, 6vw, 4rem)/1 "Newsreader", serif; letter-spacing: -0.02em; }
+  .stage h1 em { font-weight: 300; color: var(--deep); }
+  header { position: absolute; z-index: 2; top: 0; left: 0; right: 0; background: rgba(255,253,249,.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 2px rgba(26,26,26,.06); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
+  .wordmark { display: flex; align-items: center; gap: 10px; font: 20px/1 "DM Serif Display", Georgia, serif; }
+  nav { display: flex; gap: 32px; font-size: 14px; font-weight: 500; color: var(--muted); align-items: center; }
+  nav .on { color: var(--teal); position: relative; }
+  nav .on::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--teal); }
+  .burger { display: none; }
+  @media (max-width: 767px) { nav { display: none; } .burger { display: block; } }
+  .phones { display: flex; gap: 24px; flex-wrap: wrap; padding: 24px 0 40px; }
+  .phone { width: 320px; background: var(--surface); border-radius: 16px; box-shadow: 0 1px 2px rgba(26,26,26,.08); overflow: hidden; }
+  .phone .top { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid rgba(26,26,26,.1); }
+  .phone .menu { display: grid; gap: 14px; padding: 18px 20px 22px; font-size: 18px; color: var(--muted); }
+  .cap { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+
+  /* A · Ring arrow: the site's own button, small */
+  .a-cta { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 500; }
+  .a-cta .ring { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; transition: transform .5s var(--ease), background .5s var(--ease), color .5s var(--ease); }
+  .a-cta:hover .ring { transform: rotate(-45deg); background: var(--ink); color: var(--cream); }
+  .phone .a-cta { justify-content: space-between; border-top: 1px solid rgba(26,26,26,.12); padding-top: 16px; margin-top: 4px; color: var(--ink); }
+  .phone .a-cta .ring { width: 44px; height: 44px; }
+
+  /* B · Deep teal pill */
+  .b-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--deep); color: var(--cream); border-radius: 999px; padding: 9px 16px 9px 18px; font-weight: 500; transition: background .3s; }
+  .b-cta svg { transition: transform .4s var(--ease); }
+  .b-cta:hover { background: #174a44; }
+  .b-cta:hover svg { transform: translateX(3px); }
+  .phone .b-cta { justify-content: center; padding: 14px; margin-top: 6px; font-size: 17px; }
+
+  /* C · Serif link with italic */
+  .c-cta { font: 400 18px/1 "Newsreader", serif; color: var(--ink); letter-spacing: -0.01em; padding-bottom: 3px; border-bottom: 1px solid var(--teal); transition: border-color .3s, color .3s; }
+  .c-cta em { font-style: italic; font-weight: 300; color: var(--deep); }
+  .c-cta:hover { border-bottom-width: 2px; }
+  .phone .c-cta { font-size: 26px; border: 0; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .phone .c-cta .ring { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; }
+
+  .now { display: inline-flex; background: var(--ink); color: #fff; font-weight: 700; border-radius: 16px; padding: 10px 20px; box-shadow: 0 14px 30px -12px rgba(26,26,26,.5); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#39998e" stroke-width="2"/><path d="M26 13H15v14h11M15 20h9" fill="none" stroke="#1a1a1a" stroke-width="2"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<div class="label"><div class="wrap"><b>Now.</b> The black rounded button with a drop shadow, for comparison.</div></div>
+<div class="stage"><header><div class="wrap"><span class="wordmark"><svg width="28" height="28"><use href="#logo"/></svg>Evince</span><nav><span>For Agents</span><span>For Photographers</span><span class="on">About</span><span>Contact</span><a class="now" href="#">Pick your path</a></nav><svg class="burger" width="24" height="24"><use href="#menu"/></svg></div></header><div class="wrap"><h1>Who makes <em>your films.</em></h1></div></div>
+
+<div class="label"><div class="wrap"><b>A · Ring arrow.</b> The same round arrow button used all through the pages, made small: plain words, then a ring that turns and fills on hover. Quiet, and it matches every "Send my gallery" and "Pick your path" row below it.</div></div>
+<div class="stage"><header><div class="wrap"><span class="wordmark"><svg width="28" height="28"><use href="#logo"/></svg>Evince</span><nav><span>For Agents</span><span>For Photographers</span><span class="on">About</span><span>Contact</span><a class="a-cta" href="#">Pick your path <span class="ring"><svg width="15" height="15"><use href="#arr"/></svg></span></a></nav><svg class="burger" width="24" height="24"><use href="#menu"/></svg></div></header><div class="wrap"><h1>Who makes <em>your films.</em></h1></div></div>
+
+<div class="label"><div class="wrap"><b>B · Deep teal pill.</b> Still a filled button, so it's clearly the main action, but in the deep teal of the page bands, with no shadow and a small arrow that nudges on hover.</div></div>
+<div class="stage"><header><div class="wrap"><span class="wordmark"><svg width="28" height="28"><use href="#logo"/></svg>Evince</span><nav><span>For Agents</span><span>For Photographers</span><span class="on">About</span><span>Contact</span><a class="b-cta" href="#">Pick your path <svg width="15" height="15"><use href="#arr"/></svg></a></nav><svg class="burger" width="24" height="24"><use href="#menu"/></svg></div></header><div class="wrap"><h1>Who makes <em>your films.</em></h1></div></div>
+
+<div class="label"><div class="wrap"><b>C · Serif link.</b> No button at all: the label in the heading serif with its last word in teal italic, like every heading on the site, on a thin teal underline.</div></div>
+<div class="stage"><header><div class="wrap"><span class="wordmark"><svg width="28" height="28"><use href="#logo"/></svg>Evince</span><nav><span>For Agents</span><span>For Photographers</span><span class="on">About</span><span>Contact</span><a class="c-cta" href="#">Pick your <em>path</em></a></nav><svg class="burger" width="24" height="24"><use href="#menu"/></svg></div></header><div class="wrap"><h1>Who makes <em>your films.</em></h1></div></div>
+
+<div class="label"><div class="wrap"><b>In the phone menu.</b> How each one looks when the menu is open on a phone. On /agents and /photographers the label changes to "Get my first film" and "Get my free film".</div></div>
+<div class="wrap phones">
+  <div><p class="cap">A · Ring arrow</p><div class="phone"><div class="top"><span class="wordmark"><svg width="26" height="26"><use href="#logo"/></svg>Evince</span><span>✕</span></div><div class="menu"><span>For Agents</span><span>For Photographers</span><span>About</span><span>Contact</span><a class="a-cta" href="#">Get my first film <span class="ring"><svg width="16" height="16"><use href="#arr"/></svg></span></a></div></div></div>
+  <div><p class="cap">B · Deep teal pill</p><div class="phone"><div class="top"><span class="wordmark"><svg width="26" height="26"><use href="#logo"/></svg>Evince</span><span>✕</span></div><div class="menu"><span>For Agents</span><span>For Photographers</span><span>About</span><span>Contact</span><a class="b-cta" href="#">Get my first film <svg width="15" height="15"><use href="#arr"/></svg></a></div></div></div>
+  <div><p class="cap">C · Serif link</p><div class="phone"><div class="top"><span class="wordmark"><svg width="26" height="26"><use href="#logo"/></svg>Evince</span><span>✕</span></div><div class="menu"><span>For Agents</span><span>For Photographers</span><span>About</span><span>Contact</span><a class="c-cta" href="#"><span>Get my <em>first film</em></span> <span class="ring"><svg width="16" height="16"><use href="#arr"/></svg></span></a></div></div></div>
+</div>
+</body>
+</html>

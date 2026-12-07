@@ -4,12 +4,11 @@ import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
-import { Menu, X } from "lucide-react"
+import { ArrowRight, Menu, X } from "lucide-react"
 import { NAV_LINKS, navCtaFor, pathOf, type NavLink } from "@/lib/site-nav"
 import { EASE_OUT } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 import { LogoMark } from "./logo"
-import { PrimaryCta } from "./buttons"
 import { useScrollTo } from "./use-scroll-to"
 
 export function Header() {
@@ -18,6 +17,10 @@ export function Header() {
   const scrollTo = useScrollTo()
   const reduce = useReducedMotion()
   const cta = navCtaFor(pathname)
+  // "Pick your path" -> "Pick your" + "path"; "Get my first film" -> "Get my" + "first film".
+  const words = cta.label.split(" ")
+  const lead = words.slice(0, 2).join(" ")
+  const tail = words.slice(2).join(" ")
 
   function handleNav(e: React.MouseEvent, link: NavLink) {
     setOpen(false)
@@ -61,7 +64,14 @@ export function Header() {
                 ))}
             </Link>
           ))}
-          <PrimaryCta label={cta.label} href={cta.href} onClick={(e) => handleNav(e, cta)} />
+          {/* Idea C (Harry, 7 Dec 2026): a serif link with its last words in teal italic, like the headings. */}
+          <Link
+            href={cta.href}
+            onClick={(e) => handleNav(e, cta)}
+            className="border-b border-primary pb-[3px] font-serif text-lg leading-none font-normal tracking-[-0.01em] text-foreground transition-[border-width] hover:border-b-2"
+          >
+            {lead} <em className="font-light text-primary-deeper">{tail}</em>
+          </Link>
         </nav>
 
         <button
@@ -101,7 +111,15 @@ export function Header() {
                   </Link>
                 </motion.div>
               ))}
-              <PrimaryCta size="lg" className="mt-2 w-full" label={cta.label} href={cta.href} onClick={(e) => handleNav(e, cta)} />
+              {/* Phone menu: a full width deep teal pill (idea B, Harry 7 Dec 2026). */}
+              <Link
+                href={cta.href}
+                onClick={(e) => handleNav(e, cta)}
+                className="group mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-primary-deeper px-5 py-3.5 text-[1.05rem] font-medium text-background transition-colors hover:bg-[#174a44]"
+              >
+                {cta.label}
+                <ArrowRight size={16} strokeWidth={1.8} aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
             </div>
           </motion.nav>
         )}
