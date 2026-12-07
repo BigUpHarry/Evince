@@ -59,3 +59,8 @@
 - Addresses only, no agencies. `lib/work.ts` with tests; `components/home/work-strip.tsx` and `film-lightbox.tsx` (native dialog). The old three-film Vimeo row (`film-row.tsx`) is removed from Home.
 - Saved the vertical reel of 22 Wharf Road (`public/videos/films/22-wharf-road-reel.mp4`, 0–66.6 s, before the agent card).
 - Home e2e test updated (still not run).
+
+## 7 Dec 2026 · How it works
+
+- The one-sentence section is replaced by three illustrated steps (option A of `docs/redesign/mocks/how.html`): the photos you send, the film being checked by a person, the film and vertical reel ready to publish. `components/home/how-it-works-steps.tsx`, content in `lib/how-it-works.ts` with tests.
+- First place on Home the vertical reel appears (as a still on a phone).
