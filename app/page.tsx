@@ -9,7 +9,7 @@ import { PickYourPath } from "@/components/home/pick-your-path"
 import { WorkStrip } from "@/components/home/work-strip"
 import { HowItWorksSteps } from "@/components/home/how-it-works-steps"
 import { OurStory } from "@/components/home/our-story"
-import { Cta } from "@/components/home/cta"
+import { Closing } from "@/components/home/closing"
 
 export default function Page() {
   return (
@@ -24,7 +24,7 @@ export default function Page() {
         <WorkStrip />
         <HowItWorksSteps />
         <OurStory />
-        <Cta />
+        <Closing />
       </main>
       <Footer />
       <Loader />

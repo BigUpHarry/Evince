@@ -69,3 +69,9 @@
 
 - Three designs compared in the page flow; Harry chose **B, the manifesto** (four big lines that light up as you scroll, then the founders' faces and "Meet the founders"). The founders' note and the story-plus-promise versions are kept in `components/home/our-story.tsx` in case he switches.
 - The old word-by-word reveal (`lib/our-story.ts` and its test) is removed; new test in `tests/unit/our-story.test.ts`.
+
+## 7 Dec 2026 · Closing
+
+- Five closings compared in the page flow; Harry chose **5, the film bookend** ("Ready when you are.", "Or talk to us" with the email and phone, the two door rows, 22 Wharf Road playing behind a cream fade). The four others are kept in `components/home/closing.tsx`.
+- `components/home/cta.tsx` (black pill buttons) removed from Home. Test in `tests/unit/closing.test.ts`; e2e heading updated.
+- Home is now: hero, photos to film, listing count, agency logos, Pick your path, Our work, How it works, Our story, closing, footer.

@@ -106,7 +106,7 @@ test("home says what we are and splits visitors", async ({ page }) => {
   await expect(page.getByRole("dialog")).toHaveCount(0)
 
   await expect(page.getByRole("link", { name: "Meet the founders" })).toHaveAttribute("href", "/about")
-  await expect(page.getByRole("heading", { name: "Ready to start?" })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "Ready when you are." })).toBeVisible()
 })
 
 test("agents page shows prices and takes an order", async ({ page }) => {

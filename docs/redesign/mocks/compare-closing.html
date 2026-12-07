@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Closing: compare in the page flow</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#1a1a1a;font:13px 'Helvetica Neue',sans-serif;color:#fff}
+.bar{height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;flex-wrap:wrap}
+.bar button,.bar select{font:inherit;background:#2a2a2a;color:#fff;border:1px solid #555;border-radius:7px;padding:5px 10px;cursor:pointer}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:calc(100% - 44px);padding:0 8px 8px}
+.pane{position:relative;overflow:hidden;border-radius:8px;background:#f6f1e8}
+.pane select{position:absolute;z-index:2;top:8px;left:8px;font:12px 'Helvetica Neue',sans-serif;background:#1a1a1a;color:#fff;border:0;padding:5px 8px;border-radius:6px}
+iframe{border:0;transform-origin:0 0;position:absolute;top:0;left:0}
+</style></head><body>
+<div class="bar">
+  <b>Closing section · compare in the page flow</b>
+  <button id="jump">Both to the closing</button>
+  <button id="top">Both to top</button>
+  <label>Width <select id="w"><option value="1280">Desktop 1280</option><option value="1440">Desktop 1440</option><option value="390">Phone 390</option></select></label>
+  <span style="opacity:.6">Pick an option on each side. Each side is the full site.</span>
+</div>
+<div class="panes">
+  <div class="pane"><select data-side="0"><option value="1">1 · Gradient, door rows</option><option value="2">2 · Stronger gradient, centred</option><option value="3">3 · Gradient on ink</option><option value="4">4 · Plain ink</option><option value="5">5 · Film bookend</option><option value="">Now · current</option></select><iframe title="Left"></iframe></div>
+  <div class="pane"><select data-side="1"><option value="1">1 · Gradient, door rows</option><option value="2">2 · Stronger gradient, centred</option><option value="3" selected>3 · Gradient on ink</option><option value="4">4 · Plain ink</option><option value="5">5 · Film bookend</option><option value="">Now · current</option></select><iframe title="Right"></iframe></div>
+</div>
+<script>
+const panes=[...document.querySelectorAll('.pane')];
+const url=(v,hash='')=>'http://localhost:3100/?'+(v?'close='+v+'&':'')+'t='+Date.now()+hash;
+function layout(){const W=+w.value;panes.forEach(p=>{const f=p.querySelector('iframe'),s=p.clientWidth/W;f.style.width=W+'px';f.style.height=(p.clientHeight/s)+'px';f.style.transform=`scale(${s})`})}
+function load(hash=''){panes.forEach(p=>p.querySelector('iframe').src=url(p.querySelector('select').value,hash))}
+panes.forEach(p=>p.querySelector('select').onchange=()=>p.querySelector('iframe').src=url(p.querySelector('select').value));
+jump.onclick=()=>panes.forEach(p=>{const f=p.querySelector('iframe');try{const d=f.contentDocument}catch{};const v=p.querySelector('select').value; f.src=url(v, '#closing')});
+top.onclick=()=>load();
+w.onchange=()=>{layout();load()};addEventListener('resize',layout);layout();load();
+</script></body></html>
+
