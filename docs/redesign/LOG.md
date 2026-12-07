@@ -93,3 +93,8 @@
 - New: `lib/agent-films.ts` (choices incl. office pack, order links), `LoopVideo`, `useOrderLink`, a one-question-at-a-time order form wired to the existing lead sending, tests in `tests/unit/agent-films.test.ts`; agents browser tests rewritten.
 
 - Promises: Harry kept **B** (ruled rows); C and the `?promise=c` switch are removed.
+
+## 7 Dec 2026: /agents background breaks
+
+- "What you can count on" moved onto the deep teal band (same as Home's agency logos): cream type, light sage italics, cream round buttons. Captions at 80% cream to keep 4.5:1 contrast.
+- "Three films" moved onto white, so the page runs beige, white, teal, beige, order form.

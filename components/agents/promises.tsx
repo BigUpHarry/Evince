@@ -11,12 +11,12 @@ import { cn } from "@/lib/utils"
  */
 
 const ring =
-  "grid h-11 w-11 flex-none place-items-center rounded-full border border-ink transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-45 group-hover:bg-ink group-hover:text-background group-focus-visible:-rotate-45 group-focus-visible:bg-ink group-focus-visible:text-background motion-reduce:transition-none"
+  "grid h-11 w-11 flex-none place-items-center rounded-full border border-background transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-45 group-hover:bg-background group-hover:text-ink group-focus-visible:-rotate-45 group-focus-visible:bg-background group-focus-visible:text-ink motion-reduce:transition-none"
 
 function SendLink({ className }: { className?: string }) {
   const goToOrder = useOrderLink()
   return (
-    <a href="#order" onClick={(e) => goToOrder(e)} className={cn("group inline-flex min-h-11 items-center gap-3.5 text-[1.05rem] font-medium text-foreground", className)}>
+    <a href="#order" onClick={(e) => goToOrder(e)} className={cn("group inline-flex min-h-11 items-center gap-3.5 text-[1.05rem] font-medium text-background", className)}>
       Send my listing
       <span aria-hidden className={ring}>
         <ArrowRight size={18} strokeWidth={1.6} />
@@ -37,31 +37,31 @@ const ROWS: { title: string; em: string; after?: string; sub: string; points: st
 /** Idea B: six ruled rows, each opening to two short details. */
 export function PromiseRows() {
   return (
-    <section id="promises" className="scroll-mt-24 py-20 md:py-28">
+    <section id="promises" className="scroll-mt-24 bg-primary-deeper py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
-        <h2 className="font-serif text-[clamp(2rem,4.6vw,3.5rem)] leading-[1.04] font-[350] tracking-[-0.02em] text-foreground">
-          What you can <em className="font-light text-primary-deeper">count on.</em>
+        <h2 className="font-serif text-[clamp(2rem,4.6vw,3.5rem)] leading-[1.04] font-[350] tracking-[-0.02em] text-background">
+          What you can <em className="font-light text-[#a8d5cd]">count on.</em>
         </h2>
-        <div className="mt-10 border-t border-ink/15">
+        <div className="mt-10 border-t border-background/20">
           {ROWS.map((r) => (
-            <details key={r.sub} className="group border-b border-ink/15">
+            <details key={r.sub} className="group border-b border-background/20">
               <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-5 [&::-webkit-details-marker]:hidden">
-                <span className="font-serif text-[clamp(1.45rem,2.6vw,2.1rem)] leading-tight text-foreground">
-                  {r.title} <em className="font-light text-primary-deeper">{r.em}</em>
+                <span className="font-serif text-[clamp(1.45rem,2.6vw,2.1rem)] leading-tight text-background">
+                  {r.title} <em className="font-light text-[#a8d5cd]">{r.em}</em>
                   {r.after}
                 </span>
-                <span className="col-start-1 text-[0.95rem] text-muted-foreground">{r.sub}</span>
+                <span className="col-start-1 text-[0.95rem] text-background/80">{r.sub}</span>
                 <span
                   aria-hidden
-                  className="col-start-2 row-span-2 row-start-1 grid h-11 w-11 place-items-center rounded-full border border-ink transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-open:rotate-45 group-open:bg-ink group-open:text-background motion-reduce:transition-none"
+                  className="col-start-2 row-span-2 row-start-1 grid h-11 w-11 place-items-center rounded-full border border-background text-background transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-open:rotate-45 group-open:bg-background group-open:text-ink motion-reduce:transition-none"
                 >
                   <Plus size={18} strokeWidth={1.6} />
                 </span>
               </summary>
-              <ul className="grid gap-2 pb-6 text-foreground/85">
+              <ul className="grid gap-2 pb-6 text-background/90">
                 {r.points.map((p) => (
                   <li key={p} className="flex max-w-[60ch] items-baseline gap-3">
-                    <span aria-hidden className="h-[5px] w-[5px] flex-none -translate-y-[3px] rounded-full bg-primary" />
+                    <span aria-hidden className="h-[5px] w-[5px] flex-none -translate-y-[3px] rounded-full bg-[#a8d5cd]" />
                     {p}
                   </li>
                 ))}
@@ -70,7 +70,7 @@ export function PromiseRows() {
           ))}
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-muted-foreground">These hold on every film, from your first one.</p>
+          <p className="text-background/80">These hold on every film, from your first one.</p>
           <SendLink />
         </div>
       </div>

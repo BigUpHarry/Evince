@@ -20,7 +20,7 @@ export function FilmChooser() {
   const goToOrder = useOrderLink()
 
   return (
-    <section id="films" className="scroll-mt-24 bg-surface-seam py-20 md:py-28">
+    <section id="films" className="scroll-mt-24 bg-white py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <h2 className="font-serif text-[clamp(2rem,4.6vw,3.5rem)] leading-[1.04] font-[350] tracking-[-0.02em] text-foreground">
           Three films. <em className="font-light text-primary-deeper">Pick by your listing.</em>
