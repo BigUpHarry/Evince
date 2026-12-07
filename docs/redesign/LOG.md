@@ -112,3 +112,8 @@
 - Three whole-page ideas in `docs/redesign/mocks/about/index.html`; Harry tried A, then picked C, a note from us.
 - Order: "Who makes *your films.*", then a short note signed "Harry & Andre" in the plan's own words, with both founders (Co-founder, LinkedIn) fixed beside it on desktop; "What we *promise.*" in three ruled columns on white; "For *photographers.*" on the deep teal band with a row to /photographers; "Talk to *us.*" with email first, phone, the reply line and Pick your path.
 - Nothing new claimed.
+
+## 7 Dec 2026: /contact rebuilt (idea B)
+
+- Three ideas in `docs/redesign/mocks/contact/index.html`; Harry picked B, the email big.
+- "Talk to *us.*", the email set huge with the phone under it, Harry's photo beside "You'll talk to Harry." and the reply line, the hours; then "Here to *order?*" with the agent and photographer doors on the deep teal band.
