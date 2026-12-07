@@ -13,7 +13,7 @@ type NetworkInfo = { saveData?: boolean; effectiveType?: string }
  * The still frame renders first; the film loads only when the visitor's settings and connection allow,
  * fades in once it's playing, and pauses while the hero is off screen.
  */
-export function HeroBackdrop({ className }: { className?: string }) {
+export function HeroBackdrop({ className, film = HERO_FILM }: { className?: string; film?: { src: string; poster: string } }) {
   const reduce = useReducedMotionSafe()
   const [play, setPlay] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -39,12 +39,12 @@ export function HeroBackdrop({ className }: { className?: string }) {
 
   return (
     <div className={cn("absolute inset-0", className)}>
-      <Image src={HERO_FILM.poster} alt="" fill priority sizes="100vw" className="object-cover" />
+      <Image src={film.poster} alt="" fill priority sizes="100vw" className="object-cover" />
       {play && (
         <video
           ref={videoRef}
-          src={HERO_FILM.src}
-          poster={HERO_FILM.poster}
+          src={film.src}
+          poster={film.poster}
           muted
           loop
           playsInline

@@ -81,3 +81,13 @@
 - Harry compared his footer with four ideas in the page flow and chose the big wordmark on solid white, with a bouncing dot on the "i". Tuned twice: from a staged roll-and-hop to a real bounce with no pauses, then quicker (about 1.2 s) with one tiny settle on the i instead of two recoil bounces. Plays once per page load only.
 - `components/site/footer.tsx` is now this footer on every page; `footer-wordmark.tsx` and `lib/wordmark-dot.ts` (tested) hold the dot. DM Serif Display now also loads its latin-ext subset for the dotless ı.
 - With this, every Home section has been redesigned: hero, photos to film, listing count, agency logos, Pick your path, Our work, How it works, Our story, closing, footer.
+
+## 7 Dec 2026 · Home tweaks
+
+- Our work is now the **index** (worried the strip added too many playing films); the strip is kept but unused.
+- Agency logos about twice as big, **white on deep teal**, to break up the cream. White logo files made for the box logos.
+
+## 7 Dec 2026 · /agents rebuilt
+
+- Six sections redesigned from Harry's picks (see `docs/redesign/sections/agents.md`). The old priced tiers and old order form are removed; no prices or "free" anywhere on the page (enforced by the copy-rules test). Promises B and C both kept until Harry chooses (`?promise=c`).
+- New: `lib/agent-films.ts` (choices incl. office pack, order links), `LoopVideo`, `useOrderLink`, a one-question-at-a-time order form wired to the existing lead sending, tests in `tests/unit/agent-films.test.ts`; agents browser tests rewritten.

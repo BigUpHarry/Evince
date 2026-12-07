@@ -97,9 +97,10 @@ test("home says what we are and splits visitors", async ({ page }) => {
   await expect(doors.nth(1)).toContainText("See films for agents")
 
   await expect(page.getByText("7 in 10 New Zealand listings have no video.")).toBeVisible()
-  // Our work: a film strip; any film opens full size in a dialog.
+  // Our work: an index of films; nothing plays until asked, and any film opens full size in a dialog.
   const work = page.locator("#work")
   await expect(work.getByRole("button", { name: /^Watch / })).toHaveCount(5)
+  await expect(work.locator("video")).toHaveCount(0)
   await work.getByRole("button", { name: /^Watch 72 Waiheke Road/ }).click()
   await expect(page.getByRole("dialog", { name: "72 Waiheke Road" })).toBeVisible()
   await page.keyboard.press("Escape")
@@ -109,28 +110,29 @@ test("home says what we are and splits visitors", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Ready when you are." })).toBeVisible()
 })
 
-test("agents page shows prices and takes an order", async ({ page }) => {
+test("agents page shows the films without prices and takes an order", async ({ page }) => {
   await page.goto("/agents")
   expect(await page.locator("[data-loader]").count()).toBe(0)
-  await expect(page.locator("h1")).toHaveText("A listing film from the photos you already have.")
+  await expect(page.locator("h1")).toHaveText("Your listing, as a film, in 48 hours.")
 
+  // No pricing on the site for now (Harry, 6 Dec 2026), and never "free" or "Most popular" for agents.
   const main = page.locator("main")
-  for (const price of ["$249", "$349", "$549"]) await expect(main.getByText(price, { exact: true })).toBeVisible()
-  await expect(page.locator("#pricing").getByText("Recommended")).toBeVisible()
+  await expect(main).not.toContainText(/\$\d|Prices include GST/)
   await expect(main).not.toContainText(/most popular/i)
-  await expect(main.getByText("Prices include GST.")).toBeVisible()
   await expect(main).not.toContainText(/\bfree\b/i)
-  await expect(main.getByText("Virtually staged", { exact: true })).toBeVisible()
+  await expect(page.locator("#films").getByText("Recommended")).toBeVisible()
+  await expect(main.getByText("Virtually staged", { exact: true }).first()).toBeVisible()
 
-  await page.locator('[data-tier="staged-film"]').getByRole("link", { name: "Get my first film" }).click()
-  await expect(page).toHaveURL(/tier=staged-film/)
+  // Picking a film carries it to the form.
+  await page.locator("#films").getByRole("button", { name: /One to promote hard/ }).click()
+  await page.locator("#films").getByRole("link", { name: /Choose Campaign Pack/ }).click()
+  await expect(page).toHaveURL(/tier=campaign-pack/)
   await expect(page.locator("#order")).toBeInViewport()
-  await expect(page.getByText("You picked: Staged Film, $349.")).toBeVisible()
+  await expect(page.locator("#order").getByText("Your film:")).toContainText("Campaign Pack")
 
-  await page.getByRole("button", { name: "Send my listing" }).click()
-  for (const msg of ["Enter your name", "Enter a phone number or email", "Paste the listing or gallery link"]) {
-    await expect(page.locator("#order").getByText(msg)).toBeVisible()
-  }
+  // One question at a time: each must be answered before the next.
+  await page.locator("#order").getByRole("button", { name: "Next" }).click()
+  await expect(page.locator("#order").getByText("Enter your name")).toBeVisible()
   await expect(page.locator('#order a[href="tel:+64275057536"]')).toHaveCount(1)
 })
 
@@ -138,12 +140,12 @@ test("agents order link from outreach keeps the tier", async ({ page }) => {
   const errors: string[] = []
   page.on("pageerror", (e) => errors.push(e.message))
   await page.goto("/agents?tier=campaign-pack#order")
-  await expect(page.getByText("You picked: Campaign Pack, $549.")).toBeVisible()
+  await expect(page.locator("#order").getByText("Your film:")).toContainText("Campaign Pack")
   await expect(page.locator("#order")).toBeInViewport()
 
   await page.goto("/agents?tier=bogus")
   await expect(page.locator("h1")).toBeVisible()
-  await expect(page.getByText("You picked")).toHaveCount(0)
+  await expect(page.locator("#order").getByText("No film picked yet.")).toBeVisible()
   expect(errors).toEqual([])
 })
 
@@ -218,17 +220,17 @@ test("landing on another page then going Home plays no loader", async ({ page })
 
 test("hero button keeps the tier from an outreach link", async ({ page }) => {
   await page.goto("/agents?tier=campaign-pack")
-  await expect(page.getByText("You picked: Campaign Pack, $549.")).toBeVisible()
-  await page.locator("main").getByRole("link", { name: "Get my first film" }).first().click()
+  await expect(page.locator("#order").getByText("Your film:")).toContainText("Campaign Pack")
+  await page.locator("main").getByRole("link", { name: /Send my listing/ }).first().click()
   await expect(page.locator("#order")).toBeInViewport()
   await expect(page).toHaveURL(/tier=campaign-pack/)
-  await expect(page.getByText("You picked: Campaign Pack, $549.")).toBeVisible()
+  await expect(page.locator("#order").getByText("Your film:")).toContainText("Campaign Pack")
 })
 
 test("pressing play starts the film once and keeps keyboard focus", async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: "reduce" })
   const page = await context.newPage()
-  await page.goto("/agents")
+  await page.goto("/photographers")
   await page.getByRole("button", { name: "Play Modern Family Residence" }).click()
   await expect(page.locator('iframe[src*="vimeo"]')).toHaveAttribute("src", /autoplay=1/)
   await expect(page.locator(":focus")).toHaveAttribute("aria-label", /video/)
@@ -239,7 +241,7 @@ test("forms can't be sent before the page is ready", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
   await page.goto("/agents")
-  await expect(page.getByRole("button", { name: "Send my listing" })).toBeDisabled()
+  await expect(page.locator("#order").getByRole("button", { name: "Next" })).toBeDisabled()
   await page.goto("/photographers")
   await expect(page.getByRole("button", { name: "Send my gallery" })).toBeDisabled()
   await context.close()

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promises: three ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f6f1e8; --surface: #fffdf9; --ink: #1a1a1a; --muted: #5c5850;
+    --teal: #39998e; --teal-deep: #2d7a71; --teal-deeper: #1f5f58; --sage: #7fbfb5;
+    --butter: #ffdc7c; --rule: rgba(26,26,26,.15);
+    --ease: cubic-bezier(.22,1,.36,1);
+    --serif: "Newsreader", Georgia, serif;
+    --sans: "Hanken Grotesk", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+  section.idea { padding: 96px 0 112px; }
+  @media (max-width: 640px) { section.idea { padding: 72px 0 80px; } }
+
+  .label-bar { background: var(--ink); color: #f6f1e8; font-size: 14px; line-height: 1.45; padding: 10px 0; }
+  .label-bar b { font-weight: 600; }
+
+  h2 { font-family: var(--serif); font-weight: 350; font-optical-sizing: auto; letter-spacing: -0.02em; line-height: 1.04; font-size: clamp(2rem, 4.6vw, 3.5rem); margin: 0; }
+  h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--teal-deeper); }
+  .lede { color: var(--muted); max-width: 46ch; margin: 18px 0 0; font-size: 1.08rem; }
+
+  /* Shared: arrow link to the order form */
+  .go { display: inline-flex; align-items: center; gap: 14px; min-height: 48px; font-weight: 500; font-size: 1.05rem; text-decoration: none; }
+  .circle { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 50%; transition: transform .5s var(--ease), background-color .5s var(--ease), color .5s var(--ease); }
+  .go:hover .circle, .go:focus-visible .circle { transform: rotate(-45deg); background: var(--ink); color: var(--cream); }
+  .go:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
+
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex: none; display: inline-block; }
+
+  /* ============ A · The signed promise ============ */
+  .doc { margin-top: 40px; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 56px 64px 48px; position: relative; max-width: 920px; }
+  .doc::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--rule); border-radius: 2px; pointer-events: none; }
+  .doc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--ink); }
+  .doc-head h3 { font-family: var(--serif); font-weight: 350; font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+  .doc-head p { margin: 8px 0 0; color: var(--muted); font-size: .98rem; }
+  .doc-mark { flex: none; }
+  .clauses { list-style: none; margin: 0; padding: 0; counter-reset: c; }
+  .clauses li { counter-increment: c; display: grid; grid-template-columns: 56px 1fr; gap: 0 8px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .clauses li::before { content: counter(c) "."; font-family: var(--serif); font-size: 1.35rem; color: var(--teal-deep); line-height: 1.3; }
+  .clauses strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.3; letter-spacing: -0.01em; }
+  .clauses span { display: block; color: var(--muted); margin-top: 4px; max-width: 58ch; }
+  .clause-group { font-size: .95rem; color: var(--teal-deeper); font-family: var(--serif); font-style: italic; font-size: 1.15rem; margin: 28px 0 0; padding-bottom: 6px; }
+  .signoff { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
+  .sig { display: flex; align-items: flex-end; gap: 14px; }
+  .sig img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; }
+  .sig-line { flex: 1; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
+  .sig-name { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 1.9rem; color: var(--teal-deeper); line-height: 1; }
+  .sig-role { font-size: .88rem; color: var(--muted); margin-top: 8px; }
+  .doc-foot { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; color: var(--muted); font-size: .92rem; }
+  @media (max-width: 700px) {
+    .doc { padding: 36px 24px 32px; margin-left: -8px; margin-right: -8px; }
+    .doc::before { inset: 6px; }
+    .doc-mark { display: none; }
+    .clauses li { grid-template-columns: 36px 1fr; }
+    .clauses strong { font-size: 1.2rem; }
+    .signoff { grid-template-columns: 1fr; gap: 24px; }
+  }
+
+  /* ============ B · Ruled rows ============ */
+  .rows { margin-top: 44px; border-top: 1px solid var(--rule); }
+  .row { border-bottom: 1px solid var(--rule); }
+  .row summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 26px 0; }
+  .row summary::-webkit-details-marker { display: none; }
+  .row summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
+  .row-main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 8px 40px; align-items: baseline; }
+  .row-title { font-family: var(--serif); font-weight: 350; font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.12; letter-spacing: -0.02em; }
+  .row-title em { font-style: italic; font-weight: 300; color: var(--teal-deeper); }
+  .row-sub { color: var(--muted); }
+  .row .circle svg { transition: transform .5s var(--ease); }
+  .row summary:hover .circle { background: var(--ink); color: var(--cream); }
+  .row[open] .circle svg { transform: rotate(45deg); }
+  .row-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+  .row[open] .row-body { grid-template-rows: 1fr; }
+  .row-body > div { overflow: hidden; }
+  .row-body ul { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 10px; max-width: 62ch; margin-left: 0; }
+  .row-body li { display: flex; gap: 12px; align-items: baseline; }
+  .row-body li .dot { transform: translateY(-2px); }
+  .rows-foot { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+  .rows-foot p { margin: 0; color: var(--muted); max-width: 48ch; }
+  @media (max-width: 760px) {
+    .row-main { grid-template-columns: 1fr; }
+    .row-body ul { margin-left: 0; }
+    .row summary { padding: 22px 0; gap: 16px; }
+  }
+
+  /* ============ C · Accuracy as the hero ============ */
+  .hero-split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 0; }
+  .acc-list { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+  .acc-list li { display: flex; gap: 14px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule); font-family: var(--serif); font-size: 1.3rem; line-height: 1.35; font-weight: 350; }
+  .acc-list li .dot { transform: translateY(-4px); }
+  .proof { margin: 0; position: relative; }
+  .proof-img { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; background: #ddd; }
+  .proof-img img { width: 100%; height: 100%; object-fit: cover; }
+  .staged-tag { position: absolute; left: 14px; bottom: 14px; background: rgba(26,26,26,.78); color: #fff; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center; }
+  .staged-tag .dot { background: var(--butter); }
+  .proof figcaption { margin-top: 12px; font-size: .92rem; color: var(--muted); }
+  .proof-toggle { position: absolute; top: 14px; right: 14px; display: inline-flex; background: rgba(255,253,249,.92); border-radius: 999px; padding: 3px; font-size: 13px; }
+  .proof-toggle button { font: inherit; border: 0; background: transparent; padding: 6px 12px; border-radius: 999px; cursor: pointer; color: var(--ink); min-height: 32px; }
+  .proof-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+  .proof-toggle button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+  .wrong { margin-top: 88px; }
+  .wrong h3 { font-family: var(--serif); font-weight: 350; font-size: clamp(1.5rem, 2.8vw, 2rem); letter-spacing: -0.02em; margin: 0; line-height: 1.15; }
+  .steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
+  .steps::before { content: ""; position: absolute; top: 11px; left: 12px; right: 12px; height: 1px; background: var(--ink); opacity: .35; }
+  .steps li { position: relative; padding-right: 32px; }
+  .steps .node { width: 23px; height: 23px; border-radius: 50%; border: 1px solid var(--ink); background: var(--cream); display: grid; place-items: center; position: relative; }
+  .steps .node::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+  .steps li:last-child .node::after { background: var(--teal-deeper); }
+  .steps .when { margin-top: 18px; font-size: .9rem; color: var(--teal-deep); font-weight: 600; }
+  .steps strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.25; margin-top: 4px; }
+  .steps p { margin: 6px 0 0; color: var(--muted); max-width: 32ch; }
+
+  .fact-strip { margin-top: 72px; padding: 22px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 1.05rem; }
+  .fact-strip b { font-weight: 600; }
+  .fact-strip .dot { width: 5px; height: 5px; }
+  .c-foot { margin-top: 28px; }
+
+  @media (max-width: 860px) {
+    .hero-split { grid-template-columns: 1fr; gap: 40px; }
+    .steps { grid-template-columns: 1fr; gap: 28px; }
+    .steps::before { top: 12px; bottom: 12px; left: 11px; right: auto; width: 1px; height: auto; }
+    .steps li { display: grid; grid-template-columns: 23px 1fr; gap: 0 18px; padding-right: 0; }
+    .steps .node { grid-row: 1 / span 3; }
+    .steps .when { margin-top: 0; }
+    .acc-list li { font-size: 1.18rem; }
+  }
+
+  /* Reveal (progressive: visible without JS) */
+  /* Reveal removed: content is always visible. */
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .circle, .row .circle svg, .row-body { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================================================== A -->
+<div class="label-bar"><div class="wrap"><b>A · The signed promise.</b> The promises written as numbered clauses on one ruled page, signed by Harry and Andre, so an agent reads it like a guarantee, not an ad.</div></div>
+<section class="idea" aria-labelledby="a-h">
+  <div class="wrap">
+    <h2 id="a-h">Our promise, <em>in writing.</em></h2>
+    <p class="lede">What you can hold us to on every film, before you send us a client's listing.</p>
+
+    <div class="doc reveal">
+      <div class="doc-head">
+        <div>
+          <h3>The Evince <em>promise</em></h3>
+          <p>Applies to every listing film and reel we send.</p>
+        </div>
+        <svg class="doc-mark" width="48" height="48" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#39998e" stroke-width="2"/><path d="M26 13H15v14h11M15 20h9" fill="none" stroke="#1a1a1a" stroke-width="2"/></svg>
+      </div>
+
+      <p class="clause-group">Time and money</p>
+      <ol class="clauses">
+        <li><div><strong>Your film is live in 48 hours.</strong><span>Counted from when we have your photos.</span></div></li>
+        <li><div><strong>You pay on delivery.</strong><span>By link, when the film arrives. No contract and no minimum.</span></div></li>
+      </ol>
+
+      <p class="clause-group">Accuracy</p>
+      <ol class="clauses" start="3" style="counter-reset: c 2">
+        <li><div><strong>Nothing in the home is changed.</strong><span>Walls, views, fittings and finishes stay exactly as the photos show them.</span></div></li>
+        <li><div><strong>Staged rooms are labelled.</strong><span>"Virtually staged" stays on screen for as long as the room does.</span></div></li>
+        <li><div><strong>A person watches every film before it's sent.</strong><span>Every shot is checked against your photos.</span></div></li>
+        <li><div><strong>If anything is wrong, we fix it within 12 hours or refund you.</strong><span>Tell us by email or phone and we put it right.</span></div></li>
+      </ol>
+
+      <div class="signoff">
+        <div class="sig">
+          <img src="../media/harry.jpg" alt="Harry Wood">
+          <div class="sig-line"><div class="sig-name">Harry Wood</div></div>
+        </div>
+        <div class="sig">
+          <img src="../media/andre.jpg" alt="Andre Cronin-Nwofor">
+          <div class="sig-line"><div class="sig-name">Andre Cronin-Nwofor</div></div>
+        </div>
+      </div>
+      <p class="sig-role">Founders, Evince. Questions about this promise: evince.help@gmail.com or 027 505 7536.</p>
+    </div>
+
+    <div class="doc-foot" style="max-width:920px">
+      <span>We reply within 2 hours during business hours.</span>
+      <a class="go" href="#order">Send my listing <span class="circle" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== B -->
+<div class="label-bar"><div class="wrap"><b>B · Ruled rows.</b> Six short bold statements an agent can scan in five seconds on a phone, each opening to the detail if they want it.</div></div>
+<section class="idea" aria-labelledby="b-h">
+  <div class="wrap">
+    <h2 id="b-h">What you can <em>count on.</em></h2>
+
+    <div class="rows">
+      <details class="row reveal">
+        <summary>
+          <span class="row-main"><span class="row-title">Live in <em>48 hours.</em></span><span class="row-sub">From when we have your photos.</span></span>
+          <span class="circle" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <div class="row-body"><div><ul>
+          <li><span class="dot"></span>Send a listing or gallery link. Add the floor plan if you have it.</li>
+          <li><span class="dot"></span>You get the landscape film, the vertical reel and your captions together.</li>
+        </ul></div></div>
+      </details>
+
+      <details class="row reveal">
+        <summary>
+          <span class="row-main"><span class="row-title">Pay when it <em>arrives.</em></span><span class="row-sub">No contract, no minimum.</span></span>
+          <span class="circle" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <div class="row-body"><div><ul>
+          <li><span class="dot"></span>We send a payment link with the finished film.</li>
+          <li><span class="dot"></span>You pay per film. Order one, then decide.</li>
+        </ul></div></div>
+      </details>
+
+      <details class="row reveal">
+        <summary>
+          <span class="row-main"><span class="row-title">Nothing in the home <em>is changed.</em></span><span class="row-sub">The film shows the home as it is.</span></span>
+          <span class="circle" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <div class="row-body"><div><ul>
+          <li><span class="dot"></span>Walls, views, fittings and finishes stay exactly as your photos show them.</li>
+          <li><span class="dot"></span>The only addition is furniture in empty rooms, and only on the Staged Film.</li>
+        </ul></div></div>
+      </details>
+
+      <details class="row reveal">
+        <summary>
+          <span class="row-main"><span class="row-title">Staged rooms are <em>always labelled.</em></span><span class="row-sub">For as long as they're on screen.</span></span>
+          <span class="circle" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <div class="row-body"><div><ul>
+          <li><span class="dot"></span>A "Virtually staged" label sits on every furnished shot, in the film and the reel.</li>
+          <li><span class="dot"></span>Buyers never have to guess what's real.</li>
+        </ul></div></div>
+      </details>
+
+      <details class="row reveal">
+        <summary>
+          <span class="row-main"><span class="row-title">A person watches <em>every film.</em></span><span class="row-sub">Before it's sent to you.</span></span>
+          <span class="circle" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <div class="row-body"><div><ul>
+          <li><span class="dot"></span>Every shot is checked against your listing photos.</li>
+          <li><span class="dot"></span>One revision round is included if you want something different.</li>
+        </ul></div></div>
+      </details>
+
+      <details class="row reveal">
+        <summary>
+          <span class="row-main"><span class="row-title">Something wrong? <em>Fixed in 12 hours,</em> or refunded.</span><span class="row-sub">Tell us and we put it right.</span></span>
+          <span class="circle" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></span>
+        </summary>
+        <div class="row-body"><div><ul>
+          <li><span class="dot"></span>Email evince.help@gmail.com or call 027 505 7536.</li>
+          <li><span class="dot"></span>We reply within 2 hours during business hours.</li>
+        </ul></div></div>
+      </details>
+    </div>
+
+    <div class="rows-foot">
+      <p>These hold on every film, from your first one.</p>
+      <a class="go" href="#order">Send my listing <span class="circle" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== C -->
+<div class="label-bar"><div class="wrap"><b>C · Accuracy first.</b> The accuracy promise leads, with a real staged room showing the label, then plainly what happens if something's wrong; speed and payment drop to a fact strip.</div></div>
+<section class="idea" aria-labelledby="c-h">
+  <div class="wrap">
+    <div class="hero-split">
+      <div>
+        <h2 id="c-h">Your client's home, <em>shown as it is.</em></h2>
+        <p class="lede">Our accuracy promise, on every film.</p>
+        <ul class="acc-list">
+          <li class="reveal"><span class="dot"></span>Nothing in the home is changed.</li>
+          <li class="reveal"><span class="dot"></span>Staged rooms are labelled for as long as they're on screen.</li>
+          <li class="reveal"><span class="dot"></span>A person watches every film before it's sent.</li>
+        </ul>
+      </div>
+      <figure class="proof reveal">
+        <div class="proof-img">
+          <img id="proof-img" src="../media/after-staging.jpg" alt="A living room shown virtually staged with furniture">
+          <span class="staged-tag" id="proof-tag"><span class="dot"></span>Virtually staged</span>
+          <div class="proof-toggle" role="group" aria-label="Show the room">
+            <button type="button" data-src="../media/before-staging.jpg" data-alt="The same living room, empty, as in the listing photo" data-staged="false" aria-pressed="false">Listing photo</button>
+            <button type="button" data-src="../media/after-staging.jpg" data-alt="A living room shown virtually staged with furniture" data-staged="true" aria-pressed="true">In the film</button>
+          </div>
+        </div>
+        <figcaption>The room itself is untouched. Only furniture is added, and the label stays on screen the whole time.</figcaption>
+      </figure>
+    </div>
+
+    <div class="wrong">
+      <h3>And if something's <em>wrong?</em></h3>
+      <ol class="steps">
+        <li class="reveal"><span class="node" aria-hidden="true"></span><div class="when">Any time</div><strong>You tell us.</strong><p>Email evince.help@gmail.com or call 027 505 7536.</p></li>
+        <li class="reveal"><span class="node" aria-hidden="true"></span><div class="when">Within 12 hours</div><strong>We fix it.</strong><p>A corrected film and reel, checked again by a person.</p></li>
+        <li class="reveal"><span class="node" aria-hidden="true"></span><div class="when">Or, if you'd rather</div><strong>We refund you.</strong><p>If a fix isn't right for you, you get your money back.</p></li>
+      </ol>
+    </div>
+
+    <div class="fact-strip" aria-label="More promises">
+      <b>Live in 48 hours</b><span class="dot" aria-hidden="true"></span>
+      <span>Pay on delivery, by link</span><span class="dot" aria-hidden="true"></span>
+      <span>No contract</span><span class="dot" aria-hidden="true"></span>
+      <span>No minimum</span>
+    </div>
+    <div class="c-foot">
+      <a class="go" href="#order">Send my listing <span class="circle" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<div id="order" class="label-bar"><div class="wrap">(The order form sits here on the real page.)</div></div>
+
+<script>
+  // Reveal on scroll: content is visible without JS and with reduced motion.
+  (function () {
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("js");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  })();
+
+  // C: switch between the listing photo and the staged frame.
+  (function () {
+    var img = document.getElementById("proof-img");
+    var tag = document.getElementById("proof-tag");
+    var btns = document.querySelectorAll(".proof-toggle button");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        img.src = b.dataset.src;
+        img.alt = b.dataset.alt;
+        tag.hidden = b.dataset.staged !== "true";
+      });
+    });
+  })();
+</script>
+
+<script>
+// Safety net: never leave revealed content invisible (for example in a background tab).
+setTimeout(function(){ document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in') }) }, 1200);
+</script>
+</body>
+</html>

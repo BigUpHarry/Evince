@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents: How it works and Questions (3 ideas)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f6f1e8; --surface: #fffdf9; --ink: #1a1a1a; --muted: #5c5850;
+    --teal: #39998e; --teal-deep: #2d7a71; --teal-deeper: #1f5f58; --sage: #7fbfb5;
+    --butter: #ffdc7c; --rule: rgba(26,26,26,.15);
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.6 "Hanken Grotesk", system-ui, sans-serif; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+  section.idea { padding: 96px 0 120px; }
+  h2, h3 { font-family: "Newsreader", Georgia, serif; font-weight: 350; letter-spacing: -0.02em; font-optical-sizing: auto; margin: 0; }
+  h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); line-height: 1.04; }
+  h3 { font-size: clamp(1.4rem, 2.4vw, 1.85rem); line-height: 1.12; }
+  h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--teal-deeper); }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 3px; border-radius: 4px; }
+
+  /* Mock label bar */
+  .label-bar { background: var(--ink); color: #f6f1e8; font-size: 14px; line-height: 1.45; padding: 12px 0; }
+  .label-bar strong { color: var(--butter); font-weight: 600; }
+
+  /* Shared bits */
+  .round { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; transition: transform .45s var(--ease), background .3s var(--ease), color .3s var(--ease); }
+  .round svg { width: 18px; height: 18px; }
+  .cta { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; font-weight: 500; font-size: 18px; }
+  .cta:hover .round, .cta:focus-visible .round { transform: rotate(-45deg); background: var(--ink); color: var(--cream); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex: none; display: inline-block; }
+  .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 15px; color: var(--muted); }
+  .staged-tag { position: absolute; left: 8px; top: 8px; background: rgba(26,26,26,.78); color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 999px; }
+  .checked { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border-radius: 999px; padding: 5px 12px 5px 5px; font-size: 13px; }
+  .checked i { width: 20px; height: 20px; border-radius: 50%; background: var(--teal); display: grid; place-items: center; }
+  .checked svg { width: 11px; height: 11px; }
+  .phone { border: 5px solid var(--ink); border-radius: 16px; overflow: hidden; aspect-ratio: 9 / 19; background: var(--ink); }
+  .phone img { width: 100%; height: 100%; object-fit: cover; }
+  .pill-play { position: absolute; left: 10px; bottom: 10px; background: rgba(26,26,26,.82); color: #fff; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+
+  /* Accordion (details/summary) shared by A */
+  .qa { border-top: 1px solid var(--rule); }
+  .qa details { border-bottom: 1px solid var(--rule); }
+  .qa summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; font-family: "Newsreader", Georgia, serif; font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 350; letter-spacing: -0.01em; line-height: 1.2; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary .round { width: 40px; height: 40px; border-color: var(--rule); }
+  .qa summary:hover .round { border-color: var(--ink); }
+  .qa summary .round svg { transition: transform .45s var(--ease); }
+  .qa details[open] summary .round { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .qa details[open] summary .round svg { transform: rotate(45deg); }
+  .qa .answer { padding: 0 64px 24px 0; color: var(--muted); max-width: 60ch; }
+  .qa details[open] .answer { animation: drop .45s var(--ease); }
+  @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+  /* ===== A · 48-hour timeline ===== */
+  .a-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; }
+  .a-head p { max-width: 38ch; }
+  .tl { list-style: none; margin: 56px 0 0; padding: 0; position: relative; display: grid; gap: 48px; }
+  .tl::before, .tl::after { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px; background: var(--rule); }
+  .tl::after { background: var(--teal); transform-origin: top; transform: scaleY(var(--p, 0)); transition: transform 1.6s var(--ease); }
+  .tl.in { --p: 1; }
+  .tl li { position: relative; padding-left: 48px; }
+  .tl .node { position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--cream); border: 2px solid var(--teal); display: grid; place-items: center; z-index: 1; }
+  .tl .node::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+  .tl li:last-child .node { background: var(--teal); }
+  .tl li:last-child .node::after { background: var(--butter); }
+  .tl .when { font-family: "Newsreader", Georgia, serif; font-style: italic; font-weight: 300; color: var(--teal-deeper); font-size: 1.2rem; line-height: 24px; }
+  .tl h3 { margin-top: 8px; }
+  .tl .body { margin-top: 8px; max-width: 34ch; }
+  .tl .you { margin-top: 12px; font-size: 14px; display: inline-flex; gap: 8px; align-items: center; color: var(--ink); }
+  .tl .art { margin-top: 20px; height: 190px; position: relative; }
+  .a-photos .ph { position: absolute; width: 56%; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; box-shadow: 0 8px 20px -10px rgba(26,26,26,.4); }
+  .a-photos .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .a-photos .ph:nth-child(1) { left: 2%; top: 30px; transform: rotate(-8deg); }
+  .a-photos .ph:nth-child(2) { left: 20%; top: 8px; transform: rotate(-2deg); }
+  .a-photos .ph:nth-child(3) { left: 38%; top: 36px; transform: rotate(6deg); }
+  .a-link { position: absolute; left: 4%; bottom: -6px; background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; font-size: 13px; white-space: nowrap; max-width: 92%; overflow: hidden; text-overflow: ellipsis; }
+  .a-check { border-radius: 12px; overflow: hidden; }
+  .a-check img { width: 100%; height: 100%; object-fit: cover; }
+  .a-get { display: flex; align-items: end; gap: 12px; }
+  .a-get .film { position: relative; width: 64%; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; }
+  .a-get .film img { width: 100%; height: 100%; object-fit: cover; }
+  .a-get .phone { width: 24%; }
+  .a-qs { margin-top: 112px; display: grid; gap: 32px; }
+  .a-qs aside p { margin-top: 14px; max-width: 30ch; }
+  .a-qs aside a { text-decoration-color: var(--sage); text-underline-offset: 3px; }
+  .a-end { margin-top: 48px; }
+  @media (min-width: 900px) {
+    .tl { grid-template-columns: repeat(3, 1fr); gap: 36px; }
+    .tl::before, .tl::after { left: 12px; right: 12px; top: 11px; bottom: auto; width: auto; height: 2px; }
+    .tl::after { transform-origin: left; transform: scaleX(var(--p, 0)); }
+    .tl li { padding-left: 0; padding-top: 44px; }
+    .tl .art { height: 210px; }
+    .a-qs { grid-template-columns: 1fr 2fr; gap: 64px; }
+  }
+
+  /* ===== B · You do / We do ===== */
+  .b-split { margin-top: 56px; display: grid; border-top: 1px solid var(--ink); }
+  .b-col { padding: 32px 0 40px; }
+  .b-col + .b-col { border-top: 1px solid var(--rule); }
+  .b-who { display: flex; align-items: baseline; gap: 14px; }
+  .b-who h3 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
+  .b-who .n { font-size: 14px; color: var(--muted); }
+  .b-steps { list-style: none; padding: 0; margin: 24px 0 0; }
+  .b-steps li { display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .b-steps li:last-child { border-bottom: 0; }
+  .b-steps .dot { transform: translateY(-2px); }
+  .b-steps b { font-weight: 600; }
+  .b-paste { margin-top: 24px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+  .b-paste label { font-size: 13px; color: var(--muted); display: block; }
+  .b-paste .field { margin-top: 6px; border-bottom: 1px solid var(--ink); padding: 6px 0; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .b-we { position: relative; }
+  .b-we .thumbs { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .b-we .thumbs figure { margin: 0; position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 3; }
+  .b-we .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .b-get { margin-top: 8px; border-top: 1px solid var(--ink); padding-top: 32px; display: grid; gap: 28px; }
+  .b-get .items { display: grid; grid-template-columns: 2.4fr 1fr; gap: 14px; align-items: end; }
+  .b-get .items figure { margin: 0; }
+  .b-get figcaption { font-size: 14px; margin-top: 8px; color: var(--muted); }
+  .b-get .film { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; }
+  .b-get .film img { width: 100%; height: 100%; object-fit: cover; }
+  .b-caps { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; font-size: 14px; }
+  .b-caps .file { font-weight: 600; }
+  .b-caps p { margin-top: 6px; color: var(--muted); }
+  .b-dl { margin: 104px 0 0; display: grid; border-top: 1px solid var(--ink); }
+  .b-dl > div { padding: 22px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 6px; }
+  .b-dl dt { font-family: "Newsreader", Georgia, serif; font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 350; line-height: 1.2; }
+  .b-dl dd { margin: 0; color: var(--muted); max-width: 52ch; }
+  .b-dl dd strong { color: var(--ink); font-weight: 600; }
+  .b-end { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; }
+  @media (min-width: 900px) {
+    .b-split { grid-template-columns: 1fr 1.35fr; }
+    .b-col { padding: 36px 48px 48px 0; }
+    .b-col + .b-col { border-top: 0; border-left: 1px solid var(--rule); padding-left: 48px; padding-right: 0; }
+    .b-get { grid-template-columns: 1fr 1.35fr; gap: 48px; align-items: start; }
+    .b-get .items { grid-template-columns: 2.4fr 1fr 1.6fr; }
+    .b-caps { grid-column: auto; align-self: stretch; }
+    .b-dl > div { grid-template-columns: 1fr 1.35fr; gap: 48px; }
+  }
+
+  /* ===== C · Thread ===== */
+  .c-grid { display: grid; gap: 40px; }
+  .c-intro p { margin-top: 16px; max-width: 34ch; }
+  .c-intro .facts { margin-top: 24px; }
+  .thread { background: var(--surface); border: 1px solid var(--rule); border-radius: 20px; padding: 20px 14px 24px; display: grid; gap: 14px; }
+  .t-day { text-align: center; font-size: 12px; color: var(--muted); margin: 6px 0 2px; }
+  .msg { display: flex; gap: 10px; align-items: flex-end; max-width: 92%; }
+  .msg.me { margin-left: auto; flex-direction: row-reverse; }
+  .avatar { flex: none; width: 30px; height: 30px; }
+  .bubble { padding: 11px 14px; border-radius: 18px; font-size: 15.5px; line-height: 1.5; }
+  .msg.me .bubble { background: var(--teal-deep); color: #fff; border-bottom-right-radius: 6px; }
+  .msg.us .bubble { background: var(--cream); border-bottom-left-radius: 6px; }
+  .step-tag { display: inline-flex; align-items: center; gap: 8px; font-family: "Newsreader", Georgia, serif; font-style: italic; font-weight: 300; color: var(--teal-deeper); font-size: 1rem; margin: 6px 0 -4px; }
+  .step-tag::before { content: ""; width: 22px; height: 1px; background: var(--teal); }
+  .msg.me + .step-tag, .step-tag.right { justify-content: flex-end; }
+  .linkcard { margin-top: 8px; display: flex; gap: 10px; align-items: center; background: rgba(255,255,255,.14); border-radius: 10px; padding: 6px; }
+  .linkcard img { width: 56px; height: 40px; object-fit: cover; border-radius: 6px; }
+  .linkcard span { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .att { margin-top: 10px; display: grid; grid-template-columns: 2.6fr 1fr; gap: 8px; align-items: end; }
+  .att .film { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; }
+  .att .film img { width: 100%; height: 100%; object-fit: cover; }
+  .att .phone { border-width: 4px; border-radius: 12px; }
+  .att .file { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; background: var(--surface); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+  .att .file svg { width: 18px; height: 18px; color: var(--teal-deep); flex: none; }
+  .t-asks { margin-top: 10px; border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 10px; }
+  .t-asks > p { font-size: 13px; color: var(--muted); text-align: center; }
+  .t-q { display: grid; gap: 10px; }
+  .t-q summary { list-style: none; cursor: pointer; justify-self: end; max-width: 92%; display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--teal-deep); color: var(--teal-deeper); border-radius: 18px; border-bottom-right-radius: 6px; padding: 9px 14px; font-size: 15.5px; font-weight: 500; transition: background .3s var(--ease), color .3s var(--ease); }
+  .t-q summary::-webkit-details-marker { display: none; }
+  .t-q summary:hover { background: rgba(57,153,142,.08); }
+  .t-q summary .plus { font-size: 18px; line-height: 1; transition: transform .45s var(--ease); }
+  .t-q[open] summary { background: var(--teal-deep); color: #fff; border-color: var(--teal-deep); }
+  .t-q[open] summary .plus { transform: rotate(45deg); }
+  .t-q .msg { margin-top: 10px; }
+  .t-q[open] .msg { animation: drop .45s var(--ease); }
+  .c-end { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; }
+  @media (min-width: 900px) {
+    .c-grid { grid-template-columns: 1fr 1.25fr; gap: 72px; align-items: start; }
+    .c-intro { position: sticky; top: 48px; }
+    .thread { padding: 28px 28px 32px; }
+    .msg { max-width: 80%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .tl { --p: 1; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#fffdf9" stroke="#39998e" stroke-width="2.5"/><path d="M26 13H15v14h11M15 20h9" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ================= A ================= -->
+<div class="label-bar"><div class="wrap"><strong>A · The 48 hours.</strong> The steps laid out as a timeline from "you send the link" to "it's in your inbox", with the five questions as an accordion. Agents care about when, so the clock is the spine.</div></div>
+<section class="idea" aria-labelledby="a-h">
+  <div class="wrap">
+    <div class="a-head">
+      <h2 id="a-h">How it <em>works.</em></h2>
+      <p class="muted">One link from you. Everything else is on us, and it's live in 48 hours.</p>
+    </div>
+
+    <ol class="tl" data-reveal>
+      <li>
+        <span class="node" aria-hidden="true"></span>
+        <p class="when">When you're ready</p>
+        <h3><span class="sr-only">Step 1: </span>Send the listing or <em>gallery link.</em></h3>
+        <p class="body muted">Paste it into the form. Add the floor plan if you have it.</p>
+        <p class="you"><span class="dot" aria-hidden="true"></span>Your part: one link</p>
+        <div class="art a-photos" aria-hidden="true">
+          <div class="ph"><img src="../media/40-tralee-terrace-still-2.jpg" alt=""></div>
+          <div class="ph"><img src="../media/40-tralee-terrace-still-5.jpg" alt=""></div>
+          <div class="ph"><img src="../media/40-tralee-terrace-still-7.jpg" alt=""></div>
+          <span class="a-link">trademe.co.nz/a/property/...</span>
+        </div>
+      </li>
+      <li>
+        <span class="node" aria-hidden="true"></span>
+        <p class="when">While you get on with your day</p>
+        <h3><span class="sr-only">Step 2: </span>We make the film and <em>check every shot.</em></h3>
+        <p class="body muted">A person watches every film before it's sent. Nothing in the home is changed.</p>
+        <p class="you"><span class="dot" aria-hidden="true"></span>Your part: nothing</p>
+        <div class="art a-check" aria-hidden="true">
+          <img src="../media/40-tralee-terrace-still-3.jpg" alt="">
+          <span class="checked"><i><svg><use href="#tick"/></svg></i>Checked by a person</span>
+        </div>
+      </li>
+      <li>
+        <span class="node" aria-hidden="true"></span>
+        <p class="when">Within 48 hours</p>
+        <h3><span class="sr-only">Step 3: </span>You get the film, the reel <em>and your captions.</em></h3>
+        <p class="body muted">A landscape film for the listing, a vertical reel for Instagram and TikTok, and captions ready to post.</p>
+        <p class="you"><span class="dot" aria-hidden="true"></span>Your part: post it, then pay by link</p>
+        <div class="art a-get" aria-hidden="true">
+          <div class="film"><img src="../media/40-tralee-terrace-poster.jpg" alt=""><span class="pill-play">▶ Watch · 1:12</span></div>
+          <div class="phone"><img src="../media/22-wharf-road-reel-poster.jpg" alt=""></div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="a-qs">
+      <aside>
+        <h2>Good <em>questions.</em></h2>
+        <p class="muted">Something else? Email <a href="mailto:evince.help@gmail.com">evince.help@gmail.com</a> or call <a href="tel:0275057536">027 505 7536</a>. We reply within 2 hours during business hours.</p>
+      </aside>
+      <div class="qa">
+        <details>
+          <summary>How fast is it?<span class="round" aria-hidden="true"><svg><use href="#plus"/></svg></span></summary>
+          <p class="answer">48 hours from when we have your photos.</p>
+        </details>
+        <details>
+          <summary>What do I send?<span class="round" aria-hidden="true"><svg><use href="#plus"/></svg></span></summary>
+          <p class="answer">A listing link or a gallery link. Add the floor plan if you have it.</p>
+        </details>
+        <details>
+          <summary>Does it change my property?<span class="round" aria-hidden="true"><svg><use href="#plus"/></svg></span></summary>
+          <p class="answer">No. Nothing in the home is changed. Staged rooms carry a "Virtually staged" label for as long as they're on screen.</p>
+        </details>
+        <details>
+          <summary>What if I want a change?<span class="round" aria-hidden="true"><svg><use href="#plus"/></svg></span></summary>
+          <p class="answer">One revision round is included. And if anything is wrong, we fix it within 12 hours or refund you.</p>
+        </details>
+        <details>
+          <summary>Do I need a contract?<span class="round" aria-hidden="true"><svg><use href="#plus"/></svg></span></summary>
+          <p class="answer">No. You pay per film, by link, when it's delivered. No minimum.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="a-end">
+      <a class="cta" href="#order">Send my listing <span class="round" aria-hidden="true"><svg><use href="#arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<div class="label-bar"><div class="wrap"><strong>B · You do, we do.</strong> A two-column split that makes the agent's side visibly tiny next to ours, then a "You get" row and the questions always open. Answers "how much of my time does this take?" at a glance.</div></div>
+<section class="idea" aria-labelledby="b-h">
+  <div class="wrap">
+    <h2 id="b-h">Your part is <em>one link.</em></h2>
+
+    <div class="b-split">
+      <div class="b-col">
+        <div class="b-who"><h3>You do</h3><span class="n">1 step</span></div>
+        <ol class="b-steps">
+          <li><span class="dot" aria-hidden="true"></span><span><b>Send the listing or gallery link.</b> <span class="muted">Add the floor plan if you have it. That's all.</span></span></li>
+        </ol>
+        <div class="b-paste" aria-hidden="true">
+          <label>Listing or gallery link</label>
+          <div class="field">trademe.co.nz/a/property/residential/sale/...</div>
+        </div>
+      </div>
+      <div class="b-col b-we">
+        <div class="b-who"><h3>We <em>do</em></h3><span class="n">the rest</span></div>
+        <ol class="b-steps">
+          <li><span class="dot" aria-hidden="true"></span><span><b>Make the film from your photos.</b> <span class="muted">With your branding, captions and music.</span></span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><b>Check every shot.</b> <span class="muted">A person watches every film before it's sent. Nothing in the home is changed.</span></span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><b>Label any staged room.</b> <span class="muted">"Virtually staged", for as long as it's on screen.</span></span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><b>Send it within 48 hours.</b> <span class="muted">From when we have your photos.</span></span></li>
+        </ol>
+        <div class="thumbs" aria-hidden="true">
+          <figure><img src="../media/before-staging.jpg" alt=""></figure>
+          <figure><img src="../media/after-staging.jpg" alt=""><span class="staged-tag">Virtually staged</span></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="b-get">
+      <div>
+        <h3>You <em>get.</em></h3>
+        <p class="muted" style="margin-top:10px;max-width:32ch">Ready to post the day it lands. You pay by link when it's delivered.</p>
+      </div>
+      <div class="items">
+        <figure>
+          <div class="film"><img src="../media/72-waiheke-road-poster.jpg" alt="Still from a landscape listing film"><span class="pill-play">▶ Watch · 1:20</span></div>
+          <figcaption>The film, 60 to 90 seconds</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="../media/22-wharf-road-reel-poster.jpg" alt="Still from a vertical reel"></div>
+          <figcaption>The reel</figcaption>
+        </figure>
+        <div class="b-caps">
+          <span class="file">Your captions</span>
+          <p>Written for the listing, ready to paste into Instagram, TikTok and Facebook.</p>
+        </div>
+      </div>
+    </div>
+
+    <dl class="b-dl">
+      <div><dt>How fast is it?</dt><dd><strong>48 hours</strong> from when we have your photos.</dd></div>
+      <div><dt>What do I send?</dt><dd>A listing link or a gallery link. Add the floor plan if you have it.</dd></div>
+      <div><dt>Does it change my property?</dt><dd><strong>No.</strong> Nothing in the home is changed. Staged rooms are labelled "Virtually staged".</dd></div>
+      <div><dt>What if I want a change?</dt><dd><strong>One revision round</strong> is included.</dd></div>
+      <div><dt>Do I need a contract?</dt><dd><strong>No.</strong> You pay per film, by link, when it's delivered.</dd></div>
+    </dl>
+
+    <div class="b-end">
+      <a class="cta" href="#order">Send my listing <span class="round" aria-hidden="true"><svg><use href="#arrow"/></svg></span></a>
+      <p class="muted" style="font-size:15px">Other questions: <a href="mailto:evince.help@gmail.com">evince.help@gmail.com</a> · 027 505 7536</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<div class="label-bar"><div class="wrap"><strong>C · The thread.</strong> Steps and questions merged into one message thread: the agent's messages on the right, Evince's replies on the left. Tap a question to see the answer. It reads like the texts agents already live in.</div></div>
+<section class="idea" aria-labelledby="c-h">
+  <div class="wrap c-grid">
+    <div class="c-intro">
+      <h2 id="c-h">How it works, <em>in three messages.</em></h2>
+      <p class="muted">This is the whole job from your side. Then tap any question underneath to see what we'd tell you.</p>
+      <div class="facts"><span>One link</span><span class="dot" aria-hidden="true"></span><span>Checked by a person</span><span class="dot" aria-hidden="true"></span><span>Live in 48 hours</span></div>
+    </div>
+
+    <div class="thread" role="group" aria-label="How it works, as a message thread">
+      <p class="t-day">Monday</p>
+
+      <p class="step-tag right"><span class="sr-only">Step 1: </span>You send the link</p>
+      <div class="msg me">
+        <div class="bubble">Here's the new one. Floor plan's in the gallery too.
+          <div class="linkcard" aria-hidden="true"><img src="../media/bayleys-new-plymouth-still-1.jpg" alt=""><span>trademe.co.nz/a/property/...</span></div>
+        </div>
+      </div>
+
+      <p class="step-tag"><span class="sr-only">Step 2: </span>We make it and check every shot</p>
+      <div class="msg us">
+        <svg class="avatar" aria-label="Evince"><use href="#mark"/></svg>
+        <div class="bubble">Got it. We'll make the film from your photos, and a person checks every shot before it comes to you. Nothing in the home is changed.</div>
+      </div>
+
+      <p class="t-day">Within 48 hours</p>
+      <p class="step-tag"><span class="sr-only">Step 3: </span>You get the film, the reel and your captions</p>
+      <div class="msg us">
+        <svg class="avatar" aria-label="Evince"><use href="#mark"/></svg>
+        <div class="bubble">All done. Here's your film, the vertical reel and your captions. Pay by link whenever you're ready.
+          <div class="att">
+            <div class="film"><img src="../media/bayleys-new-plymouth-poster.jpg" alt="Still from the landscape listing film"><span class="pill-play">▶ Watch · 1:33</span></div>
+            <div class="phone"><img src="../media/22-wharf-road-reel-poster.jpg" alt="Still from the vertical reel"></div>
+            <div class="file"><svg aria-hidden="true"><use href="#doc"/></svg>Captions for Instagram, TikTok and Facebook</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-asks">
+        <p>Questions agents ask us</p>
+        <details class="t-q">
+          <summary>How fast is it? <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="msg us"><svg class="avatar" aria-hidden="true"><use href="#mark"/></svg><div class="bubble">48 hours from when we have your photos.</div></div>
+        </details>
+        <details class="t-q">
+          <summary>What do I send? <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="msg us"><svg class="avatar" aria-hidden="true"><use href="#mark"/></svg><div class="bubble">A listing link or a gallery link. Add the floor plan if you have it.</div></div>
+        </details>
+        <details class="t-q">
+          <summary>Does it change my property? <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="msg us"><svg class="avatar" aria-hidden="true"><use href="#mark"/></svg><div class="bubble">No. Nothing in the home is changed. Staged rooms are labelled "Virtually staged" for as long as they're on screen.</div></div>
+        </details>
+        <details class="t-q">
+          <summary>What if I want a change? <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="msg us"><svg class="avatar" aria-hidden="true"><use href="#mark"/></svg><div class="bubble">One revision round is included. Just reply with what you'd like changed.</div></div>
+        </details>
+        <details class="t-q">
+          <summary>Do I need a contract? <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="msg us"><svg class="avatar" aria-hidden="true"><use href="#mark"/></svg><div class="bubble">No. You pay per film, by link, when it's delivered. No minimum.</div></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="c-end">
+      <a class="cta" href="#order">Send my listing <span class="round" aria-hidden="true"><svg><use href="#arrow"/></svg></span></a>
+      <p class="muted" style="font-size:15px">We reply within 2 hours during business hours.</p>
+    </div>
+  </div>
+</section>
+
+<div id="order" class="label-bar"><div class="wrap">#order: the form sits here on the real page.</div></div>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.3 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>

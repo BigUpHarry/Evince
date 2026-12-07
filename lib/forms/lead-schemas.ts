@@ -35,6 +35,8 @@ export const agentOrderSchema = z.object({
   contact,
   listingLink: link("Paste the listing or gallery link"),
   tier: z.string(),
+  /** "rooms" when the agent asked for extra staged rooms. */
+  extras: z.string().default(""),
   botcheck: z.string(),
 })
 
@@ -49,7 +51,7 @@ export const partnerRequestSchema = z.object({
 export type AgentOrderValues = z.input<typeof agentOrderSchema>
 export type PartnerRequestValues = z.input<typeof partnerRequestSchema>
 
-export const AGENT_ORDER_DEFAULTS: AgentOrderValues = { name: "", contact: "", listingLink: "", tier: "", botcheck: "" }
+export const AGENT_ORDER_DEFAULTS: AgentOrderValues = { name: "", contact: "", listingLink: "", tier: "", extras: "", botcheck: "" }
 export const PARTNER_REQUEST_DEFAULTS: PartnerRequestValues = {
   name: "",
   contact: "",

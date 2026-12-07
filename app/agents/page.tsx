@@ -2,69 +2,41 @@ import { Suspense } from "react"
 import type { Metadata } from "next"
 import { Header } from "@/components/site/header"
 import { Footer } from "@/components/site/footer"
-import { Section } from "@/components/site/section"
-import { PageHero } from "@/components/site/page-hero"
-import { ClickToPlayFilm } from "@/components/site/film"
-import { StagingStrip } from "@/components/site/staging-strip"
-import { NumberedSteps } from "@/components/site/numbered-steps"
-import { QuestionList } from "@/components/site/question-list"
-import { PricingTiers } from "@/components/agents/pricing-tiers"
-import { Promises } from "@/components/agents/promises"
-import { AgentOrderForm, AgentOrderFormFromUrl } from "@/components/forms/agent-order-form"
-import { FEATURED_FILM_ID, getProject } from "@/lib/projects"
+import { AgentsHero } from "@/components/agents/agents-hero"
+import { WhatYouGet } from "@/components/agents/what-you-get"
+import { FilmChooser } from "@/components/agents/film-chooser"
+import { PromiseProof, PromiseRows } from "@/components/agents/promises"
+import { HowThread } from "@/components/agents/how-thread"
+import { AgentOrderSteps, AgentOrderStepsFromUrl } from "@/components/forms/agent-order-steps"
 
 export const metadata: Metadata = {
   title: "Listing Films for Agents | Evince",
-  description: "A listing film and vertical reel for every listing, from photos you already have. From $249.",
+  description: "A listing film and vertical reel for every listing, from photos you already have. Live in 48 hours. No shoot.",
 }
 
-const QUESTIONS = [
-  { q: "How fast?", a: "48 hours from when we have your photos. Same day is +$99." },
-  { q: "What do I send?", a: "A listing link or gallery link. Add the floor plan if you have it." },
-  { q: "Does it change my property?", a: "No. Nothing in the home is changed. Staged rooms are labelled." },
-  { q: "What if I want a change?", a: "One revision round is included." },
-  { q: "Do I need a contract?", a: "No. You pay per film, by link, when it's delivered." },
-]
-
-export default function AgentsPage() {
+// Harry is choosing between two promises designs: ?promise=c shows idea C, otherwise idea B. Remove once he picks.
+export default async function AgentsPage({ searchParams }: { searchParams: Promise<{ promise?: string }> }) {
+  const { promise } = await searchParams
   return (
     <div className="bg-background text-foreground">
       <Header />
       <main>
-        <PageHero
-          title="A listing film from the photos you already have."
-          sub="A landscape film and a vertical reel for Instagram and TikTok. Live in 48 hours. No shoot, and nothing extra for you to organise."
-          ctaLabel="Get my first film"
-          ctaSectionId="order"
-          note="Pay when it's delivered. No contract, no minimum."
-        />
-        <Section className="pt-0 md:pt-0">
-          <ClickToPlayFilm project={getProject(FEATURED_FILM_ID)} className="mx-auto max-w-4xl" />
-        </Section>
-        <Section className="pt-0 md:pt-0">
-          <StagingStrip
-            line="Empty room? We can show it furnished. Staged rooms are always labelled Virtually staged."
-            link={{ href: "#pricing", label: "See the Staged Film" }}
-          />
-        </Section>
-        <PricingTiers />
-        <Promises />
-        <NumberedSteps
-          heading="How it works"
-          steps={[
-            "Send the listing or gallery link.",
-            "We make the film and check every shot.",
-            "You get the film, the reel and your captions.",
-          ]}
-        />
-        <QuestionList heading="Questions" items={QUESTIONS} />
-        <Section id="order" heading="Get your first film">
-          <div className="mx-auto max-w-2xl">
-            <Suspense fallback={<AgentOrderForm tier={null} />}>
-              <AgentOrderFormFromUrl />
+        <AgentsHero />
+        <WhatYouGet />
+        <FilmChooser />
+        {promise === "c" ? <PromiseProof /> : <PromiseRows />}
+        <HowThread />
+        <section id="order" className="scroll-mt-24 py-20 md:py-28">
+          <div className="mx-auto max-w-3xl px-6">
+            <h2 className="font-serif text-[clamp(2rem,4.6vw,3.5rem)] leading-[1.04] font-[350] tracking-[-0.02em] text-foreground">
+              Three quick <em className="font-light text-primary-deeper">questions.</em>
+            </h2>
+            <p className="mt-4 mb-8 text-lg text-muted-foreground">That&apos;s all we need to make your film.</p>
+            <Suspense fallback={<AgentOrderSteps tier={null} extras="" />}>
+              <AgentOrderStepsFromUrl />
             </Suspense>
           </div>
-        </Section>
+        </section>
       </main>
       <Footer />
     </div>

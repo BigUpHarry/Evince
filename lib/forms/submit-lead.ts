@@ -1,5 +1,6 @@
 import { CONTACT } from "@/lib/site-nav"
 import { formatPrice, parseTier, tierById } from "@/lib/pricing"
+import { ORDER_CHOICE_NAMES, parseOrderChoice } from "@/lib/agent-films"
 import {
   agentOrderSchema,
   partnerRequestSchema,
@@ -18,9 +19,12 @@ export const LEAD_ERROR = `We couldn't send that just now. Please call Harry on 
 
 function tierLabel(value: string): string {
   const id = parseTier(value)
-  if (!id) return "Not chosen"
-  const tier = tierById(id)
-  return `${tier.name} (${formatPrice(tier.price)})`
+  if (id) {
+    const tier = tierById(id)
+    return `${tier.name} (${formatPrice(tier.price)})`
+  }
+  const choice = parseOrderChoice(value)
+  return choice ? ORDER_CHOICE_NAMES[choice] : "Not chosen"
 }
 
 export function buildLeadPayload(kind: "agent-order", v: AgentOrderValues, key: string): Record<string, string>
@@ -40,6 +44,7 @@ export function buildLeadPayload(
       "Phone or email": a.contact,
       "Listing link": a.listingLink,
       Tier: tierLabel(a.tier),
+      Extras: a.extras === "rooms" ? "Extra staged rooms" : "None",
     }
   }
   const p = v as PartnerRequestValues
