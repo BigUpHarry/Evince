@@ -1,0 +1,86 @@
+<h2>Social Media section v3: video locked to the phone</h2>
+<p class="subtitle">The film fills the whole phone screen and turns with the phone. While upright you see it sideways; the turn brings it the right way up, just like rotating your own phone to watch.</p>
+
+<style>
+  .sm-stage{position:relative;width:100%;max-width:900px;height:460px;margin:8px auto 0;background:#f6f1e8;border-radius:18px;overflow:hidden;border:1px solid #e0d9cc;font-family:'DM Sans',system-ui,sans-serif;color:#1a1a1a}
+  .sm-inner{position:absolute;left:50%;top:0;width:900px;height:460px;transform-origin:top center}
+  .sm-title{position:absolute;left:0;right:0;top:34px;text-align:center;font-family:'DM Serif Display',Georgia,serif;font-size:40px;opacity:0}
+  .sm-eyebrow{display:block;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#39998e;font-weight:700;margin-bottom:6px}
+  .sm-text{position:absolute;left:60px;top:175px;width:380px;opacity:0;z-index:1}
+  .sm-text p{font-size:17px;line-height:1.55;color:#4a4a4a;margin:0 0 14px}
+  .sm-text .pill{display:inline-block;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #e0d9cc;margin:0 6px 6px 0}
+  /* three nested layers so no animation overwrites another: glide > rise > turn */
+  .sm-glide{position:absolute;left:390px;top:150px;width:120px;height:240px;z-index:2}
+  .sm-rise{position:absolute;inset:0;opacity:0}
+  .sm-phone{position:absolute;inset:0;border-radius:22px;background:#1a1a1a;padding:6px;transform-origin:50% 50%;box-shadow:0 22px 40px -12px rgba(26,26,26,.45),0 0 0 1px rgba(255,255,255,.06) inset}
+  .sm-screen{position:relative;width:100%;height:100%;border-radius:17px;overflow:hidden;background:#0d0d0d}
+  .sm-video{position:absolute;left:50%;top:50%;width:228px;height:108px;margin:-54px 0 0 -114px;transform:rotate(-90deg);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:center;background:linear-gradient(100deg,#1f5f58,#39998e 50%,#ffdc7c);overflow:hidden}
+  .sm-video::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.85);transform-origin:left;animation:smProg 9s linear infinite}
+  @keyframes smProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .sm-notch{position:absolute;top:10px;left:50%;width:34px;height:8px;margin-left:-17px;border-radius:6px;background:#1a1a1a;z-index:3}
+  .sm-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+  .sm-controls button{font:600 13px 'DM Sans',sans-serif;padding:9px 16px;border-radius:12px;border:1px solid #e0d9cc;background:#fff;color:#1a1a1a;cursor:pointer}
+  .sm-controls button.on{background:#39998e;color:#fff;border-color:#39998e}
+  .sm-controls .go{background:#ffdc7c;border-color:#ffdc7c}
+  .sm-legend{font-size:13px;color:#6b6b6b;text-align:center;margin-top:4px}
+</style>
+
+<div class="sm-stage" id="smStage">
+  <div class="sm-inner" id="smInner">
+    <div class="sm-title" id="smTitle"><span class="sm-eyebrow">Included with every film</span>Social Media Ready.</div>
+    <div class="sm-text" id="smText">
+      <p>Every Evince property film comes with a cut made for the feed, <strong>at no extra cost</strong>.</p>
+      <p>Post it straight to Reels, TikTok and Shorts, where buyers are already scrolling.</p>
+      <span class="pill">Instagram Reels</span><span class="pill">TikTok</span><span class="pill">YouTube Shorts</span>
+    </div>
+    <div class="sm-glide" id="smGlide">
+      <div class="sm-rise" id="smRise">
+        <div class="sm-phone" id="smPhone">
+          <div class="sm-notch"></div>
+          <div class="sm-screen"><div class="sm-video" id="smVideo">16:9 film<br>(your video here)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sm-controls">
+  <button class="go" onclick="smPlay()">&#9654; Replay</button>
+  <button id="smSlow" onclick="smToggleSlow()">Slow-mo 0.4&times;: off</button>
+</div>
+<p class="sm-legend">Title + phone rise &rarr; 1s pause &rarr; phone glides right while text slides out from behind it &rarr; phone arrives &rarr; turns 90&deg; around its centre, bringing the film upright. It stays down.</p>
+
+<div class="options" style="margin-top:22px">
+  <div class="option" data-choice="approve" onclick="toggleSelect(this)">
+    <div class="letter">&#10003;</div>
+    <div class="content"><h3>That's the one</h3><p>Lock this in for the spec.</p></div>
+  </div>
+  <div class="option" data-choice="tweak" onclick="toggleSelect(this)">
+    <div class="letter">~</div>
+    <div class="content"><h3>Close, needs tweaks</h3><p>Tell me what in the terminal (timing, speed, size, spacing...).</p></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var slow=false, anims=[];
+  var $=function(id){return document.getElementById(id)};
+  function fit(){var s=$('smStage'),i=$('smInner');var k=Math.min(1,s.clientWidth/900);i.style.transform='translateX(-50%) scale('+k+')';s.style.height=(460*k)+'px'}
+  window.addEventListener('resize',fit);fit();
+  function A(el,kf,opt){var a=el.animate(kf,Object.assign({fill:'both'},opt));anims.push(a);return a}
+  window.smToggleSlow=function(){slow=!slow;$('smSlow').classList.toggle('on',slow);$('smSlow').innerHTML='Slow-mo 0.4&times;: '+(slow?'on':'off');smPlay()};
+  window.smPlay=function(){
+    anims.forEach(function(a){a.cancel()});anims=[];
+    var ease='cubic-bezier(.22,1,.36,1)', turnEase='cubic-bezier(.65,0,.35,1)';
+    A($('smTitle'),[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:600,easing:ease});
+    A($('smRise'),[{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:700,delay:150,easing:ease});
+    var glideStart=1850, glideDur=1100;
+    A($('smGlide'),[{transform:'translateX(0)'},{transform:'translateX(170px)'}],{duration:glideDur,delay:glideStart,easing:'cubic-bezier(.45,.05,.25,1)'});
+    A($('smText'),[{opacity:0,transform:'translateX(300px) scale(.96)',filter:'blur(6px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:glideDur+150,delay:glideStart+80,easing:ease});
+    var turnStart=glideStart+glideDur+300, turnDur=900;
+    A($('smPhone'),[{transform:'rotate(0)'},{transform:'rotate(90deg)'}],{duration:turnDur,delay:turnStart,easing:turnEase});
+    anims.forEach(function(a){a.playbackRate=slow?.4:1});
+  };
+  setTimeout(smPlay,300);
+})();
+</script>

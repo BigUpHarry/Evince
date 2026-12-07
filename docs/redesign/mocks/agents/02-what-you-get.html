@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents · See what you get · 3 ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f6f1e8; --surface: #fffdf9; --ink: #1a1a1a; --muted: #5c5850;
+    --teal: #39998e; --teal-deep: #2d7a71; --teal-deeper: #1f5f58; --sage: #7fbfb5; --butter: #ffdc7c;
+    --rule: rgba(26,26,26,.15); --ease: cubic-bezier(.22,1,.36,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.6 "Hanken Grotesk", system-ui, sans-serif; overflow-x: hidden; }
+  img, video { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+  section.idea { padding: 104px 0 112px; }
+  @media (max-width: 767px) { section.idea { padding: 72px 0 80px; } }
+
+  /* Mock label bar */
+  .label-bar { background: var(--ink); color: #f6f1e8; font-size: 14px; line-height: 1.45; padding: 11px 0; }
+  .label-bar b { font-weight: 600; }
+
+  /* Headings */
+  h2 { font-family: "Newsreader", Georgia, serif; font-optical-sizing: auto; font-weight: 350; letter-spacing: -0.02em;
+       font-size: clamp(2rem, 4.6vw, 3.5rem); line-height: 1.04; margin: 0; }
+  h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--teal-deeper); }
+  h3 { font-family: "Newsreader", Georgia, serif; font-optical-sizing: auto; font-weight: 350; letter-spacing: -0.015em;
+       font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.1; margin: 0; }
+  .lede { color: var(--muted); max-width: 52ch; margin: 18px 0 0; font-size: 18px; }
+  .proposed { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--muted); border-bottom: 1px dashed var(--teal); }
+  .muted { color: var(--muted); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Films */
+  .film { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #2a2926; border-radius: 12px; overflow: hidden; cursor: pointer; }
+  .film.landscape { aspect-ratio: 16 / 9; }
+  .film video, .film > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .film:focus-visible, .phone:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+  .pill { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px;
+          border-radius: 999px; background: rgba(26,26,26,.7); color: #fff; font-size: 13px; line-height: 1.2; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .pill svg { width: 12px; height: 12px; }
+  .phone { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 7px solid var(--ink); border-radius: 30px; background: var(--ink); overflow: hidden; cursor: pointer; }
+  .phone video, .phone > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .phone .pill { left: 50%; transform: translateX(-50%); bottom: 12px; white-space: nowrap; }
+  .phone::before { content: ""; position: absolute; top: 8px; left: 50%; width: 30%; height: 5px; transform: translateX(-50%); background: var(--ink); border-radius: 4px; z-index: 2; }
+
+  /* Staging slider */
+  .stage { position: relative; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden; background: #ddd6c9; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: ew-resize; --p: 50%; }
+  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+  .stage .st-before { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+  .st-line { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(26,26,26,.12); pointer-events: none; }
+  .st-handle { position: absolute; top: 50%; left: var(--p); width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: var(--surface);
+               border: 1px solid var(--ink); display: grid; place-items: center; cursor: ew-resize; box-shadow: 0 6px 18px -8px rgba(26,26,26,.5); }
+  .st-handle:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .st-handle svg { width: 20px; height: 20px; }
+  .st-tag { position: absolute; padding: 6px 12px; border-radius: 999px; font-size: 13px; line-height: 1.2; white-space: nowrap; pointer-events: none; transition: opacity .25s var(--ease); }
+  .st-tag.before { left: 12px; top: 12px; background: rgba(255,253,249,.92); color: var(--ink); }
+  .st-tag.after { right: 12px; bottom: 12px; background: var(--ink); color: #fff; display: inline-flex; align-items: center; gap: 7px; }
+  .st-tag.after::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--butter); }
+  .hint { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+
+  /* Fact strip, dots, ruled CTA row */
+  .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
+  .facts li { display: inline-flex; align-items: center; gap: 14px; }
+  .facts li + li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
+  .dots { list-style: none; padding: 0; margin: 14px 0 0; }
+  .dots li { position: relative; padding-left: 18px; color: var(--muted); }
+  .dots li + li { margin-top: 6px; }
+  .dots li::before { content: ""; position: absolute; left: 0; top: .68em; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+  .row-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+             text-decoration: none; font-family: "Newsreader", Georgia, serif; font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 350; letter-spacing: -0.015em; }
+  .arrow { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; transition: transform .45s var(--ease), background .3s var(--ease), color .3s var(--ease); }
+  .arrow svg { width: 18px; height: 18px; }
+  .row-cta:hover .arrow, .row-cta:focus-visible .arrow { transform: rotate(-45deg); background: var(--ink); color: var(--cream); }
+  .row-cta:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+
+  /* ---------- A · Film and reel, side by side ---------- */
+  .a-pair { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 40px; align-items: end; }
+  .a-cap { margin-top: 16px; display: flex; gap: 14px; align-items: baseline; }
+  .a-cap .n { font-family: "Newsreader", serif; color: var(--teal); }
+  .a-cap p { margin: 4px 0 0; color: var(--muted); font-size: 15px; max-width: 40ch; }
+  .a-same { margin-top: 26px; }
+  .a-stage-row { margin-top: 88px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; padding-top: 40px; border-top: 1px solid var(--rule); }
+  .a-stage-row p { color: var(--muted); max-width: 40ch; }
+  .a-cta { margin-top: 64px; }
+  @media (max-width: 860px) {
+    .a-pair { grid-template-columns: 1fr; gap: 36px; }
+    .a-reel { display: grid; grid-template-columns: 46% 1fr; gap: 20px; align-items: end; }
+    .a-reel .a-cap { margin-top: 0; }
+    .a-stage-row { grid-template-columns: 1fr; gap: 24px; margin-top: 64px; }
+  }
+
+  /* ---------- B · One listing, everything you get ---------- */
+  .b-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; }
+  .b-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 36px; }
+  .b-item.film-i { grid-column: 1 / 9; }
+  .b-item.reel-i { grid-column: 9 / 13; grid-row: 1 / 3; }
+  .b-item.stage-i { grid-column: 1 / 6; }
+  .b-item.caps-i { grid-column: 6 / 9; }
+  .num { display: flex; align-items: center; gap: 12px; font-family: "Newsreader", serif; color: var(--teal); font-size: .95rem; margin: 18px 0 12px; }
+  .num::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .b-item h3 { font-size: clamp(1.35rem, 2vw, 1.6rem); }
+  .b-item p.desc { margin: 6px 0 0; color: var(--muted); font-size: 15px; max-width: 38ch; }
+  .reel-i .phone { max-width: 300px; }
+  .post { background: var(--surface); border-radius: 12px; padding: 18px 18px 20px; font-size: 15px; line-height: 1.55; border: 1px solid var(--rule); }
+  .post-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 14px; font-weight: 500; }
+  .post-top .av { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--teal); display: grid; place-items: center; font-family: "Newsreader", serif; font-size: 13px; color: var(--teal-deep); }
+  .post p { margin: 0; }
+  .post .tagline { margin-top: 10px; color: var(--teal-deep); }
+  .post-note { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .b-cta { margin-top: 64px; }
+  @media (max-width: 900px) {
+    .b-grid { grid-template-columns: 1fr; gap: 44px; }
+    .b-item.film-i, .b-item.reel-i, .b-item.stage-i, .b-item.caps-i { grid-column: 1; grid-row: auto; }
+    .reel-i .phone { max-width: 62%; }
+  }
+
+  /* ---------- C · Tabbed viewer ---------- */
+  .tabs { margin-top: 40px; display: flex; gap: 28px; border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { position: relative; flex: none; background: none; border: 0; padding: 12px 0 14px; cursor: pointer; font-family: "Newsreader", serif; font-size: clamp(1.15rem, 2vw, 1.4rem); color: var(--muted); }
+  .tab .t-sub { font-family: "Hanken Grotesk", sans-serif; font-size: 13px; margin-left: 6px; }
+  .tab[aria-selected="true"] { color: var(--ink); }
+  .tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+  .tab[aria-selected="true"]::after { transform: scaleX(1); }
+  .tab:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .c-panel { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: center; animation: cIn .6s var(--ease); }
+  .c-panel[hidden] { display: none; }
+  .c-panel.reel .c-media { display: flex; justify-content: center; background: var(--surface); border-radius: 12px; padding: 36px 24px; }
+  .c-panel.reel .phone { width: 260px; }
+  .c-note h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+  .c-note p { color: var(--muted); margin: 10px 0 0; }
+  .c-next { margin-top: 22px; background: none; border: 0; padding: 0; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; font-size: 15px; }
+  .c-next .arrow { width: 40px; height: 40px; }
+  .c-next:hover .arrow, .c-next:focus-visible .arrow { transform: rotate(-45deg); background: var(--ink); color: var(--cream); }
+  .c-next:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
+  .c-cta { margin-top: 64px; }
+  @keyframes cIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 860px) {
+    .c-panel { grid-template-columns: 1fr; gap: 24px; }
+    .c-panel.reel .phone { width: min(62vw, 240px); }
+    .tabs { gap: 22px; }
+  }
+
+  /* Lightbox */
+  dialog.lb { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; margin: 0; }
+  dialog.lb::backdrop { background: rgba(18,18,17,.92); }
+  .lb-inner { width: 100%; height: 100%; display: grid; place-items: center; padding: 64px 16px 24px; }
+  .lb video { max-width: min(100%, 1280px); max-height: calc(100vh - 100px); width: auto; height: auto; border-radius: 10px; background: #000; }
+  .lb-close { position: fixed; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .lb-close:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+
+  .mock-foot { padding: 40px 0 64px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ======================= A ======================= -->
+<div class="label-bar"><div class="wrap"><b>A · Side by side.</b> The landscape film and the vertical reel of the same listing next to each other, each named, with the staging slider underneath. Agents see both formats at a glance.</div></div>
+<section class="idea" aria-labelledby="a-h">
+  <div class="wrap">
+    <h2 id="a-h">See what you <em>get.</em></h2>
+    <p class="lede">From one set of listing photos: a landscape film for the listing and a vertical reel for Instagram and TikTok. Same home, two shapes.</p>
+
+    <div class="a-pair">
+      <div>
+        <button class="film landscape" type="button" data-full="../media/22-wharf-road.mp4" data-poster="../media/22-wharf-road-poster.jpg" aria-label="Watch the 22 Wharf Road landscape film full size, 1:23">
+          <img src="../media/22-wharf-road-poster.jpg" alt="">
+          <video data-auto muted loop playsinline preload="none" poster="../media/22-wharf-road-poster.jpg" src="../media/22-wharf-road.mp4" aria-hidden="true"></video>
+          <span class="pill"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch · 1:23</span>
+        </button>
+        <div class="a-cap">
+          <span class="n" aria-hidden="true">1</span>
+          <div>
+            <h3>The landscape film</h3>
+            <p>60 to 90 seconds, with your branding, captions and music. For the listing page, your website and email.</p>
+          </div>
+        </div>
+      </div>
+      <div class="a-reel">
+        <button class="phone" type="button" data-full="../media/22-wharf-road-reel.mp4" data-poster="../media/22-wharf-road-reel-poster.jpg" data-portrait aria-label="Watch the 22 Wharf Road vertical reel full size">
+          <img src="../media/22-wharf-road-reel-poster.jpg" alt="">
+          <video data-auto muted loop playsinline preload="none" poster="../media/22-wharf-road-reel-poster.jpg" src="../media/22-wharf-road-reel.mp4" aria-hidden="true"></video>
+          <span class="pill"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-dur>Watch</span></span>
+        </button>
+        <div class="a-cap">
+          <span class="n" aria-hidden="true">2</span>
+          <div>
+            <h3>The vertical reel</h3>
+            <p>25 to 30 seconds, made to fill the phone. For Instagram and TikTok.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="facts a-same" aria-label="Included with every listing film">
+      <li>Both from the same photos</li><li>Your branding</li><li>Captions and music</li><li>Live in 48 hours</li>
+    </ul>
+
+    <div class="a-stage-row">
+      <div>
+        <h3>Empty room? <em>Shown furnished.</em></h3>
+        <p>With the Staged Film, up to 4 empty rooms are shown furnished. Each one says Virtually staged for as long as it is on screen. Nothing else in the home is changed.</p>
+      </div>
+      <div>
+        <div class="stage" data-stage>
+          <img src="../media/after-staging.jpg" alt="The living room shown furnished, labelled Virtually staged">
+          <img class="st-before" src="../media/before-staging.jpg" alt="The same living room, empty, as photographed">
+          <span class="st-tag before" aria-hidden="true">As photographed</span>
+          <span class="st-tag after">Virtually staged</span>
+          <span class="st-line" aria-hidden="true"></span>
+          <div class="st-handle" role="slider" tabindex="0" aria-label="Compare the empty room with the virtually staged room" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg aria-hidden="true"><use href="#i-drag"/></svg></div>
+        </div>
+        <p class="hint">Drag the handle, or use the arrow keys.</p>
+      </div>
+    </div>
+
+    <a class="row-cta a-cta" href="#order">Send my listing <span class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+  </div>
+</section>
+
+<!-- ======================= B ======================= -->
+<div class="label-bar"><div class="wrap"><b>B · One listing, the whole kit.</b> Everything one listing comes back with, laid out as a numbered set: film, reel, captions and a staged room. Answers "what do I actually get?" in one look.</div></div>
+<section class="idea" aria-labelledby="b-h">
+  <div class="wrap">
+    <div class="b-head">
+      <div>
+        <h2 id="b-h">One listing, <em>everything you get.</em></h2>
+        <span class="proposed">Proposed heading (replaces "See what you get")</span>
+      </div>
+      <ul class="facts" aria-label="About this example">
+        <li>22 Wharf Road</li><li>Made from the listing photos</li>
+      </ul>
+    </div>
+
+    <div class="b-grid">
+      <div class="b-item film-i">
+        <button class="film landscape" type="button" data-full="../media/22-wharf-road.mp4" data-poster="../media/22-wharf-road-poster.jpg" aria-label="Watch the 22 Wharf Road landscape film full size, 1:23">
+          <img src="../media/22-wharf-road-poster.jpg" alt="">
+          <video data-auto muted loop playsinline preload="none" poster="../media/22-wharf-road-poster.jpg" src="../media/22-wharf-road.mp4" aria-hidden="true"></video>
+          <span class="pill"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch · 1:23</span>
+        </button>
+        <div class="num" aria-hidden="true">1</div>
+        <h3>The listing <em>film.</em></h3>
+        <p class="desc">Landscape, 60 to 90 seconds. For the listing page, your website and email.</p>
+      </div>
+
+      <div class="b-item reel-i">
+        <button class="phone" type="button" data-full="../media/22-wharf-road-reel.mp4" data-poster="../media/22-wharf-road-reel-poster.jpg" data-portrait aria-label="Watch the 22 Wharf Road vertical reel full size">
+          <img src="../media/22-wharf-road-reel-poster.jpg" alt="">
+          <video data-auto muted loop playsinline preload="none" poster="../media/22-wharf-road-reel-poster.jpg" src="../media/22-wharf-road-reel.mp4" aria-hidden="true"></video>
+          <span class="pill"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-dur>Watch</span></span>
+        </button>
+        <div class="num" aria-hidden="true">2</div>
+        <h3>The vertical <em>reel.</em></h3>
+        <p class="desc">25 to 30 seconds, made to fill the phone. For Instagram and TikTok.</p>
+      </div>
+
+      <div class="b-item stage-i">
+        <div class="stage" data-stage>
+          <img src="../media/after-staging.jpg" alt="The living room shown furnished, labelled Virtually staged">
+          <img class="st-before" src="../media/before-staging.jpg" alt="The same living room, empty, as photographed">
+          <span class="st-tag before" aria-hidden="true">As photographed</span>
+          <span class="st-tag after">Virtually staged</span>
+          <span class="st-line" aria-hidden="true"></span>
+          <div class="st-handle" role="slider" tabindex="0" aria-label="Compare the empty room with the virtually staged room" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg aria-hidden="true"><use href="#i-drag"/></svg></div>
+        </div>
+        <div class="num" aria-hidden="true">3</div>
+        <h3>Empty rooms, <em>furnished.</em></h3>
+        <p class="desc">With the Staged Film, up to 4 rooms. Always labelled Virtually staged. Nothing else in the home is changed. Drag or use the arrow keys.</p>
+      </div>
+
+      <div class="b-item caps-i">
+        <div class="post">
+          <div class="post-top"><span class="av" aria-hidden="true">E</span>Your agency</div>
+          <p>Just listed: 22 Wharf Road. Take the walk through from the front door to the view before the open home.</p>
+          <p class="tagline">Link in bio for the full listing.</p>
+        </div>
+        <p class="post-note">Sample caption, for this mock only.</p>
+        <div class="num" aria-hidden="true">4</div>
+        <h3>Your <em>captions.</em></h3>
+        <p class="desc">Written for the listing, ready to paste with the reel.</p>
+      </div>
+    </div>
+
+    <a class="row-cta b-cta" href="#order">Send my listing <span class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+  </div>
+</section>
+
+<!-- ======================= C ======================= -->
+<div class="label-bar"><div class="wrap"><b>C · Film, Reel, Staged room.</b> One viewer with three tabs, so each deliverable gets the full width on a phone. Short and tidy; agents choose what to look at.</div></div>
+<section class="idea" aria-labelledby="c-h">
+  <div class="wrap">
+    <h2 id="c-h">See what you <em>get.</em></h2>
+    <p class="lede">Every listing film comes back as a landscape film and a vertical reel. Empty rooms can be shown furnished.</p>
+
+    <div class="tabs" role="tablist" aria-label="What you get">
+      <button class="tab" role="tab" id="ct-1" aria-controls="cp-1" aria-selected="true" tabindex="0">Film <span class="t-sub">landscape</span></button>
+      <button class="tab" role="tab" id="ct-2" aria-controls="cp-2" aria-selected="false" tabindex="-1">Reel <span class="t-sub">vertical</span></button>
+      <button class="tab" role="tab" id="ct-3" aria-controls="cp-3" aria-selected="false" tabindex="-1">Staged room</button>
+    </div>
+
+    <div class="c-panel" role="tabpanel" id="cp-1" aria-labelledby="ct-1">
+      <div class="c-media">
+        <button class="film landscape" type="button" data-full="../media/22-wharf-road.mp4" data-poster="../media/22-wharf-road-poster.jpg" aria-label="Watch the 22 Wharf Road landscape film full size, 1:23">
+          <img src="../media/22-wharf-road-poster.jpg" alt="">
+          <video data-auto muted loop playsinline preload="none" poster="../media/22-wharf-road-poster.jpg" src="../media/22-wharf-road.mp4" aria-hidden="true"></video>
+          <span class="pill"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch · 1:23</span>
+        </button>
+      </div>
+      <div class="c-note">
+        <h3>The landscape <em>film.</em></h3>
+        <p>60 to 90 seconds of the home, with your branding, captions and music. For the listing page, your website and email.</p>
+        <button class="c-next" type="button" data-go="2">See the reel <span class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
+      </div>
+    </div>
+
+    <div class="c-panel reel" role="tabpanel" id="cp-2" aria-labelledby="ct-2" hidden>
+      <div class="c-media">
+        <button class="phone" type="button" data-full="../media/22-wharf-road-reel.mp4" data-poster="../media/22-wharf-road-reel-poster.jpg" data-portrait aria-label="Watch the 22 Wharf Road vertical reel full size">
+          <img src="../media/22-wharf-road-reel-poster.jpg" alt="">
+          <video data-auto muted loop playsinline preload="none" poster="../media/22-wharf-road-reel-poster.jpg" src="../media/22-wharf-road-reel.mp4" aria-hidden="true"></video>
+          <span class="pill"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-dur>Watch</span></span>
+        </button>
+      </div>
+      <div class="c-note">
+        <h3>The vertical <em>reel.</em></h3>
+        <p>25 to 30 seconds from the same photos, made to fill the phone. Post it to Instagram and TikTok with your captions.</p>
+        <button class="c-next" type="button" data-go="3">See a staged room <span class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
+      </div>
+    </div>
+
+    <div class="c-panel" role="tabpanel" id="cp-3" aria-labelledby="ct-3" hidden>
+      <div class="c-media">
+        <div class="stage" data-stage>
+          <img src="../media/after-staging.jpg" alt="The living room shown furnished, labelled Virtually staged">
+          <img class="st-before" src="../media/before-staging.jpg" alt="The same living room, empty, as photographed">
+          <span class="st-tag before" aria-hidden="true">As photographed</span>
+          <span class="st-tag after">Virtually staged</span>
+          <span class="st-line" aria-hidden="true"></span>
+          <div class="st-handle" role="slider" tabindex="0" aria-label="Compare the empty room with the virtually staged room" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg aria-hidden="true"><use href="#i-drag"/></svg></div>
+        </div>
+        <p class="hint">Drag the handle, or use the arrow keys.</p>
+      </div>
+      <div class="c-note">
+        <h3>Empty room? <em>Shown furnished.</em></h3>
+        <p>With the Staged Film, up to 4 empty rooms are shown furnished.</p>
+        <ul class="dots">
+          <li>Labelled Virtually staged for as long as it is on screen</li>
+          <li>Nothing else in the home is changed</li>
+          <li>A person checks every shot</li>
+        </ul>
+      </div>
+    </div>
+
+    <a class="row-cta c-cta" href="#order">Send my listing <span class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+  </div>
+</section>
+
+<div class="mock-foot"><div class="wrap">Mock only. Buttons go to #order (the order form at the bottom of the real page).</div></div>
+
+<dialog class="lb" id="lb" aria-label="Film">
+  <div class="lb-inner">
+    <button class="lb-close" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <video controls playsinline></video>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Films: autoplay muted only while on screen (never with reduced motion). */
+  const vids = document.querySelectorAll("video[data-auto]");
+  vids.forEach((v) => {
+    v.muted = true;
+    const pill = v.parentElement.querySelector("[data-dur]");
+    if (pill) {
+      v.preload = "metadata";
+      v.addEventListener("loadedmetadata", () => {
+        const s = Math.round(v.duration);
+        if (isFinite(s)) pill.textContent = "Watch · " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+      });
+    }
+  });
+  if (!reduce && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting && e.intersectionRatio >= 0.4) { v.play().catch(() => {}); }
+        else { v.pause(); }
+      });
+    }, { threshold: [0, 0.4] });
+    vids.forEach((v) => io.observe(v));
+  } else {
+    vids.forEach((v) => { v.style.display = "none"; });
+  }
+
+  /* Full-size player */
+  const lb = document.getElementById("lb");
+  const lbv = lb.querySelector("video");
+  let opener = null;
+  document.querySelectorAll("[data-full]").forEach((b) => {
+    b.addEventListener("click", () => {
+      opener = b;
+      lbv.src = b.dataset.full;
+      lbv.poster = b.dataset.poster || "";
+      lbv.muted = false;
+      lb.showModal();
+      lbv.play().catch(() => {});
+    });
+  });
+  const closeLb = () => lb.open && lb.close();
+  lb.querySelector(".lb-close").addEventListener("click", closeLb);
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb-inner")) closeLb(); });
+  lb.addEventListener("close", () => { lbv.pause(); lbv.removeAttribute("src"); lbv.load(); opener && opener.focus(); });
+
+  /* Staging sliders: drag, touch and arrow keys. The "Virtually staged" tag can never be covered. */
+  document.querySelectorAll("[data-stage]").forEach((stage) => {
+    const handle = stage.querySelector(".st-handle");
+    const tagAfter = stage.querySelector(".st-tag.after");
+    const tagBefore = stage.querySelector(".st-tag.before");
+    let p = 50;
+    const bounds = () => {
+      const w = stage.clientWidth || 1;
+      // Keep the staged side at least as wide as its label plus a margin.
+      const maxP = 100 - ((tagAfter.offsetWidth + 28) / w) * 100;
+      return [4, Math.max(20, maxP)];
+    };
+    const set = (val) => {
+      if (stage.clientWidth < 10) { p = val; return; }
+      const [lo, hi] = bounds();
+      p = Math.min(hi, Math.max(lo, val));
+      stage.style.setProperty("--p", p + "%");
+      handle.setAttribute("aria-valuenow", String(Math.round(p)));
+      handle.setAttribute("aria-valuetext", Math.round(p) + "% empty room, " + Math.round(100 - p) + "% virtually staged");
+      const w = stage.clientWidth || 1;
+      tagBefore.style.opacity = (p / 100) * w > tagBefore.offsetWidth + 28 ? "1" : "0";
+    };
+    const fromX = (x) => { const r = stage.getBoundingClientRect(); set(((x - r.left) / r.width) * 100); };
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      stage.setPointerCapture(e.pointerId);
+      fromX(e.clientX);
+      handle.focus({ preventScroll: true });
+      const move = (ev) => fromX(ev.clientX);
+      const up = () => { stage.removeEventListener("pointermove", move); stage.removeEventListener("pointerup", up); stage.removeEventListener("pointercancel", up); };
+      stage.addEventListener("pointermove", move);
+      stage.addEventListener("pointerup", up);
+      stage.addEventListener("pointercancel", up);
+    });
+    handle.addEventListener("keydown", (e) => {
+      const step = e.shiftKey ? 20 : 5;
+      const map = { ArrowLeft: p - step, ArrowDown: p - step, ArrowRight: p + step, ArrowUp: p + step, Home: 0, End: 100, PageDown: p - 20, PageUp: p + 20 };
+      if (e.key in map) { e.preventDefault(); set(map[e.key]); }
+    });
+    new ResizeObserver(() => set(p)).observe(stage);
+    set(50);
+  });
+
+  /* C: tabs (arrow keys move between tabs, as in the ARIA tabs pattern). */
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const select = (i, focus) => {
+    tabs.forEach((t, j) => {
+      const on = j === i;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(i, false));
+    t.addEventListener("keydown", (e) => {
+      const n = tabs.length;
+      const k = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (k !== undefined) { e.preventDefault(); select(k, true); }
+    });
+  });
+  document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => select(Number(b.dataset.go) - 1, true)));
+})();
+</script>
+</body>
+</html>

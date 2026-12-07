@@ -1,142 +1,92 @@
-import Link from "next/link"
+import type { Metadata } from "next"
 import Image from "next/image"
-import { Mail, Linkedin, Phone, ArrowLeft } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+import { Header } from "@/components/site/header"
+import { Footer } from "@/components/site/footer"
+import { CONTACT } from "@/lib/site-nav"
 
-export const metadata = {
-  title: "Contact | Evince",
-  description:
-    "Get in touch with Evince to elevate your property listings with cinematic video.",
+export const metadata: Metadata = {
+  title: "Contact Evince | Listing Films NZ",
+  description: "Talk to Evince about listing films and real estate video, New Zealand wide.",
 }
 
+const DOORS = [
+  { href: "/agents", t: "I'm an agent", s: "Send a listing. Live in 48 hours." },
+  { href: "/photographers", t: "I'm a photographer", s: "Your first film is free, in your branding." },
+]
+
+/** /contact (idea B, Harry 7 Dec 2026): the email as the headline, Harry's face, then the two doors on the teal band. */
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Minimal Header */}
-      <header className="fixed w-full bg-card/80 backdrop-blur-md shadow-sm z-50">
-        <div className="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
-          <Link
-            href="/"
-            className="font-serif text-xl text-foreground tracking-tight"
-          >
-            Evince
-          </Link>
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors font-medium"
-          >
-            <ArrowLeft size={16} />
-            Back to Home
-          </Link>
-        </div>
-      </header>
-
-      {/* Contact Content */}
-      <main className="pt-32 pb-24 px-6">
-        <div className="max-w-2xl mx-auto text-center">
-          <p className="text-sm uppercase tracking-[0.2em] text-primary font-semibold mb-6">
-            Contact Us
-          </p>
-          <h1 className="text-4xl md:text-5xl font-serif text-foreground text-balance">
-            {"Let's Elevate Your Listings"}
-          </h1>
-          <p className="mt-4 text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            {"Send us a brief about your next listing and we'll respond within 24 hours."}
-          </p>
-        </div>
-
-        <div className="max-w-xl mx-auto mt-16 grid gap-8">
-          {/* Email */}
-          <div className="bg-card border border-border rounded-2xl p-6 flex items-center gap-5">
-            <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-              <Mail size={22} className="text-primary" />
-            </div>
-            <div>
-              <p className="text-sm text-muted-foreground mb-1">Email</p>
+    <div className="bg-background text-foreground">
+      <Header />
+      <main>
+        <section className="pt-32 pb-20 md:pt-40 md:pb-28">
+          <div className="mx-auto max-w-6xl px-6">
+            <h1 className="font-serif text-[clamp(2rem,5vw,3.5rem)] leading-[1.04] font-[350] tracking-[-0.02em]">
+              Talk to <em className="font-light text-primary-deeper">us.</em>
+            </h1>
+            <div className="mt-9">
               <a
-                href="mailto:evince.help@gmail.com"
-                className="text-foreground font-semibold hover:text-primary transition-colors"
+                href={`mailto:${CONTACT.email}`}
+                className="block font-serif text-[clamp(2rem,8.4vw,5.5rem)] leading-[1.02] font-[350] tracking-[-0.025em] break-words decoration-primary decoration-2 underline-offset-[10px] hover:underline"
               >
-                evince.help@gmail.com
+                {CONTACT.email}
               </a>
+              <a
+                href={CONTACT.phoneHref}
+                className="mt-2.5 inline-block font-serif text-[clamp(1.6rem,4vw,2.6rem)] leading-[1.1] font-[350] decoration-primary decoration-2 underline-offset-8 hover:underline"
+              >
+                {CONTACT.phone}
+              </a>
+            </div>
+            <div className="mt-7 flex items-center gap-3.5">
+              <span className="relative h-14 w-14 flex-none overflow-hidden rounded-full">
+                <Image src="/images/founders/harry.jpg" alt="" fill sizes="56px" className="object-cover" />
+              </span>
+              <span className="text-muted-foreground">
+                <span className="block font-serif text-lg leading-tight text-foreground">You&apos;ll talk to Harry.</span>
+                {CONTACT.replyLine}
+              </span>
+            </div>
+            <ul className="mt-6 flex flex-col gap-1 text-[1.05rem] text-foreground/75 sm:flex-row sm:items-center sm:gap-3">
+              <li>{CONTACT.hours}</li>
+              <li aria-hidden className="hidden h-1 w-1 rounded-full bg-primary sm:block" />
+              <li>New Zealand wide</li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="bg-primary-deeper py-20 text-background md:py-28">
+          <div className="mx-auto max-w-6xl px-6">
+            <h2 className="font-serif text-[clamp(2rem,4.6vw,3.5rem)] leading-[1.04] font-[350] tracking-[-0.02em]">
+              Here to <em className="font-light text-[#a8d5cd]">order?</em>
+            </h2>
+            <div className="mt-10 grid md:grid-cols-2">
+              {DOORS.map((d, i) => (
+                <Link
+                  key={d.href}
+                  href={d.href}
+                  className={`group block border-t border-background/20 py-7 md:pr-10 ${i ? "md:border-l md:pl-10" : ""}`}
+                >
+                  <span className="flex items-center justify-between gap-4 font-serif text-[clamp(1.7rem,3.4vw,2.6rem)] leading-[1.1] font-[350]">
+                    {d.t}
+                    <span
+                      aria-hidden
+                      className="grid h-12 w-12 flex-none place-items-center rounded-full border border-background transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-45 group-hover:bg-background group-hover:text-ink group-focus-visible:-rotate-45 group-focus-visible:bg-background group-focus-visible:text-ink motion-reduce:transition-none"
+                    >
+                      <ArrowRight size={18} strokeWidth={1.6} />
+                    </span>
+                  </span>
+                  <span className="mt-2 block text-background/80">{d.s}</span>
+                </Link>
+              ))}
             </div>
           </div>
-
-          {/* Phone */}
-          <div className="bg-card border border-border rounded-2xl p-6 flex items-center gap-5">
-            <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-              <Phone size={22} className="text-primary" />
-            </div>
-            <div>
-              <p className="text-sm text-muted-foreground mb-1">Phone</p>
-              <a
-                href="tel:+64 0275057536"
-                className="text-foreground font-semibold hover:text-primary transition-colors"
-              >
-                +64 0275057536
-              </a>
-            </div>
-          </div>
-
-          {/* LinkedIn */}
-          <div className="bg-card border border-border rounded-2xl p-6">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                <Linkedin size={22} className="text-primary" />
-              </div>
-              <p className="text-sm text-muted-foreground font-medium">LinkedIn</p>
-            </div>
-            <div className="flex gap-8 justify-center">
-              <a
-                href="https://www.linkedin.com/in/harry-wood-a959ab337/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center gap-3 group"
-              >
-                <div className="relative w-20 h-20 rounded-full overflow-hidden ring-2 ring-border group-hover:ring-primary transition-all">
-                  <Image
-                    src="/images/harry-wood.jpg"
-                    alt="Harry Wood"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <span className="text-foreground font-semibold text-sm group-hover:text-primary transition-colors">
-                  Harry Wood
-                </span>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/andre-nwofor-71669a34b/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center gap-3 group"
-              >
-                <div className="relative w-20 h-20 rounded-full overflow-hidden ring-2 ring-border group-hover:ring-primary transition-all">
-                  <Image
-                    src="/images/andre-nwofor.jpg"
-                    alt="Andre Nwofor"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <span className="text-foreground font-semibold text-sm group-hover:text-primary transition-colors">
-                  Andre Nwofor
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* CTA back */}
-        <div className="max-w-xl mx-auto mt-16 text-center">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all px-8 py-4 rounded-2xl text-lg font-semibold"
-          >
-            <ArrowLeft size={20} />
-            Back to Home
-          </Link>
-        </div>
+        </section>
       </main>
+      <Footer />
     </div>
   )
 }

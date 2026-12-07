@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents hero mocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&family=Hanken+Grotesk:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f1e8; --surface: #fffdf9; --ink: #1a1a1a; --muted: #5c5850;
+    --teal: #39998e; --teal-deep: #2d7a71; --teal-deeper: #1f5f58; --sage: #7fbfb5; --butter: #ffdc7c;
+    --rule: rgba(26,26,26,.15);
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Hanken Grotesk", system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow-x: hidden; }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; }
+
+  /* ---- Mock chrome (not page content) ---- */
+  .label { background: #1a1a1a; color: #f6f1e8; font-size: 14px; padding: 10px 24px; line-height: 1.4; }
+  .label b { font-weight: 600; }
+  .typespec { max-width: 1152px; margin: 0 auto; padding: 16px 24px 56px; font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+  .typespec div { border: 1px dashed var(--rule); padding: 12px 14px; }
+  .typespec b { color: var(--ink); font-weight: 600; }
+
+  /* ---- Shared page parts ---- */
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 24px; width: 100%; }
+  .site-head { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
+  .site-head .wrap { display: flex; align-items: center; gap: 10px; height: 76px; }
+  .wordmark { font-family: "DM Serif Display", serif; font-size: 24px; letter-spacing: -0.01em; text-decoration: none; }
+  .logo { width: 32px; height: 32px; }
+
+  .h1 { font-family: "Newsreader", serif; font-weight: 350; letter-spacing: -0.02em; font-optical-sizing: auto; line-height: 1; margin: 0; }
+  .h1 > span { display: block; white-space: nowrap; }
+  .h1 em { font-weight: 300; font-style: italic; color: var(--teal-deeper); }
+
+  .facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: rgba(26,26,26,.75); font-size: 16px; }
+  .facts .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--teal); }
+  @media (min-width: 768px) { .facts { font-size: 18px; } }
+
+  .round { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); color: var(--ink); transition: transform .5s var(--ease), background-color .5s var(--ease), color .5s var(--ease); }
+  .round svg { width: 18px; height: 18px; }
+
+  /* Ruled action row (from Home's DoorRows) */
+  .door { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 24px; padding: 20px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); text-decoration: none; transition: padding .5s var(--ease); }
+  .door-title { font-family: "Newsreader", serif; font-weight: 400; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; }
+  .door-line { grid-column: 1; font-size: 15px; color: var(--muted); }
+  .door .round { grid-column: 2; grid-row: 1 / span 2; }
+  .door:hover, .door:focus-visible { padding-left: 12px; }
+  .door:hover .round, .door:focus-visible .round, .btn:hover .round, .btn:focus-visible .round, .linkform button:hover, .linkform button:focus-visible { transform: rotate(-45deg); background: var(--ink); color: var(--bg); }
+  @media (min-width: 768px) { .door-title { font-size: 40px; } }
+
+  .watch { display: inline-flex; align-items: center; gap: 6px; background: rgba(26,26,26,.82); color: #fff; font-size: 13px; padding: 5px 11px 5px 9px; border-radius: 999px; }
+  .watch svg { width: 10px; height: 10px; }
+
+  :focus-visible { outline: 2px solid var(--teal-deep); outline-offset: 3px; }
+
+  /* Rise-in */
+  .rise { opacity: 0; transform: translateY(22px); animation: rise .9s var(--ease) forwards; }
+  .rise.d1 { animation-delay: .12s; } .rise.d2 { animation-delay: .24s; } .rise.d3 { animation-delay: .36s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  /* =========== A · Film behind =========== */
+  .a { position: relative; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; padding: 128px 0 40px; }
+  .a-bg { position: absolute; inset: 0; z-index: 0; }
+  .a-bg video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); }
+  .a-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(246,241,232,.9), rgba(246,241,232,.7) 45%, var(--bg)); }
+  .a .wrap { position: relative; z-index: 1; margin-top: auto; }
+  .a .h1 { font-size: clamp(2.75rem, 12.4vw, 6.5rem); }
+  .a-sub { margin: 20px 0 0; max-width: 34ch; font-size: 17px; color: var(--ink); }
+  .a .facts { margin-top: 18px; }
+  .a .door { margin-top: 36px; }
+  .a .door-title em { font-style: italic; font-weight: 300; color: var(--teal-deeper); }
+  @media (min-width: 1024px) {
+    .a .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: end; }
+    .a-sub { font-size: 20px; margin-top: 0; }
+    .a .door { margin-top: 28px; }
+  }
+
+  /* =========== B · Reel beside =========== */
+  .b { padding: 112px 0 64px; }
+  .b .h1 { font-size: clamp(2.3rem, 10.2vw, 5rem); }
+  .b-grid { display: grid; gap: 32px; }
+  .b-sub { margin: 18px 0 0; max-width: 36ch; font-size: 17px; }
+  .b-get { display: grid; grid-template-columns: 132px 1fr; gap: 20px; align-items: center; margin-top: 28px; }
+  .phone { position: relative; aspect-ratio: 9 / 19.5; border-radius: 22px; padding: 5px; background: var(--ink); box-shadow: 0 24px 48px -24px rgba(26,26,26,.45); }
+  .phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 17px; background: #222; }
+  .phone .watch { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap; font-size: 11px; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { position: relative; padding: 10px 0 10px 16px; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 1.35; }
+  .list li:first-child { border-top: 1px solid var(--rule); }
+  .list li::before { content: ""; position: absolute; left: 0; top: 18px; width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
+  .list li span { display: block; color: var(--muted); font-size: 13px; }
+  .btn { display: inline-flex; align-items: center; gap: 16px; margin-top: 32px; text-decoration: none; font-family: "Newsreader", serif; font-size: 26px; letter-spacing: -0.01em; }
+  .btn .label-u { background-image: linear-gradient(var(--teal), var(--teal)); background-size: 100% 2px; background-repeat: no-repeat; background-position: 0 100%; padding-bottom: 2px; }
+  .b-note, .c-note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+  @media (min-width: 1024px) {
+    .b { padding: 140px 0 96px; }
+    .b-grid { grid-template-columns: 1fr 300px; gap: 72px; align-items: center; }
+    .b-sub { font-size: 20px; }
+    .b-get { grid-template-columns: 1fr; margin-top: 32px; max-width: 460px; }
+    .b-get .phone { display: none; }
+    .b-side .phone { display: block; }
+    .btn { font-size: 30px; }
+    .b-note { font-size: 15px; }
+  }
+  .b-side { display: none; }
+  @media (min-width: 1024px) { .b-side { display: block; } .b-side .phone { border-radius: 40px; padding: 9px; } .b-side .phone video { border-radius: 32px; } .b-side .phone .watch { font-size: 13px; bottom: 22px; } }
+
+  /* =========== C · Send a link =========== */
+  .c { padding: 112px 0 48px; }
+  .c .h1 { font-size: clamp(2.2rem, 9.8vw, 5.75rem); }
+  .c .facts { margin-top: 22px; }
+  .linkform { margin-top: 36px; max-width: 640px; }
+  .linkform label { display: block; font-size: 15px; color: var(--muted); margin-bottom: 6px; }
+  .linkform .row { display: flex; align-items: center; gap: 12px; border-bottom: 1.5px solid var(--ink); padding-bottom: 8px; }
+  .linkform input { flex: 1; min-width: 0; border: 0; background: transparent; font: 400 20px/1.3 "Newsreader", serif; color: var(--ink); padding: 8px 0; }
+  .linkform input::placeholder { color: rgba(26,26,26,.4); }
+  .linkform input:focus { outline: none; }
+  .linkform .row:focus-within { border-color: var(--teal-deep); }
+  .linkform button { cursor: pointer; background: transparent; font: inherit; }
+  .linkform .send { display: flex; align-items: center; gap: 12px; }
+  .linkform .send span.t { display: none; font-family: "Newsreader", serif; font-size: 22px; }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 48px; }
+  .strip figure { margin: 0; position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; }
+  .strip img { width: 100%; height: 100%; object-fit: cover; }
+  .strip figure:nth-child(n+3) { display: none; }
+  .strip .watch { position: absolute; left: 8px; bottom: 8px; }
+  @media (min-width: 640px) { .strip figure:nth-child(n+3) { display: block; } }
+  @media (min-width: 1024px) {
+    .c { padding: 150px 0 64px; }
+    .linkform input { font-size: 26px; }
+    .linkform .send span.t { display: inline; }
+    .c-note { font-size: 15px; }
+    .strip { margin-top: 72px; gap: 10px; }
+  }
+  @media (max-width: 639px) { .strip { grid-template-columns: 1fr 1fr; } }
+
+  /* =========== Stub order form =========== */
+  .order { background: var(--surface); border-top: 1px solid var(--rule); padding: 72px 0 96px; }
+  .order h2 { font-family: "Newsreader", serif; font-weight: 350; letter-spacing: -0.02em; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.05; margin: 0 0 28px; }
+  .order h2 em { font-weight: 300; color: var(--teal-deeper); }
+  .order form { display: grid; gap: 18px; max-width: 520px; }
+  .order label { display: grid; gap: 6px; font-size: 15px; color: var(--muted); }
+  .order input { font: 17px "Hanken Grotesk", sans-serif; padding: 12px 0; border: 0; border-bottom: 1px solid var(--ink); background: transparent; color: var(--ink); }
+  .order input.flash { animation: flash 1.4s var(--ease); }
+  @keyframes flash { 0% { background: var(--butter); } 100% { background: transparent; } }
+  .order .small { font-size: 13px; color: var(--muted); margin: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; opacity: 1; transform: none; }
+    .round, .door, .order input.flash { transition: none; animation: none; }
+    .a-bg video { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#39998e" stroke-width="2.5"/><path d="M26 13H15v14h11M15 20h9" fill="none" stroke="#1a1a1a" stroke-width="2.5"/></symbol>
+  <symbol id="play" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ================= A ================= -->
+<div class="label"><b>A · Film behind.</b> Home's hero, made for agents: their kind of listing playing under a cream fade, one ruled row to the form. Instantly familiar if they came from Home.</div>
+<section class="a" aria-label="Idea A hero">
+  <header class="site-head"><div class="wrap"><svg class="logo"><use href="#mark"/></svg><a class="wordmark" href="#">Evince</a></div></header>
+  <div class="a-bg" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata" poster="../media/72-waiheke-road-poster.jpg"><source src="../media/72-waiheke-road.mp4" type="video/mp4"></video>
+  </div>
+  <div class="wrap">
+    <div class="grid">
+      <h1 class="h1 rise">
+        <span>Your listing,</span>
+        <span>as a film,</span>
+        <em><span>in 48 hours.</span></em>
+      </h1>
+      <div>
+        <p class="a-sub rise d1">A landscape film and a vertical reel for Instagram and TikTok, made from the photos you already have. No shoot, and nothing for you to organise.</p>
+        <ul class="facts rise d1" aria-label="At a glance">
+          <li>No shoot</li><li class="dot" aria-hidden="true"></li>
+          <li>Your branding</li><li class="dot" aria-hidden="true"></li>
+          <li>New Zealand wide</li>
+        </ul>
+      </div>
+    </div>
+    <a class="door rise d2" href="#order">
+      <span class="door-title">Send my <em>listing</em></span>
+      <span class="door-line">Pay when it's delivered. No contract, no minimum.</span>
+      <span class="round" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+    </a>
+  </div>
+</section>
+<div class="typespec"><div>
+  <b>Proposed copy.</b> H1 "Your listing, / as a film, / <i>in 48 hours.</i>" (3 short lines so it can run bigger than Home's).<br>
+  <b>Type.</b> H1 Newsreader 350, -0.02em, lh 1.0, clamp(2.75rem, 12.4vw, 6.5rem): ~46px at 375, 104px at 1280; each line nowrap. Sub Hanken 17px/1.5 (20px ≥1024), max 34ch. Facts 16/18px at 75% ink. Row title Newsreader 28/40px; reassurance 15px muted.
+</div></div>
+
+<!-- ================= B ================= -->
+<div class="label"><b>B · Reel beside.</b> Copy on the left, the vertical reel playing in a phone on the right (beside the "what you get" list on phones). Shows the deliverable an agent will actually post.</div>
+<section class="b" aria-label="Idea B hero" style="position:relative">
+  <header class="site-head"><div class="wrap"><svg class="logo"><use href="#mark"/></svg><a class="wordmark" href="#">Evince</a></div></header>
+  <div class="wrap b-grid">
+    <div>
+      <h1 class="h1 rise">
+        <span>A film and a reel</span>
+        <span>from your</span>
+        <em><span>listing photos.</span></em>
+      </h1>
+      <p class="b-sub rise d1">Send the listing link. In 48 hours you have both, ready to post. No shoot.</p>
+      <div class="b-get rise d2">
+        <div class="phone">
+          <video autoplay muted loop playsinline preload="metadata" poster="../media/22-wharf-road-reel-poster.jpg" aria-label="Vertical reel for 22 Wharf Road"><source src="../media/22-wharf-road-reel.mp4" type="video/mp4"></video>
+        </div>
+        <ul class="list" aria-label="What you get">
+          <li>Landscape film<span>60 to 90 seconds</span></li>
+          <li>Vertical reel<span>For Instagram and TikTok</span></li>
+          <li>Your branding<span>Captions and music</span></li>
+          <li>Live in 48 hours<span>From when we have your photos</span></li>
+        </ul>
+      </div>
+      <a class="btn rise d3" href="#order"><span class="label-u">Send my listing</span><span class="round" aria-hidden="true"><svg><use href="#arrow"/></svg></span></a>
+      <p class="b-note rise d3">Pay when it's delivered. No contract, no minimum.</p>
+    </div>
+    <div class="b-side rise d2">
+      <div class="phone">
+        <video autoplay muted loop playsinline preload="metadata" poster="../media/22-wharf-road-reel-poster.jpg" aria-label="Vertical reel for 22 Wharf Road"><source src="../media/22-wharf-road-reel.mp4" type="video/mp4"></video>
+        <span class="watch"><svg><use href="#play"/></svg>22 Wharf Road · Reel</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="typespec"><div>
+  <b>Proposed copy.</b> H1 "A film and a reel / from your / <i>listing photos.</i>" names both deliverables in the headline.<br>
+  <b>Type.</b> H1 clamp(2.3rem, 10.2vw, 5rem): ~38px at 375, 80px at 1280 (smaller than A, because the phone shares the row). Sub 17/20px, max 36ch. List 15px with 13px muted second line. Action: Newsreader 26/30px text link with a 2px teal underline plus the 48px round arrow (no pill). Reassurance 14/15px muted, directly under.
+</div></div>
+
+<!-- ================= C ================= -->
+<div class="label"><b>C · Send a link.</b> Type-led. The action is the first form field itself: paste the listing link here, the arrow carries it down to #order already filled in. Fewest steps from outreach link to order.</div>
+<section class="c" aria-label="Idea C hero" style="position:relative">
+  <header class="site-head"><div class="wrap"><svg class="logo"><use href="#mark"/></svg><a class="wordmark" href="#">Evince</a></div></header>
+  <div class="wrap">
+    <h1 class="h1 rise">
+      <span>Send a link.</span>
+      <span>Get a listing film</span>
+      <em><span>in 48 hours.</span></em>
+    </h1>
+    <ul class="facts rise d1" aria-label="At a glance">
+      <li>Landscape film and vertical reel</li><li class="dot" aria-hidden="true"></li>
+      <li>No shoot</li><li class="dot" aria-hidden="true"></li>
+      <li>Your branding</li>
+    </ul>
+    <form class="linkform rise d2" action="#order" data-jump novalidate>
+      <label for="c-link">Your listing or gallery link</label>
+      <div class="row">
+        <input id="c-link" name="link" type="url" inputmode="url" autocomplete="off" placeholder="Paste it here">
+        <button class="send" type="submit" aria-label="Send my listing"><span class="t">Send my listing</span><span class="round" aria-hidden="true"><svg><use href="#arrow"/></svg></span></button>
+      </div>
+      <p class="c-note">Pay when it's delivered. No contract, no minimum.</p>
+    </form>
+    <div class="strip rise d3" aria-label="Recent listing films">
+      <figure><img src="../media/40-tralee-terrace-still-1.jpg" alt="" loading="lazy"><span class="watch"><svg><use href="#play"/></svg>Watch · 1:33</span></figure>
+      <figure><img src="../media/bayleys-new-plymouth-still-2.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="../media/72-waiheke-road-still-3.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="../media/22-wharf-road-still-4.jpg" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+<div class="typespec"><div>
+  <b>Proposed copy.</b> H1 "Send a link. / Get a listing film / <i>in 48 hours.</i>" The headline is the instruction, the field is the action.<br>
+  <b>Type.</b> H1 clamp(2.2rem, 9.8vw, 5.75rem): ~37px at 375, 92px at 1280; line 2 is the longest (fits 327px). Facts 16/18px (wraps to two lines on phones). Field text Newsreader 20/26px on a 1.5px ink rule; label 15px muted. "Send my listing" text appears beside the arrow at ≥1024; on phones the arrow alone (aria-labelled). Reassurance 14/15px muted.
+</div></div>
+
+<!-- ================= Stub form ================= -->
+<section class="order" id="order">
+  <div class="wrap">
+    <h2>Send your <em>listing.</em></h2>
+    <form onsubmit="return false">
+      <label>Name<input name="name" autocomplete="name"></label>
+      <label>Phone or email<input name="contact" autocomplete="email"></label>
+      <label>Listing or gallery link<input id="order-link" name="link" type="url"></label>
+      <a class="btn" href="#order" style="margin-top:8px"><span class="label-u">Send my listing</span><span class="round" aria-hidden="true"><svg><use href="#arrow"/></svg></span></a>
+      <p class="small">We reply within 2 hours during business hours.</p>
+      <p class="small">By sending a listing you confirm you can use its photos. See our terms.</p>
+    </form>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+    }
+    var f = document.querySelector('form[data-jump]');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var target = document.getElementById('order-link');
+      target.value = f.elements.link.value;
+      document.getElementById('order').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
+      setTimeout(function () { document.querySelector('#order input[name=name]').focus({ preventScroll: true }); }, reduce ? 0 : 600);
+    });
+  })();
+</script>
+</body>
+</html>

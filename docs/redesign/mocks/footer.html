@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Footer options</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--surface:#fffdf9;--ink:#1a1a1a;--muted:#5c5850;--teal:#39998e;--deeper:#1f5f58;--sage:#7fbfb5;--rule:rgba(26,26,26,.13)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+.label{background:var(--ink);color:#fff;font-size:13px;padding:8px 24px}
+.stub{height:90px;background:linear-gradient(var(--bg),#ece6da);display:grid;place-items:center;color:#9a9488;font-size:13px}
+.wrap{max-width:1152px;margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration:none}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:'DM Serif Display',serif;font-size:24px}
+.mut{color:var(--muted)}
+ul{list-style:none;margin:0;padding:0}
+svg.mark{flex:none}
+/* Now */
+.now{background:var(--surface);border-top:1px solid var(--rule)}
+.now .grid{display:grid;gap:40px;padding:56px 0}
+@media(min-width:768px){.now .grid{grid-template-columns:1.4fr 1fr 1fr}}
+.now .cap{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+.now li{font-size:14px;margin-top:10px}
+.now .base{border-top:1px solid var(--rule);padding:24px 0;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+/* A refined */
+.A{background:var(--surface);border-top:1px solid var(--rule)}
+.A .grid{display:grid;gap:40px;padding:64px 0 56px}
+@media(min-width:768px){.A .grid{grid-template-columns:1.4fr 1fr 1fr}}
+.A .cap{font-family:'Newsreader',serif;font-style:italic;font-size:17px;color:var(--deeper);margin-bottom:12px}
+.A li{font-size:15px;margin-top:10px}.A li a:hover{color:var(--teal)}
+.A .reply{margin-top:14px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.A .reply:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.A .base{border-top:1px solid var(--rule);padding:22px 0;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--muted)}
+/* B big wordmark */
+.B{background:var(--bg);border-top:1px solid var(--rule);overflow:hidden}
+.B .top{display:grid;gap:32px;padding:56px 0 8px}
+@media(min-width:768px){.B .top{grid-template-columns:1fr auto auto;gap:64px;align-items:start}}
+.B .top p{font-family:'Newsreader',serif;font-size:26px;max-width:18ch;line-height:1.15}
+.B .top p em{color:var(--deeper);font-weight:300}
+.B li{font-size:15px;margin-bottom:10px}
+.B .word{font-family:'DM Serif Display',serif;font-size:clamp(90px,24vw,330px);line-height:.8;letter-spacing:-.03em;color:var(--ink);margin:20px 0 18px;white-space:nowrap}
+.B .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--muted);padding:16px 0 20px;border-top:1px solid var(--rule)}
+/* C ink */
+.C{background:#141414;color:#f6f1e8}
+.C .grid{display:grid;gap:40px;padding:64px 0 56px}
+@media(min-width:768px){.C .grid{grid-template-columns:1.4fr 1fr 1fr}}
+.C .mut{color:rgba(246,241,232,.6)}
+.C .cap{font-family:'Newsreader',serif;font-style:italic;font-size:17px;color:var(--sage);margin-bottom:12px}
+.C li{font-size:15px;margin-top:10px;color:rgba(246,241,232,.8)}
+.C .base{border-top:1px solid rgba(246,241,232,.14);padding:22px 0;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:rgba(246,241,232,.55)}
+/* D one line */
+.D{background:var(--surface);border-top:1px solid var(--rule)}
+.D .row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;padding:30px 0}
+.D nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px}
+.D .contact{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}
+@media(max-width:767px){.D .contact{margin-left:0}}
+.D .base{border-top:1px solid var(--rule);padding:16px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+</style></head><body>
+<template id="mk"><svg class="mark" width="30" height="30" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#39998e" stroke-width="3"/><path d="M26 13H15v14h11M15 20h9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></template>
+
+<div class="label"><b>Now · your current footer</b> (for reference)</div><div class="stub">… end of the closing section …</div>
+<footer class="now"><div class="wrap"><div class="grid">
+  <div><a class="logo" href="#"><i class="m"></i>Evince</a><p class="mut" style="font-size:14px;margin-top:12px">Listing films from the photos you already have.</p><ul><li class="mut">✉ evince.help@gmail.com</li><li class="mut">☏ 027 505 7536</li></ul></div>
+  <div><div class="cap">Pages</div><ul><li class="mut">For Agents</li><li class="mut">For Photographers</li><li class="mut">About</li><li class="mut">Contact</li></ul></div>
+  <div><div class="cap">Legal</div><ul><li class="mut">Terms</li><li class="mut">Privacy</li></ul></div>
+</div><div class="base mut"><span>Made in New Zealand. Serving New Zealand wide.</span><span>© 2026 Evince.</span></div></div></footer>
+
+<div class="label"><b>A · Refined.</b> Same layout you like. The small all-caps labels become italic serif ones (matching the new headings), and a "We reply within 2 hours" line joins the contact details.</div><div class="stub">… end of the closing section …</div>
+<footer class="A"><div class="wrap"><div class="grid">
+  <div><a class="logo" href="#"><i class="m"></i>Evince</a><p class="mut" style="font-size:15px;margin-top:12px">Listing films from the photos you already have.</p>
+    <ul><li><a href="#">evince.help@gmail.com</a></li><li><a href="#">027 505 7536</a></li></ul><p class="reply">We reply within 2 hours during business hours</p></div>
+  <div><div class="cap">Pages</div><ul><li><a href="#">For agents</a></li><li><a href="#">For photographers</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul></div>
+  <div><div class="cap">Legal</div><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+</div><div class="base"><span>Made in New Zealand. Serving New Zealand wide.</span><span>© 2026 Evince</span></div></div></footer>
+
+<div class="label"><b>B · Big wordmark.</b> Links and contact up top, then "Evince" set huge across the bottom edge, the way many studios sign off. Bold, memorable.</div><div class="stub">… end of the closing section …</div>
+<footer class="B"><div class="wrap">
+  <div class="top"><p>Listing films from the photos <em>you already have.</em></p>
+    <ul><li><a href="#">For agents</a></li><li><a href="#">For photographers</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul>
+    <ul><li><a href="#">evince.help@gmail.com</a></li><li><a href="#">027 505 7536</a></li><li class="mut">Terms · Privacy</li></ul></div>
+  <div class="word">Evince</div>
+  <div class="base"><span>Made in New Zealand. Serving New Zealand wide.</span><span>© 2026 Evince</span></div>
+</div></footer>
+
+<div class="label"><b>C · Ink.</b> Your layout on a dark band, so the page ends on a solid, confident note after the cream closing.</div><div class="stub">… end of the closing section …</div>
+<footer class="C"><div class="wrap"><div class="grid">
+  <div><a class="logo" href="#" style="color:#f6f1e8"><i class="m"></i>Evince</a><p class="mut" style="font-size:15px;margin-top:12px">Listing films from the photos you already have.</p>
+    <ul><li><a href="#">evince.help@gmail.com</a></li><li><a href="#">027 505 7536</a></li></ul></div>
+  <div><div class="cap">Pages</div><ul><li><a href="#">For agents</a></li><li><a href="#">For photographers</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul></div>
+  <div><div class="cap">Legal</div><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+</div><div class="base"><span>Made in New Zealand. Serving New Zealand wide.</span><span>© 2026 Evince</span></div></div></footer>
+
+<div class="label"><b>D · One line.</b> Everything in a single slim row: logo, links, email and phone. The smallest footer, since the closing section above already does the talking.</div><div class="stub">… end of the closing section …</div>
+<footer class="D"><div class="wrap"><div class="row">
+  <a class="logo" href="#" style="font-size:21px"><i class="m"></i>Evince</a>
+  <nav><a href="#">For agents</a><a href="#">For photographers</a><a href="#">About</a><a href="#">Contact</a></nav>
+  <div class="contact"><a href="#">evince.help@gmail.com</a><a href="#">027 505 7536</a></div>
+</div><div class="base"><span>Made in New Zealand. Serving New Zealand wide.</span><span>Terms · Privacy · © 2026 Evince</span></div></div></footer>
+<script>document.querySelectorAll('i.m').forEach(i=>i.replaceWith(document.getElementById('mk').content.cloneNode(true)))</script>
+</body></html>

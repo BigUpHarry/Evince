@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact page ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f6f1e8; --surface: #fffdf9; --white: #fff; --ink: #1a1a1a; --muted: #5c5850;
+    --teal: #39998e; --deep: #1f5f58; --lsage: #a8d5cd; --butter: #ffdc7c;
+    --rule: rgba(26,26,26,.15); --ease: cubic-bezier(.22,1,.36,1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--cream); color: var(--ink); font: 16px/1.55 "Hanken Grotesk", system-ui, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+  .serif, h1, h2, h3 { font-family: "Newsreader", Georgia, serif; font-optical-sizing: auto; font-weight: 350; letter-spacing: -0.02em; margin: 0; }
+  em { font-style: italic; font-weight: 300; color: var(--deep); }
+  h1 { font-size: clamp(2.6rem, 10vw, 5.25rem); line-height: 1; }
+  h1 span, h1 em { display: block; padding-bottom: .04em; }
+  h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); line-height: 1.04; }
+  .lede { margin: 16px 0 0; font-size: 1.15rem; line-height: 1.6; color: var(--muted); max-width: 44ch; }
+  section { padding: 88px 0; }
+  @media (min-width: 768px) { section { padding: 112px 0; } }
+  .teal { background: var(--deep); color: var(--cream); }
+  .teal em { color: var(--lsage); }
+  .teal .lede { color: rgba(246,241,232,.82); }
+  .white { background: var(--white); }
+
+  /* Mock chrome */
+  .label { background: var(--ink); color: var(--cream); font-size: 14px; padding: 12px 0; position: relative; z-index: 3; }
+  .label b { font-weight: 600; }
+  .site-header { position: sticky; top: 0; z-index: 2; background: rgba(255,253,249,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 2px rgba(26,26,26,.06); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
+  .wordmark { display: flex; align-items: center; gap: 10px; font: 20px/1 "DM Serif Display", Georgia, serif; }
+  .nav { display: none; gap: 32px; font-size: 14px; font-weight: 500; color: var(--muted); align-items: center; }
+  .nav .on { color: var(--teal); }
+  .nav .btn { background: var(--ink); color: var(--cream); border-radius: 999px; padding: 9px 18px; }
+  @media (min-width: 768px) { .nav { display: flex; } .burger { display: none; } }
+
+  /* Shared parts */
+  .facts { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: rgba(26,26,26,.75); font-size: 17px; }
+  .facts li { display: flex; align-items: center; gap: 12px; }
+  .facts li + li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--teal); }
+  .ring { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center; transition: transform .5s var(--ease), background .5s var(--ease), color .5s var(--ease); }
+  .go { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; font-weight: 500; font-size: 1.05rem; }
+  .go:hover .ring, a.row:hover .ring { transform: rotate(-45deg); background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .teal a.row:hover .ring { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .rows { margin-top: 36px; border-top: 1px solid var(--rule); }
+  .teal .rows { border-color: rgba(246,241,232,.22); }
+  .row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); transition: padding .5s var(--ease); }
+  .teal .row { border-color: rgba(246,241,232,.22); }
+  a.row:hover { padding-left: 12px; }
+  .row .t { font-family: "Newsreader", serif; font-weight: 350; font-size: clamp(1.45rem, 2.6vw, 2.1rem); line-height: 1.15; letter-spacing: -0.015em; }
+  .row .s { grid-column: 1; color: var(--muted); font-size: .95rem; }
+  .teal .row .s { color: rgba(246,241,232,.78); }
+  .row .ring { grid-column: 2; grid-row: 1 / span 2; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); flex: none; transform: translateY(-3px); }
+  .li { display: flex; align-items: baseline; gap: 12px; }
+  .vs { position: absolute; left: 10px; bottom: 10px; background: rgba(26,26,26,.78); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+  .note { font-size: 13px; color: var(--muted); border: 1px dashed rgba(26,26,26,.3); border-radius: 4px; padding: 1px 8px; display: inline-block; }
+  .arrow { width: 18px; height: 18px; }
+
+  /* ===== A */
+  .a-hero { padding-top: 72px; }
+  @media (min-width: 768px) { .a-hero { padding-top: 96px; } }
+  .a-grid { display: grid; gap: 48px; }
+  @media (min-width: 960px) { .a-grid { grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: end; } }
+  .a-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .a-pair figure { margin: 0; }
+  .a-pair figure:nth-child(2) { margin-top: 56px; }
+  .a-pair .ph { aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; }
+  .a-pair img { width: 100%; height: 100%; object-fit: cover; }
+  .a-pair figcaption { margin-top: 12px; }
+  .a-pair figcaption b { display: block; font: 400 1.35rem/1.2 "Newsreader", serif; }
+  .a-pair figcaption span { color: var(--muted); font-size: .95rem; }
+  .a-pair .li-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: .9rem; font-weight: 500; color: var(--deep); border-bottom: 1px solid rgba(31,95,88,.35); }
+  .a-story { display: grid; gap: 10px; margin-top: 36px; }
+  .a-story p { margin: 0; max-width: 24ch; font: 350 clamp(1.7rem, 3.8vw, 3rem)/1.12 "Newsreader", serif; letter-spacing: -0.015em; }
+  .two { display: grid; gap: 40px; }
+  @media (min-width: 900px) { .two { grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: start; } }
+
+  /* ===== B */
+  .b-hero { position: relative; min-height: 88svh; display: flex; flex-direction: column; overflow: hidden; padding: 128px 0 56px; margin-top: -61px; }
+  .b-back { position: absolute; inset: 0; }
+  .b-back video, .b-back img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); }
+  .b-back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(246,241,232,.9), rgba(246,241,232,.7) 50%, var(--cream)); }
+  .b-hero .wrap { position: relative; margin-top: auto; width: 100%; }
+  .b-people { margin-top: 36px; border-top: 1px solid var(--ink); }
+  .b-person { display: grid; grid-template-columns: 88px 1fr auto; align-items: center; gap: 4px 20px; padding: 22px 0; border-bottom: 1px solid var(--rule); transition: padding .5s var(--ease); }
+  @media (min-width: 768px) { .b-person { grid-template-columns: 120px 1fr auto; } }
+  .b-person:hover { padding-left: 12px; }
+  .b-person:hover .ring { transform: rotate(-45deg); background: var(--ink); color: var(--cream); }
+  .b-person .ph { grid-row: 1 / span 2; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+  .b-person .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .b-person .t { font: 350 clamp(1.5rem, 3.4vw, 2.6rem)/1.1 "Newsreader", serif; letter-spacing: -0.02em; }
+  .b-person .s { grid-column: 2; color: var(--muted); }
+  .b-person .ring { grid-column: 3; grid-row: 1 / span 2; }
+  .b-lines { display: grid; gap: 10px; margin-top: 36px; }
+  .b-lines p { margin: 0; max-width: 24ch; font: 350 clamp(1.7rem, 3.8vw, 3rem)/1.12 "Newsreader", serif; letter-spacing: -0.015em; }
+  .b-split { display: grid; gap: 48px; }
+  @media (min-width: 900px) { .b-split { grid-template-columns: 1fr 1fr; gap: 72px; } }
+  .b-split h3 { font-size: clamp(1.6rem, 2.8vw, 2.25rem); line-height: 1.1; }
+  .b-split ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; font-size: 1.1rem; }
+
+  /* ===== C */
+  .c-hero { padding-top: 72px; }
+  @media (min-width: 768px) { .c-hero { padding-top: 96px; } }
+  .c-letter { margin-top: 48px; display: grid; gap: 40px; }
+  @media (min-width: 960px) { .c-letter { grid-template-columns: 280px 1fr; gap: 80px; } }
+  .c-faces { display: flex; gap: 14px; }
+  @media (min-width: 960px) { .c-faces { flex-direction: column; position: sticky; top: 100px; align-self: start; } }
+  .c-face { display: flex; align-items: center; gap: 14px; }
+  .c-face .ph { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex: none; }
+  .c-face .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .c-face b { display: block; font: 400 1.2rem/1.2 "Newsreader", serif; }
+  .c-face span { color: var(--muted); font-size: .9rem; }
+  .c-face a { color: var(--deep); font-size: .85rem; font-weight: 500; }
+  .c-body p { margin: 0 0 22px; max-width: 34ch; font: 350 clamp(1.35rem, 2.2vw, 1.75rem)/1.45 "Newsreader", serif; }
+  .c-body .sign { font: italic 300 2rem/1 "Newsreader", serif; color: var(--deep); margin-top: 8px; }
+  .c-three { list-style: none; padding: 0; margin: 40px 0 0; display: grid; border-top: 1px solid var(--rule); }
+  @media (min-width: 900px) { .c-three { grid-template-columns: repeat(3, 1fr); } .c-three li + li { border-left: 1px solid var(--rule); padding-left: 28px; } }
+  .c-three li { padding: 24px 28px 24px 0; border-bottom: 1px solid var(--rule); }
+  @media (min-width: 900px) { .c-three li { border-bottom: 0; } }
+  .c-three b { display: block; font: 350 clamp(1.4rem, 2.2vw, 1.8rem)/1.15 "Newsreader", serif; }
+  .c-three span { display: block; margin-top: 8px; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  /* ===== contact */
+  .c-big { display: block; font: 350 clamp(2.1rem, 8.4vw, 5.5rem)/1.02 "Newsreader", serif; letter-spacing: -0.025em; word-break: break-word; }
+  .c-big:hover { text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 10px; }
+  .c-mid { display: inline-block; margin-top: 10px; font: 350 clamp(1.6rem, 4vw, 2.6rem)/1.1 "Newsreader", serif; }
+  .harry { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
+  .harry img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+  .harry span { color: var(--muted); }
+  .harry b { display: block; color: var(--ink); font: 400 1.15rem/1.2 "Newsreader", serif; }
+  .doors { display: grid; gap: 0; margin-top: 40px; }
+  @media (min-width: 900px) { .doors { grid-template-columns: 1fr 1fr; } .doors a + a { border-left: 1px solid rgba(246,241,232,.22); padding-left: 40px; } .doors a { padding-right: 40px; } }
+  .doors a { display: block; padding: 28px 0; border-top: 1px solid rgba(246,241,232,.22); }
+  .doors .t { display: flex; justify-content: space-between; align-items: center; gap: 16px; font: 350 clamp(1.7rem, 3.4vw, 2.6rem)/1.1 "Newsreader", serif; }
+  .doors .s { display: block; margin-top: 8px; color: rgba(246,241,232,.8); }
+  .doors a:hover .ring { transform: rotate(-45deg); background: var(--cream); color: var(--ink); }
+  .copy { font: 500 13px "Hanken Grotesk", sans-serif; border: 1px solid currentColor; border-radius: 999px; padding: 4px 12px; background: none; color: inherit; cursor: pointer; }
+  .cc-grid { display: grid; gap: 48px; }
+  @media (min-width: 960px) { .cc-grid { grid-template-columns: .85fr 1.15fr; gap: 80px; align-items: start; } }
+  .hours { margin-top: 28px; }
+  .hours dl { margin: 0; border-top: 1px solid rgba(246,241,232,.22); }
+  .hours div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(246,241,232,.22); }
+  .hours dt { color: rgba(246,241,232,.75); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#39998e" stroke-width="2"/><path d="M26 13H15v14h11M15 20h9" fill="none" stroke="#1a1a1a" stroke-width="2"/></symbol>
+</svg>
+
+<!-- A -->
+<div class="label"><div class="wrap"><b>A · Three ruled rows.</b> "How can we help?" answered by three rows: ordering a film, partnering as a photographer, anything else. Each row goes straight where it should. Then the hours as a fact strip. Cream, one screen.</div></div>
+<header class="site-header"><div class="wrap"><span class="wordmark"><svg width="28" height="28"><use href="#logo"/></svg>Evince</span><nav class="nav"><span>For Agents</span><span>For Photographers</span><span>About</span><span class="on">Contact</span><span class="btn">Pick your path</span></nav></div></header>
+<section class="a-hero">
+  <div class="wrap">
+    <h1><span>How can we</span><em>help?</em></h1>
+    <p class="lede">We reply within 2 hours during business hours.</p>
+    <div class="rows">
+      <a class="row" href="#"><span class="t">Ordering a <em>film?</em></span><span class="s">Go to For Agents. Send a listing and it's live in 48 hours.</span><span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></a>
+      <a class="row" href="#"><span class="t">Partnering as a <em>photographer?</em></span><span class="s">Go to For Photographers. Your first film is free.</span><span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></a>
+      <a class="row" href="#"><span class="t">evince.help@gmail.com</span><span class="s">Anything else. Email us</span><span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></a>
+      <a class="row" href="#"><span class="t">027 505 7536</span><span class="s">Or call Harry</span><span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></a>
+    </div>
+    <ul class="facts"><li>8am to 6pm, Monday to Friday</li><li>New Zealand wide</li></ul>
+  </div>
+</section>
+
+<!-- B -->
+<div class="label"><div class="wrap"><b>B · The email, big.</b> The email address is the headline, set huge, with the phone under it and Harry's face beside "You'll talk to Harry". Then the two doors on the deep teal band for anyone who came to order. Cream, then teal.</div></div>
+<header class="site-header"><div class="wrap"><span class="wordmark"><svg width="28" height="28"><use href="#logo"/></svg>Evince</span><nav class="nav"><span>For Agents</span><span>For Photographers</span><span>About</span><span class="on">Contact</span><span class="btn">Pick your path</span></nav></div></header>
+<section class="a-hero">
+  <div class="wrap">
+    <h1 style="font-size:clamp(2rem,5vw,3.5rem)"><span>Talk to <em style="display:inline">us.</em></span></h1>
+    <div style="margin-top:36px">
+      <a class="c-big" href="#">evince.help@gmail.com</a>
+      <a class="c-mid" href="#">027 505 7536</a>
+    </div>
+    <div class="harry"><img src="../media/harry.jpg" alt=""><span><b>You'll talk to Harry.</b>We reply within 2 hours during business hours.</span></div>
+    <ul class="facts"><li>8am to 6pm, Monday to Friday</li><li>New Zealand wide</li></ul>
+  </div>
+</section>
+<section class="teal">
+  <div class="wrap">
+    <h2>Here to <em>order?</em></h2>
+    <div class="doors">
+      <a href="#"><span class="t">I'm an agent <span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></span><span class="s">Send a listing. Live in 48 hours.</span></a>
+      <a href="#"><span class="t">I'm a photographer <span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></span><span class="s">Your first film is free, in your branding.</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- C -->
+<div class="label"><div class="wrap"><b>C · One teal page.</b> The whole page is the deep teal band. Left: "Talk to us." and the hours as a small ruled table. Right: email and phone as ruled rows with a Copy button, then the two doors. Bold, and different from every other page's cream opening.</div></div>
+<header class="site-header"><div class="wrap"><span class="wordmark"><svg width="28" height="28"><use href="#logo"/></svg>Evince</span><nav class="nav"><span>For Agents</span><span>For Photographers</span><span>About</span><span class="on">Contact</span><span class="btn">Pick your path</span></nav></div></header>
+<section class="teal" style="padding-top:96px">
+  <div class="wrap cc-grid">
+    <div>
+      <h1><span>Talk to</span><em>us.</em></h1>
+      <p class="lede">We reply within 2 hours during business hours.</p>
+      <div class="hours"><dl>
+        <div><dt>Hours</dt><dd>8am to 6pm, Monday to Friday</dd></div>
+        <div><dt>Where</dt><dd>Auckland, New Zealand wide</dd></div>
+      </dl></div>
+    </div>
+    <div>
+      <div class="rows" style="margin-top:0">
+        <div class="row"><a class="t" href="#">evince.help@gmail.com</a><span class="s">Email us</span><button class="copy" type="button" style="grid-column:2;grid-row:1/span 2">Copy</button></div>
+        <div class="row"><a class="t" href="#">027 505 7536</a><span class="s">Call Harry</span><button class="copy" type="button" style="grid-column:2;grid-row:1/span 2">Copy</button></div>
+      </div>
+      <div class="doors" style="grid-template-columns:1fr">
+        <a href="#" style="padding-left:0;border-left:0"><span class="t">Ordering a film? <span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></span><span class="s">Go to For Agents.</span></a>
+        <a href="#" style="padding-left:0;border-left:0"><span class="t">Partnering as a photographer? <span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></span><span class="s">Go to For Photographers.</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

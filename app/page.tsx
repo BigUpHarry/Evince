@@ -1,27 +1,33 @@
-import { Header } from "@/components/landing/header"
-import { Hero } from "@/components/landing/hero"
-import { RecentWork } from "@/components/landing/recent-work"
-import { HowItWorks } from "@/components/landing/how-it-works"
-import { BeforeAfter } from "@/components/landing/before-after"
-import { SocialMediaReady } from "@/components/landing/social-media-ready"
-import { WhyEvince } from "@/components/landing/why-evince"
-import { HomepageCTA } from "@/components/landing/homepage-cta"
-import { Footer } from "@/components/landing/footer"
+import { Header } from "@/components/site/header"
+import { Footer } from "@/components/site/footer"
+import { Loader } from "@/components/site/loader/loader"
+import { Hero } from "@/components/home/hero"
+import { ListingCount } from "@/components/home/listing-count"
+import { WorkedWith } from "@/components/home/worked-with"
+import { PhotosToFilm } from "@/components/home/photos-to-film"
+import { PickYourPath } from "@/components/home/pick-your-path"
+import { WorkIndex } from "@/components/home/work-index"
+import { HowItWorksSteps } from "@/components/home/how-it-works-steps"
+import { OurStory } from "@/components/home/our-story"
+import { Closing } from "@/components/home/closing"
 
 export default function Page() {
   return (
-    <div className="bg-background text-foreground scroll-smooth">
+    <div className="bg-background text-foreground">
       <Header />
       <main>
         <Hero />
-        <RecentWork />
-        <HowItWorks />
-        <BeforeAfter />
-        <SocialMediaReady />
-        <WhyEvince />
-        <HomepageCTA />
+        <PhotosToFilm />
+        <ListingCount />
+        <WorkedWith />
+        <PickYourPath />
+        <WorkIndex />
+        <HowItWorksSteps />
+        <OurStory />
+        <Closing />
       </main>
       <Footer />
+      <Loader />
     </div>
   )
 }

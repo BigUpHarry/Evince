@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The films options</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--surface:#fffdf9;--ink:#1a1a1a;--muted:#5c5850;--teal:#39998e;--deep:#2d7a71;--deeper:#1f5f58;--sage:#7fbfb5;--butter:#ffdc7c;--rule:rgba(26,26,26,.15);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+.label{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:8px 24px}
+.wrap{max-width:1152px;margin:0 auto;padding:0 24px}
+section.idea{padding:104px 0 112px}
+h2{font-family:'Newsreader',serif;font-optical-sizing:auto;font-weight:350;letter-spacing:-.02em;line-height:1.04;margin:0;font-size:clamp(34px,4.8vw,58px);max-width:16ch}
+h2 em,h3 em{font-weight:300;color:var(--deeper)}
+h3{font-family:'Newsreader',serif;font-optical-sizing:auto;font-weight:350;letter-spacing:-.015em;margin:0;line-height:1.05}
+.lead{font-size:18px;line-height:1.5;margin:18px 0 0;color:var(--muted);max-width:44ch}
+ul.pts{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:16px;line-height:1.45}
+ul.pts li{display:flex;gap:12px;align-items:baseline}
+ul.pts li:before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--teal);transform:translateY(-3px)}
+ul.pts li.inh{color:var(--muted)}
+ul.pts li.inh:before{background:transparent;border:1px solid var(--teal)}
+.go{display:inline-flex;align-items:center;gap:14px;font-size:17px;font-weight:500;text-decoration:none;color:inherit;min-height:48px}
+.ring{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;transition:transform .5s var(--ease),background .3s,color .3s}
+.ring svg{width:18px;height:18px}
+.go:hover .ring,.go:focus-visible .ring{transform:rotate(-45deg);background:var(--ink);color:var(--bg)}
+.rec{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--deeper)}
+.rec:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 3px rgba(255,220,124,.35)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--muted);margin:0;padding:0;list-style:none}
+.facts li{display:flex;align-items:center;gap:18px}
+.facts li+li:before{content:"";width:4px;height:4px;border-radius:50%;background:var(--teal)}
+.vs{position:absolute;left:12px;bottom:12px;background:rgba(26,26,26,.78);color:#fff;font-size:12px;font-weight:500;padding:5px 10px;border-radius:999px}
+.pill{position:absolute;left:12px;bottom:12px;background:rgba(26,26,26,.78);color:#fff;font-size:12px;font-weight:500;padding:5px 10px;border-radius:999px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+/* ---------- A · Chooser ---------- */
+.A .ask{margin-top:44px;font-size:15px;color:var(--muted)}
+.A .opts{display:grid;gap:0;margin-top:14px;border-top:1px solid var(--rule)}
+@media(min-width:760px){.A .opts{grid-template-columns:repeat(3,1fr);border-top:0;border-bottom:1px solid var(--rule)}}
+.A .opt{font:inherit;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);color:var(--muted);padding:18px 0;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:56px;position:relative}
+@media(min-width:760px){.A .opt{border-bottom:0;padding:18px 20px 20px 0}}
+.A .opt .dot{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;transition:border-color .3s}
+.A .opt .dot:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);transform:scale(0);transition:transform .4s var(--ease)}
+.A .opt .t{font-family:'Newsreader',serif;font-size:clamp(22px,2.2vw,28px);font-weight:350;letter-spacing:-.01em;color:var(--ink);line-height:1.1}
+.A .opt .s{display:block;font-size:14px;color:var(--muted);margin-top:3px;font-family:'Hanken Grotesk',sans-serif}
+.A .opt[aria-pressed=true] .dot{border-color:var(--teal)}
+.A .opt[aria-pressed=true] .dot:after{transform:scale(1)}
+@media(min-width:760px){.A .opt:after{content:"";position:absolute;left:0;right:20px;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}.A .opt[aria-pressed=true]:after{transform:scaleX(1)}}
+.A .result{display:grid;gap:32px;margin-top:44px;align-items:start}
+@media(min-width:900px){.A .result{grid-template-columns:1.1fr 1fr;gap:64px}}
+.A .media{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#e9e2d5}
+.A .media img,.A .media video{width:100%;height:100%;object-fit:cover}
+.A .fits{font-size:15px;color:var(--muted);margin:0 0 10px}
+.A h3{font-size:clamp(36px,4vw,54px)}
+.A .rec{margin-top:14px}
+.A ul.pts{margin-top:24px}
+.A .go{margin-top:28px}
+.A .swap{transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.A .swap.out{opacity:0;transform:translateY(8px)}
+.A .others{margin-top:64px;padding-top:28px;border-top:1px solid var(--rule);display:grid;gap:28px}
+@media(min-width:760px){.A .others{grid-template-columns:1fr 1fr;gap:56px}}
+.A .others h4{font-family:'Newsreader',serif;font-weight:350;font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
+.A .others p{margin:0;color:var(--muted);font-size:16px;line-height:1.5}
+.A .others a{color:var(--deep);font-weight:500;text-underline-offset:3px}
+
+/* ---------- B · Each one adds to the last ---------- */
+.B .steps{margin-top:56px;position:relative}
+.B .step{display:grid;gap:20px;padding:36px 0 40px;border-top:1px solid var(--rule);position:relative}
+@media(min-width:900px){.B .step{grid-template-columns:240px 1fr 1fr;gap:48px;align-items:start}}
+.B .rung{display:flex;gap:6px;align-items:flex-end;height:44px}
+.B .rung i{display:block;width:22px;border-radius:4px 4px 0 0;background:var(--rule)}
+.B .rung i.on{background:var(--teal)}
+.B .rung i.on2{background:var(--deep)}
+.B .rung i.on3{background:var(--deeper)}
+.B .rung i:nth-child(1){height:16px}.B .rung i:nth-child(2){height:30px}.B .rung i:nth-child(3){height:44px}
+.B .name h3{font-size:clamp(32px,3.2vw,44px);margin-top:18px}
+.B .for{font-size:15px;color:var(--muted);margin:8px 0 0}
+.B .plus{font-family:'Newsreader',serif;font-style:italic;font-weight:300;color:var(--deeper);font-size:20px;margin:0 0 14px}
+.B .base{font-size:15px;color:var(--muted);margin:0 0 14px}
+.B .base b{color:var(--ink);font-weight:500}
+.B .side{display:flex;flex-direction:column;gap:18px}
+.B .thumb{position:relative;aspect-ratio:3/2;border-radius:10px;overflow:hidden}
+.B .thumb img{width:100%;height:100%;object-fit:cover}
+.B .step.is-rec{background:linear-gradient(var(--surface),var(--surface)) padding-box;margin:0 -24px;padding-left:24px;padding-right:24px;border-radius:0}
+@media(min-width:900px){.B .step.is-rec{margin:0 -32px;padding-left:32px;padding-right:32px;border-radius:16px;border-top-color:transparent}.B .step.is-rec+.step{border-top-color:transparent}}
+.B .office{margin-top:8px;padding-top:36px;border-top:1px solid var(--rule);display:grid;gap:24px}
+@media(min-width:900px){.B .office{grid-template-columns:240px 1fr 1fr;gap:48px}}
+.B .office h3{font-size:30px}
+.B .office p{margin:0;color:var(--muted);line-height:1.5}
+.B .office .go{margin-top:14px}
+
+/* ---------- C · Ruled rows ---------- */
+.C .rows{margin-top:52px;border-top:1px solid var(--ink)}
+.C details{border-bottom:1px solid var(--rule)}
+.C summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;padding:26px 0;min-height:48px}
+.C summary::-webkit-details-marker{display:none}
+@media(min-width:900px){.C summary{grid-template-columns:340px 1fr auto;padding:30px 0}}
+.C summary h3{font-size:clamp(30px,3.4vw,46px)}
+.C summary .for{grid-column:1/2;font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+@media(min-width:900px){.C summary .for{grid-column:auto;font-size:17px}}
+.C summary .ring{grid-row:1/3;grid-column:2}
+@media(min-width:900px){.C summary .ring{grid-row:auto;grid-column:auto}}
+.C summary .ring svg{transition:transform .5s var(--ease)}
+.C details[open] summary .ring{background:var(--ink);color:var(--bg)}
+.C details[open] summary .ring svg{transform:rotate(90deg)}
+.C summary:hover .ring{background:var(--ink);color:var(--bg)}
+.C .body{display:grid;gap:28px;padding:0 0 40px}
+@media(min-width:900px){.C .body{grid-template-columns:340px 1fr 1fr;gap:0 20px}.C .body>:first-child{grid-column:2}}
+.C .body .media{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden}
+.C .body .media img{width:100%;height:100%;object-fit:cover}
+.C .body .go{margin-top:24px}
+.C .reveal{animation:rise .6s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.C .small{margin-top:44px;display:grid;gap:0}
+.C .small a{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit}
+@media(min-width:900px){.C .small a{grid-template-columns:340px 1fr auto}}
+.C .small b{font-family:'Newsreader',serif;font-weight:350;font-size:24px;letter-spacing:-.01em}
+.C .small span.d{color:var(--muted);font-size:15px;line-height:1.45;grid-column:1}
+@media(min-width:900px){.C .small span.d{grid-column:auto;font-size:16px}}
+.C .small .ring{width:40px;height:40px;grid-row:1/3;grid-column:2}
+@media(min-width:900px){.C .small .ring{grid-row:auto;grid-column:auto}}
+.C .small a:hover .ring{transform:rotate(-45deg);background:var(--ink);color:var(--bg)}
+.C .facts{margin-top:40px}
+
+/* ---------- order stub (mock only) ---------- */
+#order{background:var(--surface);border-top:1px solid var(--rule);padding:72px 0 96px}
+#order h2{font-size:clamp(30px,4vw,44px)}
+#picked{margin:16px 0 0;font-size:17px;color:var(--muted)}
+#picked b{color:var(--ink);font-weight:500}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<!-- ======================= A ======================= -->
+<div class="label"><b>A · Which film fits your listing?</b> The agent taps their listing's situation and only the matching film shows, with its picture and what's in it. One decision, one film on screen, ideal on a phone.</div>
+<section class="idea A"><div class="wrap">
+  <h2>Three films. <em>Pick by your listing.</em></h2>
+  <p class="lead">Tell us what the listing needs and we'll show you the film that fits.</p>
+
+  <p class="ask" id="a-ask">This listing is…</p>
+  <div class="opts" role="group" aria-labelledby="a-ask">
+    <button class="opt" data-k="listing-film" aria-pressed="false"><span class="dot"></span><span><span class="t">Any listing</span><span class="s">Good photos, rooms already furnished</span></span></button>
+    <button class="opt" data-k="staged-film" aria-pressed="true"><span class="dot"></span><span><span class="t">Empty or dated rooms</span><span class="s">Buyers need help seeing it lived in</span></span></button>
+    <button class="opt" data-k="campaign-pack" aria-pressed="false"><span class="dot"></span><span><span class="t">One to promote hard</span><span class="s">You want content for the whole sale</span></span></button>
+  </div>
+
+  <div class="result swap" id="a-res" aria-live="polite">
+    <div class="media" id="a-media"></div>
+    <div>
+      <p class="fits" id="a-fits"></p>
+      <h3 id="a-name"></h3>
+      <div id="a-rec"></div>
+      <ul class="pts" id="a-list"></ul>
+      <a class="go" id="a-go" href="#order?tier=staged-film" data-tier="staged-film"><span id="a-cta"></span> <span class="ring"><svg><use href="#arr"/></svg></span></a>
+    </div>
+  </div>
+
+  <div class="others">
+    <div><h4>More rooms to stage?</h4><p>Staged Film covers up to 4 rooms. Add extra staged rooms when you order, each one labelled "Virtually staged". <a href="#order?tier=staged-film&amp;extra=rooms" data-tier="staged-film">Add rooms to my order</a></p></div>
+    <div><h4>Ordering for the office?</h4><p>An office pack is 10 Listing Films, paid up front. Any agent in the office can use them, for 6 months. <a href="#order?tier=office-pack" data-tier="office-pack">Ask about an office pack</a></p></div>
+  </div>
+</div></section>
+
+<!-- ======================= B ======================= -->
+<div class="label"><b>B · Each one adds to the last.</b> Three steps that build: Staged = Listing + rooms, Campaign = Staged + reels and ad cuts. Agents see only what's new at each step, so there's no long list to compare.</div>
+<section class="idea B"><div class="wrap">
+  <h2>Start with the film. <em>Add what the listing needs.</em></h2>
+
+  <div class="steps">
+    <article class="step">
+      <div class="name">
+        <div class="rung" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        <h3>Listing Film</h3>
+        <p class="for">For any listing</p>
+      </div>
+      <div>
+        <ul class="pts">
+          <li>A 60 to 90 second landscape film</li>
+          <li>A vertical reel for Instagram and TikTok</li>
+          <li>Your branding and captions</li>
+          <li>Music, picked for the home</li>
+          <li>One revision round</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="thumb"><img src="../media/72-waiheke-road-poster.jpg" alt="Still from a listing film of 72 Waiheke Road"><span class="pill">▶ Watch</span></div>
+        <a class="go" href="#order?tier=listing-film" data-tier="listing-film">Choose Listing Film <span class="ring"><svg><use href="#arr"/></svg></span></a>
+      </div>
+    </article>
+
+    <article class="step is-rec">
+      <div class="name">
+        <div class="rung" aria-hidden="true"><i class="on"></i><i class="on2"></i><i></i></div>
+        <h3>Staged Film</h3>
+        <p class="for">For empty or dated rooms</p>
+        <p class="rec" style="margin-top:14px">Recommended</p>
+      </div>
+      <div>
+        <p class="base">Everything in <b>Listing Film</b></p>
+        <p class="plus">plus</p>
+        <ul class="pts">
+          <li>Up to 4 empty rooms shown furnished</li>
+          <li>Each staged room labelled "Virtually staged" for as long as it's on screen</li>
+          <li>Nothing else in the home is changed</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="thumb"><img src="../media/after-staging.jpg" alt="A living room shown furnished"><span class="vs">Virtually staged</span></div>
+        <a class="go" href="#order?tier=staged-film" data-tier="staged-film">Choose Staged Film <span class="ring"><svg><use href="#arr"/></svg></span></a>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="name">
+        <div class="rung" aria-hidden="true"><i class="on"></i><i class="on2"></i><i class="on3"></i></div>
+        <h3>Campaign Pack</h3>
+        <p class="for">For a listing you want to promote hard</p>
+      </div>
+      <div>
+        <p class="base">Everything in <b>Staged Film</b></p>
+        <p class="plus">plus</p>
+        <ul class="pts">
+          <li>4 reels across the sale: Just Listed, Open Home, Price Update, Sold</li>
+          <li>3 short ad cuts</li>
+          <li>Same day delivery</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="thumb"><img src="../media/22-wharf-road-still-2.jpg" alt="Still from the 22 Wharf Road film"><span class="pill">▶ Watch reel</span></div>
+        <a class="go" href="#order?tier=campaign-pack" data-tier="campaign-pack">Choose Campaign Pack <span class="ring"><svg><use href="#arr"/></svg></span></a>
+      </div>
+    </article>
+  </div>
+
+  <div class="office">
+    <div><h3>And for <em>the office</em></h3></div>
+    <div><p><b style="color:var(--ink);font-weight:500">Extra staged rooms.</b> Got more than 4 empty rooms? Add as many as the listing needs to a Staged Film or Campaign Pack.</p>
+      <a class="go" href="#order?tier=staged-film&amp;extra=rooms" data-tier="staged-film">Add rooms <span class="ring"><svg><use href="#arr"/></svg></span></a></div>
+    <div><p><b style="color:var(--ink);font-weight:500">Office pack.</b> 10 Listing Films, paid up front. Any agent in the office can use them, for 6 months.</p>
+      <a class="go" href="#order?tier=office-pack" data-tier="office-pack">Ask about a pack <span class="ring"><svg><use href="#arr"/></svg></span></a></div>
+  </div>
+</div></section>
+
+<!-- ======================= C ======================= -->
+<div class="label"><b>C · Ruled rows.</b> The same ruled rows and round arrows as Home's doors. Each row says who it's for; tap to open what's included and a picture. Quietest of the three and the shortest on a phone until opened.</div>
+<section class="idea C"><div class="wrap">
+  <h2>The films, <em>by listing.</em></h2>
+  <p class="lead">Every film is made from your listing photos and live in 48 hours. Open one to see what's in it.</p>
+
+  <div class="rows">
+    <details>
+      <summary><h3>Listing Film</h3><span class="for">For any listing</span><span class="ring" aria-hidden="true"><svg><use href="#arr"/></svg></span></summary>
+      <div class="body reveal">
+        <ul class="pts">
+          <li>A 60 to 90 second landscape film</li>
+          <li>A vertical reel for Instagram and TikTok</li>
+          <li>Your branding and captions</li>
+          <li>Music, picked for the home</li>
+          <li>One revision round</li>
+        </ul>
+        <div><div class="media"><img src="../media/40-tralee-terrace-poster.jpg" alt="Still from the 40 Tralee Terrace film"><span class="pill">▶ Watch</span></div>
+          <a class="go" href="#order?tier=listing-film" data-tier="listing-film">Send a listing for this <span class="ring"><svg><use href="#arr"/></svg></span></a></div>
+      </div>
+    </details>
+
+    <details open>
+      <summary><h3>Staged Film</h3><span class="for">For empty or dated rooms <span class="rec">Recommended</span></span><span class="ring" aria-hidden="true"><svg><use href="#arr"/></svg></span></summary>
+      <div class="body reveal">
+        <ul class="pts">
+          <li class="inh">Everything in Listing Film</li>
+          <li>Up to 4 empty rooms shown furnished</li>
+          <li>Each staged room labelled "Virtually staged" while it's on screen</li>
+          <li>Extra staged rooms if the listing needs more</li>
+        </ul>
+        <div><div class="media"><img src="../media/after-staging.jpg" alt="A living room shown furnished"><span class="vs">Virtually staged</span></div>
+          <a class="go" href="#order?tier=staged-film" data-tier="staged-film">Send a listing for this <span class="ring"><svg><use href="#arr"/></svg></span></a></div>
+      </div>
+    </details>
+
+    <details>
+      <summary><h3>Campaign Pack</h3><span class="for">For a listing you want to promote hard</span><span class="ring" aria-hidden="true"><svg><use href="#arr"/></svg></span></summary>
+      <div class="body reveal">
+        <ul class="pts">
+          <li class="inh">Everything in Staged Film</li>
+          <li>4 reels across the sale: Just Listed, Open Home, Price Update, Sold</li>
+          <li>3 short ad cuts</li>
+          <li>Same day delivery</li>
+        </ul>
+        <div><div class="media"><img src="../media/bayleys-new-plymouth-poster.jpg" alt="Still from the New Plymouth film"><span class="pill">▶ Watch</span></div>
+          <a class="go" href="#order?tier=campaign-pack" data-tier="campaign-pack">Send a listing for this <span class="ring"><svg><use href="#arr"/></svg></span></a></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="small">
+    <a href="#order?tier=staged-film&amp;extra=rooms" data-tier="staged-film"><b>Extra staged rooms</b><span class="d">More than 4 empty rooms? Add them to a Staged Film or Campaign Pack.</span><span class="ring" aria-hidden="true"><svg><use href="#arr"/></svg></span></a>
+    <a href="#order?tier=office-pack" data-tier="office-pack"><b>Office pack</b><span class="d">10 Listing Films, paid up front. Any agent in the office, for 6 months.</span><span class="ring" aria-hidden="true"><svg><use href="#arr"/></svg></span></a>
+  </div>
+
+  <ul class="facts"><li>Live in 48 hours</li><li>Pay on delivery</li><li>No contract, no minimum</li><li>A person checks every film</li></ul>
+</div></section>
+
+<!-- Mock-only stand-in for the order form, to show the tier is remembered -->
+<section id="order"><div class="wrap">
+  <h2>Send your <em>listing.</em></h2>
+  <p id="picked">(Mock: the order form sits here. Tap any film above and it shows here.)</p>
+</div></section>
+
+<script>
+const names={'listing-film':'Listing Film','staged-film':'Staged Film','campaign-pack':'Campaign Pack','office-pack':'Office pack'};
+function showPicked(){
+  const m=location.hash.match(/tier=([a-z-]+)/);if(!m)return;
+  const extra=/extra=rooms/.test(location.hash)?', with extra staged rooms':'';
+  document.getElementById('picked').innerHTML='Film: <b>'+(names[m[1]]||m[1])+'</b>'+extra+'. <span style="font-size:14px">(The form keeps this choice.)</span>';
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#order"]');if(!a)return;
+  e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));showPicked();
+  document.getElementById('order').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+});
+showPicked();
+
+/* A · chooser */
+const films={
+ 'listing-film':{fits:'For any listing',name:'Listing <em>Film</em>',rec:false,cta:'Choose Listing Film',
+   media:'<video src="../media/72-waiheke-road.mp4" poster="../media/72-waiheke-road-poster.jpg" muted loop playsinline autoplay></video><span class="pill">▶ Watch</span>',
+   list:['A 60 to 90 second landscape film','A vertical reel for Instagram and TikTok','Your branding and captions','Music, picked for the home','One revision round']},
+ 'staged-film':{fits:'For empty or dated rooms',name:'Staged <em>Film</em>',rec:true,cta:'Choose Staged Film',
+   media:'<img src="../media/after-staging.jpg" alt="A living room shown furnished"><span class="vs">Virtually staged</span>',
+   list:['<span>Everything in Listing Film</span>','Up to 4 empty rooms shown furnished','Each staged room labelled "Virtually staged" while it\'s on screen','Nothing else in the home is changed']},
+ 'campaign-pack':{fits:'For a listing you want to promote hard',name:'Campaign <em>Pack</em>',rec:false,cta:'Choose Campaign Pack',
+   media:'<video src="../media/bayleys-new-plymouth.mp4" poster="../media/bayleys-new-plymouth-poster.jpg" muted loop playsinline autoplay></video><span class="pill">▶ Watch</span>',
+   list:['<span>Everything in Staged Film</span>','4 reels across the sale: Just Listed, Open Home, Price Update, Sold','3 short ad cuts','Same day delivery']}
+};
+const res=document.getElementById('a-res');
+function pick(k,instant){
+  const f=films[k];
+  document.querySelectorAll('.A .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  const fill=()=>{
+    document.getElementById('a-media').innerHTML=f.media;
+    document.getElementById('a-fits').textContent=f.fits;
+    document.getElementById('a-name').innerHTML=f.name;
+    document.getElementById('a-rec').innerHTML=f.rec?'<p class="rec">Recommended</p>':'';
+    document.getElementById('a-list').innerHTML=f.list.map((x,i)=>'<li'+(i===0&&x.startsWith('<span>')?' class="inh"':'')+'>'+x.replace(/<\/?span>/g,'')+'</li>').join('');
+    const go=document.getElementById('a-go');go.href='#order?tier='+k;go.dataset.tier=k;
+    document.getElementById('a-cta').textContent=f.cta;
+    res.classList.remove('out');
+  };
+  if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){fill();return}
+  res.classList.add('out');setTimeout(fill,220);
+}
+document.querySelectorAll('.A .opt').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.k)));
+pick('staged-film',true);
+</script>
+
+<script>
+// Safety net: never leave revealed content invisible (for example in a background tab).
+setTimeout(function(){ document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in') }) }, 1200);
+</script>
+</body></html>

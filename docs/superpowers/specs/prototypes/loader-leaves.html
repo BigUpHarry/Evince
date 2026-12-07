@@ -1,0 +1,145 @@
+<h2>Loading screen + leaf transition</h2>
+<p class="subtitle">2s loader (logo draws in, then the wordmark) &rarr; a gust of leaves in the Evince palette blows from top-right to bottom-left and sweeps the loader away to reveal the hero. Replay as often as you like.</p>
+
+<style>
+  .ld-outer{position:relative;width:100%;max-width:900px;margin:8px auto 0;border-radius:18px;overflow:hidden;border:1px solid #e0d9cc}
+  .ld-fit{position:relative;width:900px;height:520px;transform-origin:top left;font-family:'DM Sans',system-ui,sans-serif}
+  /* mock new hero underneath */
+  .hero{position:absolute;inset:0;overflow:hidden;background:#f6f1e8}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+  .hero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,241,232,.92),rgba(246,241,232,.72) 45%,#f6f1e8)}
+  .nav{position:absolute;left:24px;right:24px;top:16px;height:50px;border-radius:16px;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);display:flex;align-items:center;padding:0 18px;gap:22px;font-size:12px;color:#6b6b6b;box-shadow:0 8px 24px -16px rgba(0,0,0,.3)}
+  .nav .brand{display:flex;align-items:center;gap:8px;font-family:'DM Serif Display',Georgia,serif;font-size:19px;color:#1a1a1a;margin-right:auto}
+  .nav .q{background:#1a1a1a;color:#fff;font-weight:700;padding:8px 14px;border-radius:11px}
+  .copy{position:absolute;left:0;right:0;top:150px;text-align:center}
+  .copy .eb{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#39998e;font-weight:700}
+  .copy h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:52px;line-height:1.05;margin:14px auto 0;max-width:640px;color:#1a1a1a}
+  .copy p{font-size:16px;color:#6b6b6b;max-width:500px;margin:16px auto 0;line-height:1.5}
+  .copy .cta{display:inline-block;margin-top:26px;background:#1a1a1a;color:#fff;font-weight:800;font-size:16px;padding:15px 30px;border-radius:16px;box-shadow:0 14px 30px -12px rgba(26,26,26,.5)}
+  .cue{position:absolute;left:50%;bottom:22px;width:22px;height:34px;margin-left:-11px;border:2px solid #b9b1a3;border-radius:12px}
+  .cue:after{content:'';position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#39998e;animation:cue 1.6s ease-in-out infinite}
+  @keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(11px);opacity:0}100%{opacity:0}}
+  .rise{opacity:0;transform:translateY(22px)}
+  .go .rise{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+  /* loader */
+  .loader{position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 45%,#fffaf0,#f6f1e8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+  .lg{display:flex;align-items:center;gap:14px}
+  .lg svg .draw{stroke-dasharray:240;stroke-dashoffset:240}
+  .word{font-family:'DM Serif Display',Georgia,serif;font-size:46px;color:#1a1a1a;display:flex;overflow:hidden}
+  .word span{display:inline-block;transform:translateY(110%)}
+  .bar{width:140px;height:2px;border-radius:2px;background:#e0d9cc;overflow:hidden}
+  .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#39998e,#ffdc7c);transform-origin:left;transform:scaleX(0)}
+  .tag{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#6b6b6b;opacity:0}
+  canvas.leaves{position:absolute;inset:0;pointer-events:none}
+  .ld-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+  .ld-controls button{font:600 13px 'DM Sans',sans-serif;padding:9px 16px;border-radius:12px;border:1px solid #e0d9cc;background:#fff;color:#1a1a1a;cursor:pointer}
+  .ld-controls button.on{background:#39998e;color:#fff;border-color:#39998e}
+  .ld-controls .go-btn{background:#ffdc7c;border-color:#ffdc7c}
+</style>
+
+<div class="ld-outer" id="ldOuter"><div class="ld-fit" id="ldFit">
+  <div class="hero" id="hero">
+    <img src="/files/hero-property.jpg" alt=""><div class="scrim"></div>
+    <div class="nav rise"><span class="brand"><svg width="22" height="22" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#39998e" stroke-width="3"/><path d="M26 13H15v14h11M15 20h9" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/></svg>Evince</span><span>How It Works</span><span>What You Get</span><span>Recent Work</span><span>About Us</span><span class="q">Get a Quote</span></div>
+    <div class="copy">
+      <div class="eb rise" style="transition-delay:.05s">Cinematic Property Videos</div>
+      <h1 class="rise" style="transition-delay:.15s">First impressions become emotional connections</h1>
+      <p class="rise" style="transition-delay:.28s">Cinematic property videos crafted from your listing photos. Let buyers feel the space before they step inside.</p>
+      <span class="cta rise" style="transition-delay:.4s">Get a Quote</span>
+    </div>
+    <div class="cue rise" style="transition-delay:.7s"></div>
+  </div>
+  <div class="loader" id="loader">
+    <div class="lg">
+      <svg width="58" height="58" viewBox="0 0 40 40"><circle class="draw" id="c1" cx="20" cy="20" r="17" fill="none" stroke="#39998e" stroke-width="2.4" stroke-linecap="round" transform="rotate(-90 20 20)"/><path class="draw" id="c2" d="M26 13H15v14h11M15 20h9" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="word" id="word"></div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="tag" id="tag">logo placeholder &middot; your mark goes here</div>
+  </div>
+  <canvas class="leaves" id="cv" width="1800" height="1040"></canvas>
+</div></div>
+<div class="ld-controls">
+  <button class="go-btn" onclick="ldPlay()">&#9654; Replay</button>
+  <button id="bSlow" onclick="ldSlow()">Slow-mo 0.35&times;: off</button>
+  <button id="bDense" onclick="ldDense()">Leaves: 70</button>
+  <button id="bMode" class="on" onclick="ldMode()">Reveal: leaves sweep the loader away</button>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var W=900,H=520,cv=$('cv'),ctx=cv.getContext('2d');ctx.scale(2,2);
+  var slow=1,count=70,sweep=true,raf=null,leaves=[],T0=0;
+  'Evince'.split('').forEach(function(ch){var s=document.createElement('span');s.textContent=ch;$('word').appendChild(s)});
+  var COLS=[['#39998e','#2d7a71'],['#2d7a71','#1f5f58'],['#7fbfb5','#5fa79c'],['#ffdc7c','#e8b94f'],['#e8b04a','#c98f2c'],['#a8d5cd','#86bdb3']];
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function spawn(){
+    leaves=[];
+    for(var i=0;i<count;i++){
+      // start beyond the top-right corner, spread along the top and right edges
+      var along=Math.random(), onTop=Math.random()<.55;
+      var x=onTop?rnd(W*.25,W+120):W+rnd(30,220), y=onTop?-rnd(30,220):rnd(-120,H*.75);
+      var dist=(W-x)+(y); // how far from the top-right corner: nearer ones launch first
+      leaves.push({x:x,y:y,vx:rnd(-500,-300),vy:rnd(100,250),rot:rnd(0,6.28),av:rnd(-7,7),flip:rnd(0,6.28),fs:rnd(6,14),
+        s:rnd(9,20),c:COLS[(Math.random()*COLS.length)|0],delay:Math.max(0,dist/1400)+rnd(0,.25),seed:rnd(0,100),flAmp:rnd(40,140),curl:rnd(-.35,.35)});
+    }
+  }
+  function leafPath(s,curl){ // pointed-oval leaf with a slight curl
+    ctx.beginPath();ctx.moveTo(-s,0);
+    ctx.bezierCurveTo(-s*.5,-s*(.55+curl*.2),s*.45,-s*.6,s,0);
+    ctx.bezierCurveTo(s*.45,s*.6,-s*.5,s*(.55-curl*.2),-s,0);ctx.closePath();
+  }
+  function drawLeaf(l){
+    var f=Math.cos(l.flip);
+    ctx.save();ctx.translate(l.x,l.y);ctx.rotate(l.rot);ctx.scale(1,Math.max(.08,Math.abs(f)));
+    leafPath(l.s,l.curl);ctx.fillStyle=f>0?l.c[0]:l.c[1];ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,'+(f>0?.35:.15)+')';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(-l.s*.85,0);ctx.lineTo(l.s*.9,0);ctx.stroke(); // midrib
+    ctx.beginPath();ctx.moveTo(-l.s,0);ctx.lineTo(-l.s*1.35,l.s*.12);ctx.strokeStyle=l.c[1];ctx.lineWidth=1.2;ctx.stroke(); // stem
+    ctx.restore();
+  }
+  var last=0;
+  function frame(now){
+    var t=(now-T0)/1000*slow, dt=Math.min(.033,(now-last)/1000)*slow;last=now;
+    // loader choreography (0-2s)
+    var dr=Math.min(1,t/1.0);$('c1').style.strokeDashoffset=240*(1-ease(dr));$('c2').style.strokeDashoffset=240*(1-ease(Math.min(1,Math.max(0,(t-.25)/.8))));
+    [].forEach.call($('word').children,function(s,i){var k=Math.min(1,Math.max(0,(t-.55-i*.07)/.5));s.style.transform='translateY('+(110*(1-ease(k)))+'%)'});
+    $('bar').style.transform='scaleX('+Math.min(1,t/2)+')';
+    $('tag').style.opacity=Math.min(1,Math.max(0,(t-1)/.4))*.8;
+    // transition (2s+)
+    var tl=t-2.0;
+    ctx.clearRect(0,0,W,H);
+    if(tl>0){
+      var gust=1+.35*Math.sin(tl*3.1)+.2*Math.sin(tl*7.3);
+      var windX=-1150*gust, windY=560*gust;
+      leaves.forEach(function(l){
+        if(tl<l.delay)return;
+        // velocity eases toward the wind (drag) + gravity + flutter across the direction of travel
+        var k=2.6*dt;l.vx+=(windX-l.vx)*k;l.vy+=(windY-l.vy)*k+260*dt;
+        var fl=Math.sin(tl*9+l.seed)*l.flAmp;
+        l.x+=(l.vx+fl*.55)*dt;l.y+=(l.vy+fl)*dt;
+        l.rot+=(l.av+Math.sin(tl*5+l.seed)*3)*dt;l.flip+=l.fs*dt;
+        drawLeaf(l);
+      });
+      // reveal
+      var w=Math.min(1,Math.max(0,(tl-.18)/1.05)), L=$('loader');
+      if(sweep){var f=-15+ease(w)*135;L.style.webkitMaskImage=L.style.maskImage='linear-gradient(to bottom left,transparent '+f+'%,#000 '+(f+14)+'%)';L.style.opacity=1}
+      else{L.style.maskImage=L.style.webkitMaskImage='none';L.style.opacity=1-ease(Math.min(1,Math.max(0,(tl-.35)/.7)))}
+      if(w>.45)$('hero').classList.add('go');
+    }
+    if(t<5.5)raf=requestAnimationFrame(frame);
+  }
+  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  window.ldPlay=function(){
+    cancelAnimationFrame(raf);spawn();$('hero').classList.remove('go');
+    var L=$('loader');L.style.maskImage=L.style.webkitMaskImage='none';L.style.opacity=1;
+    T0=last=performance.now();raf=requestAnimationFrame(frame);
+  };
+  window.ldSlow=function(){slow=slow===1?.35:1;$('bSlow').classList.toggle('on',slow!==1);$('bSlow').innerHTML='Slow-mo 0.35&times;: '+(slow!==1?'on':'off');ldPlay()};
+  window.ldDense=function(){count=count===70?40:count===40?120:70;$('bDense').textContent='Leaves: '+count;ldPlay()};
+  window.ldMode=function(){sweep=!sweep;$('bMode').classList.toggle('on',sweep);$('bMode').textContent=sweep?'Reveal: leaves sweep the loader away':'Reveal: loader fades behind the leaves';ldPlay()};
+  function fit(){var o=$('ldOuter'),f=$('ldFit');var k=Math.min(1,o.clientWidth/900);f.style.transform='scale('+k+')';o.style.height=(520*k)+'px'}
+  window.addEventListener('resize',fit);fit();
+  setTimeout(ldPlay,300);
+})();
+</script>

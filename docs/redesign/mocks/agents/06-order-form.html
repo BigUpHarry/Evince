@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents · Order form ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f6f1e8; --surface: #fffdf9; --ink: #1a1a1a; --muted: #5c5850;
+    --teal: #39998e; --teal-deep: #2d7a71; --teal-deeper: #1f5f58; --sage: #7fbfb5; --butter: #ffdc7c;
+    --rule: rgba(26,26,26,.15); --error: #a8341f;
+    --ease: cubic-bezier(.22,1,.36,1);
+    --serif: "Newsreader", Georgia, serif; --sans: "Hanken Grotesk", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.55; overflow-x: hidden; }
+  img, video { display: block; max-width: 100%; }
+  button, input, select { font: inherit; color: inherit; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--teal-deeper); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+
+  /* Mock-only controls */
+  .mockbar { background: #fff; border-bottom: 1px solid var(--rule); font-size: .9rem; }
+  .mockbar .wrap { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding-top: 12px; padding-bottom: 12px; }
+  .mockbar strong { font-weight: 600; }
+  .mockbar select, .mockbar button { border: 1px solid var(--rule); background: var(--cream); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+  .mockbar label { display: inline-flex; gap: 8px; align-items: center; }
+
+  .idea-bar { background: #141414; color: var(--cream); font-size: .92rem; }
+  .idea-bar .wrap { padding-top: 12px; padding-bottom: 12px; }
+  .idea-bar b { font-weight: 600; }
+  .idea-bar span { color: rgba(246,241,232,.68); }
+
+  h2 { font-family: var(--serif); font-weight: 350; letter-spacing: -0.02em; font-optical-sizing: auto; line-height: 1.02; margin: 0; font-size: clamp(2.5rem, 6.4vw, 5.25rem); }
+  h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--teal-deeper); }
+  .lede { color: var(--muted); font-size: 1.075rem; max-width: 34rem; margin: 18px 0 0; }
+
+  /* Shared form parts */
+  .field { margin: 0; }
+  .field label, .q-label { display: block; font-weight: 600; font-size: 1rem; margin-bottom: 8px; }
+  .hint { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+  .err { color: var(--error); font-size: .92rem; font-weight: 500; margin: 8px 0 0; display: flex; gap: 8px; align-items: flex-start; }
+  .err[hidden] { display: none; }
+  .err::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: .55em; border-radius: 50%; background: var(--error); }
+  input[type=text], input[type=email], input[type=tel], input[type=url] {
+    width: 100%; font-size: 1.125rem; min-height: 56px; padding: 14px 16px; border-radius: 12px;
+    border: 1.5px solid rgba(26,26,26,.28); background: var(--surface); transition: border-color .3s var(--ease), box-shadow .3s var(--ease);
+    -webkit-appearance: none; appearance: none;
+  }
+  input::placeholder { color: #8f8a80; }
+  input:hover { border-color: rgba(26,26,26,.5); }
+  input:focus-visible { outline: none; border-color: var(--teal-deep); box-shadow: 0 0 0 4px rgba(57,153,142,.28); border-radius: 12px; }
+  input[aria-invalid=true] { border-color: var(--error); }
+  input[aria-invalid=true]:focus-visible { box-shadow: 0 0 0 4px rgba(168,52,31,.2); }
+
+  .ring { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; transition: transform .5s var(--ease), background .5s var(--ease), color .5s var(--ease); }
+  .ring svg { width: 18px; height: 18px; }
+  .send { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; border: 0; cursor: pointer;
+    background: var(--teal-deeper); color: var(--cream); font-size: 1.15rem; font-weight: 600; padding: 10px 10px 10px 24px; border-radius: 14px; min-height: 68px; text-align: left; transition: background .3s var(--ease); }
+  .send:hover { background: #174a45; }
+  .send:hover .ring, .send:focus-visible .ring { transform: rotate(-45deg); background: var(--cream); color: var(--teal-deeper); }
+  .send:focus-visible { outline: 3px solid var(--butter); outline-offset: 3px; }
+
+  .reply { margin: 14px 0 0; font-weight: 500; }
+  .contact { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--muted); font-size: .95rem; }
+  .contact a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--teal); padding: 2px 0; }
+  .contact a:hover { border-bottom-width: 2px; }
+  .fine { color: var(--muted); font-size: .82rem; margin: 18px 0 0; }
+  .fine a { text-underline-offset: 2px; }
+  .linkbtn { background: none; border: 0; padding: 4px 2px; cursor: pointer; font-weight: 600; color: var(--teal-deeper); text-decoration: underline; text-decoration-color: var(--teal); text-underline-offset: 3px; }
+  .linkbtn:hover { text-decoration-thickness: 2px; }
+  .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); vertical-align: middle; }
+  .staged-tag { display: inline-block; font-size: .78rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--butter); color: var(--ink); margin-left: 6px; vertical-align: 2px; }
+
+  /* Tier radios (A and C) */
+  .tier-pick { border: 0; padding: 0; margin: 14px 0 0; }
+  .tier-pick legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+  .tier-opt { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: start; padding: 14px 4px; border-top: 1px solid var(--rule); cursor: pointer; }
+  .tier-opt:last-of-type { border-bottom: 1px solid var(--rule); }
+  .tier-opt input { width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--teal-deeper); grid-row: span 2; }
+  .tier-opt b { font-weight: 600; }
+  .tier-opt small { color: var(--muted); font-size: .9rem; grid-column: 2; }
+
+  /* Success */
+  .success[hidden] { display: none; }
+  .success h3 { font-family: var(--serif); font-weight: 350; letter-spacing: -0.02em; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; margin: 0; }
+  .success h3:focus { outline: none; }
+  .success p { margin: 14px 0 0; max-width: 32rem; }
+  .success ul { list-style: none; padding: 0; margin: 22px 0 0; border-top: 1px solid var(--rule); max-width: 32rem; }
+  .success li { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--muted); }
+  .success li .dot { flex: none; transform: translateY(-2px); }
+  .success .again { margin-top: 18px; }
+  .fade-in { animation: fadeUp .6s var(--ease) both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* ===== A · Ruled sheet ===== */
+  .a { padding: 96px 0 112px; }
+  .a-grid { display: grid; gap: 48px; margin-top: 40px; }
+  .a-tier { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .a-tier .t-name { font-family: var(--serif); font-size: 1.6rem; font-weight: 350; letter-spacing: -0.01em; }
+  .a-tier .t-label { color: var(--muted); font-size: .95rem; display: block; }
+  .a form .field { padding: 22px 0 0; }
+  .a form .send { margin-top: 30px; }
+  .a-next h3 { font-family: var(--serif); font-weight: 350; font-size: 1.8rem; letter-spacing: -0.02em; margin: 0 0 14px; }
+  .a-next ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .a-next li { display: grid; grid-template-columns: 40px 1fr; gap: 4px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .a-next .n { font-family: var(--serif); font-size: 1.4rem; color: var(--teal-deep); line-height: 1.2; }
+  .a-next b { font-weight: 600; display: block; }
+  .a-next span { color: var(--muted); font-size: .95rem; }
+  @media (min-width: 900px) {
+    .a-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 88px; align-items: start; }
+    .a-next { position: sticky; top: 32px; padding-top: 8px; }
+  }
+
+  /* ===== B · Film split ===== */
+  .b { position: relative; overflow: hidden; padding: 112px 0 64px; min-height: 92svh; display: flex; align-items: flex-end; }
+  .b video, .b .b-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .b .b-fade { position: absolute; inset: 0; background: linear-gradient(to bottom, var(--cream) 0%, rgba(246,241,232,.78) 45%, rgba(246,241,232,.93) 100%); }
+  .b .wrap { position: relative; z-index: 1; width: 100%; display: grid; gap: 40px; align-items: end; }
+  .b-panel { background: var(--surface); border-radius: 22px; padding: 28px 22px 24px; box-shadow: 0 1px 0 var(--rule), 0 24px 60px -30px rgba(26,26,26,.35); }
+  .b-panel .field + .field { margin-top: 18px; }
+  .b-panel .send { margin-top: 24px; }
+  .b-film { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 0 0 18px; margin: 0 0 20px; border-bottom: 1px solid var(--rule); }
+  .b-film label { font-weight: 600; margin: 0; }
+  .b-select { position: relative; }
+  .b-select select { -webkit-appearance: none; appearance: none; border: 1.5px solid rgba(26,26,26,.28); background: var(--cream); border-radius: 999px; padding: 8px 40px 8px 16px; font-weight: 600; min-height: 44px; cursor: pointer; }
+  .b-select select:focus-visible { outline: 2px solid var(--teal-deeper); outline-offset: 2px; }
+  .b-select::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+  .b-film .hint { flex-basis: 100%; margin: 0; }
+  .b-watch { position: absolute; z-index: 1; top: 24px; right: 24px; background: rgba(20,20,20,.78); color: var(--cream); border-radius: 999px; padding: 6px 12px; font-size: .82rem; font-weight: 500; }
+  .b .success { padding: 8px 0; }
+  @media (min-width: 900px) {
+    .b .wrap { grid-template-columns: 1.05fr 1fr; gap: 72px; }
+    .b-panel { padding: 36px 36px 30px; }
+  }
+
+  /* ===== C · One question at a time ===== */
+  .c { padding: 96px 0 112px; }
+  .c-inner { max-width: 640px; }
+  .c-tier { margin: 22px 0 0; font-size: 1.05rem; }
+  .c-tier b { font-weight: 600; }
+  .c-card { margin-top: 36px; }
+  .c-progress { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: .92rem; margin-bottom: 18px; }
+  .c-progress .bars { display: flex; gap: 6px; }
+  .c-progress .bars i { display: block; width: 28px; height: 4px; border-radius: 4px; background: var(--rule); transition: background .4s var(--ease); }
+  .c-progress .bars i.on { background: var(--teal); }
+  .q[hidden] { display: none; }
+  .q-label { font-family: var(--serif); font-weight: 350; font-size: clamp(1.9rem, 5vw, 2.8rem); letter-spacing: -0.02em; line-height: 1.08; margin-bottom: 18px; }
+  .q-label em { font-style: italic; font-weight: 300; color: var(--teal-deeper); }
+  .seg { display: inline-flex; border: 1.5px solid rgba(26,26,26,.28); border-radius: 12px; padding: 3px; margin: 0 0 14px; background: var(--surface); }
+  .seg label { position: relative; margin: 0; font-weight: 600; font-family: var(--sans); font-size: .95rem; }
+  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .seg span { display: block; padding: 9px 18px; border-radius: 9px; transition: background .3s var(--ease), color .3s var(--ease); }
+  .seg input:checked + span { background: var(--ink); color: var(--cream); }
+  .seg input:focus-visible + span { outline: 2px solid var(--teal-deeper); outline-offset: 2px; }
+  .c-row { display: flex; gap: 10px; }
+  .c-row input { flex: 1; min-width: 0; }
+  .paste { flex: none; border: 1.5px solid rgba(26,26,26,.28); background: var(--surface); border-radius: 12px; padding: 0 16px; font-weight: 600; cursor: pointer; min-height: 56px; }
+  .paste:hover { border-color: var(--ink); }
+  .c-actions { display: flex; align-items: center; gap: 18px; margin-top: 24px; }
+  .c-actions .send { flex: 1; }
+  .back { background: none; border: 0; padding: 12px 4px; cursor: pointer; color: var(--muted); font-weight: 600; }
+  .back:hover { color: var(--ink); }
+  .back[hidden] { display: none; }
+  .answers { list-style: none; padding: 0; margin: 28px 0 0; border-top: 1px solid var(--rule); }
+  .answers:empty { display: none; }
+  .answers li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); align-items: center; }
+  .answers small { color: var(--muted); display: block; font-size: .85rem; }
+  .answers span { overflow-wrap: anywhere; }
+  .c-tierbox[hidden] { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mockbar" role="region" aria-label="Mock controls">
+  <div class="wrap">
+    <strong>Mock controls</strong>
+    <label>Tier from page link (?tier=)
+      <select id="mock-tier">
+        <option value="">None</option>
+        <option value="listing">Listing Film</option>
+        <option value="staged">Staged Film</option>
+        <option value="campaign">Campaign Pack</option>
+      </select>
+    </label>
+    <button type="button" id="mock-errors">Preview errors</button>
+    <button type="button" id="mock-success">Preview success</button>
+    <button type="button" id="mock-reset">Reset</button>
+  </div>
+</div>
+
+<!-- ================= A ================= -->
+<div class="idea-bar"><div class="wrap"><b>A · Ruled sheet.</b> <span>One calm column of big labelled fields, with "what happens next" beside it. Agents see the whole job in one glance and know nothing more is coming. Heading and hints are proposed copy.</span></div></div>
+
+<section class="a" id="order" aria-labelledby="a-h">
+  <div class="wrap">
+    <h2 id="a-h">Send us <em>the listing.</em></h2>
+    <p class="lede">Three details and you're done. We take it from there.</p>
+
+    <div class="a-grid">
+      <div data-idea="a">
+        <form class="order" novalidate>
+          <div class="a-tier" data-tier-line>
+            <div>
+              <span class="t-label">Your film</span>
+              <span class="t-name" data-tier-name>Not decided yet</span>
+            </div>
+            <button type="button" class="linkbtn" data-tier-toggle aria-expanded="false" aria-controls="a-tiers">Change</button>
+          </div>
+          <fieldset class="tier-pick" id="a-tiers" hidden>
+            <legend>Which film?</legend>
+            <label class="tier-opt"><input type="radio" name="tier" value="listing"><b>Listing Film</b><small>Any listing. A film, a vertical reel, your branding and captions.</small></label>
+            <label class="tier-opt"><input type="radio" name="tier" value="staged"><b>Staged Film <span class="staged-tag">Recommended</span></b><small>For empty or dated rooms. Up to 4 rooms shown furnished, labelled "Virtually staged".</small></label>
+            <label class="tier-opt"><input type="radio" name="tier" value="campaign"><b>Campaign Pack</b><small>For listings you want to promote hard. Reels across the sale and short ad cuts.</small></label>
+            <label class="tier-opt"><input type="radio" name="tier" value=""><b>Not sure yet</b><small>We'll suggest one when we reply.</small></label>
+          </fieldset>
+
+          <div class="field">
+            <label for="a-name">Your name</label>
+            <input id="a-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" data-check="name">
+            <p class="err" id="a-name-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="a-contact">Phone or email</label>
+            <input id="a-contact" name="contact" type="text" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-describedby="a-contact-hint" data-check="contact">
+            <p class="hint" id="a-contact-hint">Whichever you'd rather we reply to.</p>
+            <p class="err" id="a-contact-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="a-link">Listing or gallery link</label>
+            <input id="a-link" name="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="trademe.co.nz/..." aria-describedby="a-link-hint" data-check="link">
+            <p class="hint" id="a-link-hint">Add the floor plan link too if you have it.</p>
+            <p class="err" id="a-link-err" hidden></p>
+          </div>
+
+          <button type="submit" class="send">Send my listing <span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+          <p class="reply">We reply within 2 hours during business hours.</p>
+          <p class="contact"><span>Or talk to us:</span><a href="mailto:evince.help@gmail.com">evince.help@gmail.com</a><a href="tel:+64275057536">027 505 7536</a></p>
+          <p class="fine">By sending a listing you confirm you can use its photos. See our <a href="/terms">terms</a>.</p>
+        </form>
+        <div class="success" role="status" hidden></div>
+      </div>
+
+      <aside class="a-next" aria-labelledby="a-next-h">
+        <h3 id="a-next-h">What happens <em>next.</em></h3>
+        <ol>
+          <li><span class="n">1</span><div><b>We reply</b><span>Within 2 hours during business hours, to confirm the film.</span></div></li>
+          <li><span class="n">2</span><div><b>We make the film</b><span>From your photos. A person checks every shot. Live in 48 hours.</span></div></li>
+          <li><span class="n">3</span><div><b>You pay on delivery</b><span>By link, when the film arrives. No contract, no minimum.</span></div></li>
+        </ol>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<div class="idea-bar"><div class="wrap"><b>B · Film split.</b> <span>The Home closing, with the form in it: a film keeps playing behind a cream fade while the agent fills in three fields. The page ends on the product itself.</span></div></div>
+
+<section class="b" aria-labelledby="b-h">
+  <video data-bg src="../media/22-wharf-road.mp4" poster="../media/22-wharf-road-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <div class="b-fade" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h2 id="b-h">Ready when <em>you are.</em></h2>
+      <p class="lede">Send the listing link. Your film is live in 48 hours from when we have your photos.</p>
+      <p class="reply">We reply within 2 hours during business hours.</p>
+      <p class="contact"><span>Or talk to us:</span><a href="mailto:evince.help@gmail.com">evince.help@gmail.com</a><a href="tel:+64275057536">027 505 7536</a></p>
+    </div>
+
+    <div class="b-panel" data-idea="b">
+      <form class="order" novalidate>
+        <div class="b-film" data-tier-line>
+          <label for="b-tier">Your film</label>
+          <span class="b-select">
+            <select id="b-tier" name="tier" data-tier-select>
+              <option value="listing">Listing Film</option>
+              <option value="staged">Staged Film (Recommended)</option>
+              <option value="campaign">Campaign Pack</option>
+              <option value="">Not sure yet</option>
+            </select>
+          </span>
+          <p class="hint" data-tier-hint></p>
+        </div>
+        <div class="field">
+          <label for="b-name">Your name</label>
+          <input id="b-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" data-check="name">
+          <p class="err" id="b-name-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="b-contact">Phone or email</label>
+          <input id="b-contact" name="contact" type="text" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" data-check="contact">
+          <p class="err" id="b-contact-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="b-link">Listing or gallery link</label>
+          <input id="b-link" name="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="trademe.co.nz/..." data-check="link">
+          <p class="err" id="b-link-err" hidden></p>
+        </div>
+        <button type="submit" class="send">Send my listing <span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <p class="fine">By sending a listing you confirm you can use its photos. See our <a href="/terms">terms</a>.</p>
+      </form>
+      <div class="success" role="status" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<div class="idea-bar"><div class="wrap"><b>C · One question at a time.</b> <span>A short conversation: name, how to reach you, the link. One big field on screen at once, so it never feels like a form on a phone. Questions are proposed copy.</span></div></div>
+
+<section class="c" aria-labelledby="c-h">
+  <div class="wrap">
+    <div class="c-inner" data-idea="c">
+      <h2 id="c-h">Three quick <em>questions.</em></h2>
+      <p class="c-tier" data-tier-line><span data-tier-sentence></span> <button type="button" class="linkbtn" data-tier-toggle aria-expanded="false" aria-controls="c-tiers">Change</button></p>
+      <fieldset class="tier-pick c-tierbox" id="c-tiers" hidden>
+        <legend>Which film?</legend>
+        <label class="tier-opt"><input type="radio" name="c-tier" value="listing"><b>Listing Film</b><small>Any listing. A film, a vertical reel, your branding and captions.</small></label>
+        <label class="tier-opt"><input type="radio" name="c-tier" value="staged"><b>Staged Film <span class="staged-tag">Recommended</span></b><small>For empty or dated rooms. Up to 4 rooms shown furnished, labelled "Virtually staged".</small></label>
+        <label class="tier-opt"><input type="radio" name="c-tier" value="campaign"><b>Campaign Pack</b><small>For listings you want to promote hard. Reels across the sale and short ad cuts.</small></label>
+        <label class="tier-opt"><input type="radio" name="c-tier" value=""><b>Not sure yet</b><small>We'll suggest one when we reply.</small></label>
+      </fieldset>
+
+      <div class="c-card">
+        <form class="order" novalidate data-steps>
+          <div class="c-progress" aria-live="polite"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span data-step-label>Question 1 of 3</span></div>
+
+          <div class="q" data-step="1">
+            <label class="q-label" for="c-name">What's your <em>name?</em></label>
+            <input id="c-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" data-check="name">
+            <p class="err" id="c-name-err" hidden></p>
+          </div>
+
+          <div class="q" data-step="2" hidden>
+            <label class="q-label" for="c-contact">How do we <em>reach you?</em></label>
+            <div class="seg" role="radiogroup" aria-label="Reply by">
+              <label><input type="radio" name="c-by" value="tel" checked><span>Phone</span></label>
+              <label><input type="radio" name="c-by" value="email"><span>Email</span></label>
+            </div>
+            <input id="c-contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="027 ..." data-check="contact-split">
+            <p class="err" id="c-contact-err" hidden></p>
+          </div>
+
+          <div class="q" data-step="3" hidden>
+            <label class="q-label" for="c-link">Paste the <em>listing link.</em></label>
+            <div class="c-row">
+              <input id="c-link" name="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="trademe.co.nz/..." aria-describedby="c-link-hint" data-check="link">
+              <button type="button" class="paste" data-paste>Paste</button>
+            </div>
+            <p class="hint" id="c-link-hint">A listing or gallery link. Add the floor plan if you have it.</p>
+            <p class="err" id="c-link-err" hidden></p>
+          </div>
+
+          <div class="c-actions">
+            <button type="button" class="back" data-back hidden>Back</button>
+            <button type="submit" class="send" data-next>Next <span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+          </div>
+
+          <ul class="answers" data-answers aria-label="Your answers so far"></ul>
+
+          <p class="reply">We reply within 2 hours during business hours.</p>
+          <p class="contact"><span>Or talk to us:</span><a href="mailto:evince.help@gmail.com">evince.help@gmail.com</a><a href="tel:+64275057536">027 505 7536</a></p>
+          <p class="fine">By sending a listing you confirm you can use its photos. See our <a href="/terms">terms</a>.</p>
+        </form>
+        <div class="success" role="status" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const TIERS = {
+    listing: { name: "Listing Film", hint: "Any listing. A film, a vertical reel, your branding and captions." },
+    staged: { name: "Staged Film", hint: "Up to 4 empty rooms shown furnished, labelled “Virtually staged”." },
+    campaign: { name: "Campaign Pack", hint: "Reels across the sale and short ad cuts." }
+  };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- checks ---------- */
+  const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const isPhone = v => /^[+\d][\d\s()-]*$/.test(v) && v.replace(/\D/g, "").length >= 7 && v.replace(/\D/g, "").length <= 15;
+  const isLink = v => /^(https?:\/\/)?[^\s/.]+(\.[^\s/.]+)+(\/\S*)?$/i.test(v);
+  function check(input) {
+    const v = input.value.trim();
+    switch (input.dataset.check) {
+      case "name": return v ? "" : "Add your name so we know who to reply to.";
+      case "contact":
+        if (!v) return "Add a phone number or email we can reply to.";
+        return isEmail(v) || isPhone(v) ? "" : "That doesn't look like a phone number or email. Check it and try again.";
+      case "contact-split":
+        if (input.type === "email") return !v ? "Add an email we can reply to." : isEmail(v) ? "" : "That email looks incomplete. It needs an @ and a domain.";
+        return !v ? "Add a phone number we can reply to." : isPhone(v) ? "" : "That doesn't look like a phone number. Try something like 027 505 7536.";
+      case "link":
+        if (!v) return "Paste the listing or gallery link.";
+        return isLink(v) ? "" : "That doesn't look like a link. Copy it from the address bar of the listing.";
+    }
+    return "";
+  }
+  function showError(input, msg) {
+    const err = document.getElementById(input.id + "-err");
+    const base = (input.getAttribute("aria-describedby") || "").split(" ").filter(id => id && id !== err.id);
+    if (msg) {
+      err.textContent = msg; err.hidden = false;
+      input.setAttribute("aria-invalid", "true");
+      input.setAttribute("aria-describedby", [...base, err.id].join(" "));
+    } else {
+      err.textContent = ""; err.hidden = true;
+      input.removeAttribute("aria-invalid");
+      if (base.length) input.setAttribute("aria-describedby", base.join(" ")); else input.removeAttribute("aria-describedby");
+    }
+  }
+  document.querySelectorAll("[data-check]").forEach(input => {
+    input.addEventListener("input", () => { if (input.getAttribute("aria-invalid")) showError(input, check(input)); });
+    input.addEventListener("blur", () => { if (input.value.trim()) showError(input, check(input)); });
+  });
+
+  /* ---------- tier display per idea ---------- */
+  const state = {};
+  function renderTier(root) {
+    const t = state[root.dataset.idea] || "";
+    const tier = TIERS[t];
+    const name = root.querySelector("[data-tier-name]");
+    if (name) name.textContent = tier ? tier.name : "Not decided yet";
+    const sentence = root.querySelector("[data-tier-sentence]");
+    if (sentence) sentence.innerHTML = tier ? "You're ordering a <b>" + tier.name + "</b>." : "Not sure which film? We'll suggest one when we reply.";
+    const toggle = root.querySelector("[data-tier-toggle]");
+    if (toggle) toggle.textContent = tier ? "Change" : "Choose one";
+    const select = root.querySelector("[data-tier-select]");
+    if (select) {
+      // B: only show the film line when a tier came from the page link, or the agent picked one.
+      root.querySelector("[data-tier-line]").hidden = !root.dataset.showTier;
+      select.value = t;
+      root.querySelector("[data-tier-hint]").textContent = tier ? tier.hint : "We'll suggest one when we reply.";
+    }
+    const box = root.querySelector(".tier-pick") || document.getElementById(toggle && toggle.getAttribute("aria-controls"));
+    if (box) box.querySelectorAll("input[type=radio]").forEach(r => { r.checked = r.value === t; });
+  }
+  const ideas = [...document.querySelectorAll("[data-idea]")];
+  ideas.forEach(root => {
+    const toggle = root.querySelector("[data-tier-toggle]");
+    if (toggle) {
+      const box = document.getElementById(toggle.getAttribute("aria-controls"));
+      toggle.addEventListener("click", () => {
+        const open = box.hidden;
+        box.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        if (open) (box.querySelector("input:checked") || box.querySelector("input")).focus();
+      });
+      box.addEventListener("change", e => {
+        state[root.dataset.idea] = e.target.value;
+        renderTier(root);
+        box.hidden = true; toggle.setAttribute("aria-expanded", "false"); toggle.focus();
+      });
+    }
+    const select = root.querySelector("[data-tier-select]");
+    if (select) select.addEventListener("change", () => { state[root.dataset.idea] = select.value; renderTier(root); });
+  });
+
+  /* ---------- success ---------- */
+  function showSuccess(root, name) {
+    const form = root.querySelector("form");
+    const box = root.querySelector(".success");
+    const t = TIERS[state[root.dataset.idea] || ""];
+    const first = (name || "").trim().split(/\s+/)[0];
+    box.innerHTML =
+      '<h3 tabindex="-1">Got <em>it' + (first ? ", " + escapeHtml(first) : "") + '.</em></h3>' +
+      "<p>Your listing is with us" + (t ? ", for a " + t.name : "") + ". We reply within 2 hours during business hours.</p>" +
+      '<ul><li><span class="dot"></span>Your film is live in 48 hours from when we have your photos.</li>' +
+      '<li><span class="dot"></span>A person watches every film before it’s sent.</li>' +
+      '<li><span class="dot"></span>You pay by link when it arrives. No contract, no minimum.</li></ul>' +
+      '<p class="contact"><span>Anything to add?</span><a href="mailto:evince.help@gmail.com">evince.help@gmail.com</a><a href="tel:+64275057536">027 505 7536</a></p>' +
+      '<button type="button" class="linkbtn again">Send another listing</button>';
+    form.hidden = true;
+    const line = root.querySelector(".c-tier"); if (line) line.hidden = true;
+    const cbox = root.querySelector(".c-tierbox"); if (cbox) cbox.hidden = true;
+    box.hidden = false;
+    box.classList.remove("fade-in"); void box.offsetWidth; box.classList.add("fade-in");
+    box.querySelector(".again").addEventListener("click", () => resetIdea(root, true));
+    return box;
+  }
+  function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function resetIdea(root, focus) {
+    const form = root.querySelector("form");
+    form.reset();
+    form.querySelectorAll("[data-check]").forEach(i => showError(i, ""));
+    form.hidden = false;
+    root.querySelector(".success").hidden = true;
+    const line = root.querySelector(".c-tier"); if (line) line.hidden = false;
+    if (form.hasAttribute("data-steps")) goStep(root, 1, false);
+    renderTier(root);
+    if (focus) form.querySelector("[data-check]").focus();
+  }
+
+  /* ---------- A and B: plain submit ---------- */
+  ideas.filter(r => !r.querySelector("[data-steps]")).forEach(root => {
+    const form = root.querySelector("form");
+    form.addEventListener("submit", e => {
+      e.preventDefault(); // Mock: never sends anywhere.
+      const inputs = [...form.querySelectorAll("[data-check]")];
+      let firstBad = null;
+      inputs.forEach(i => { const m = check(i); showError(i, m); if (m && !firstBad) firstBad = i; });
+      if (firstBad) { firstBad.focus(); return; }
+      showSuccess(root, form.elements.name.value).querySelector("h3").focus();
+    });
+  });
+
+  /* ---------- C: one question at a time ---------- */
+  const cRoot = document.querySelector('[data-idea="c"]');
+  const cForm = cRoot.querySelector("form");
+  let step = 1;
+  const steps = [...cForm.querySelectorAll("[data-step]")];
+  const nextBtn = cForm.querySelector("[data-next]");
+  const nextLabel = nextBtn.firstChild;
+  const labels = { name: "Name", contact: "Reply to", link: "Listing link" };
+  function renderAnswers() {
+    const ul = cForm.querySelector("[data-answers]");
+    ul.innerHTML = "";
+    steps.slice(0, step - 1).forEach(s => {
+      const input = s.querySelector("[data-check]");
+      const li = document.createElement("li");
+      li.innerHTML = "<div><small>" + labels[input.name] + "</small><span></span></div>";
+      li.querySelector("span").textContent = input.value.trim();
+      const edit = document.createElement("button");
+      edit.type = "button"; edit.className = "linkbtn"; edit.textContent = "Edit";
+      edit.setAttribute("aria-label", "Edit " + labels[input.name].toLowerCase());
+      edit.addEventListener("click", () => goStep(cRoot, Number(s.dataset.step), true));
+      li.appendChild(edit); ul.appendChild(li);
+    });
+  }
+  function goStep(root, n, focus) {
+    step = n;
+    steps.forEach(s => { s.hidden = Number(s.dataset.step) !== n; });
+    cForm.querySelectorAll(".bars i").forEach((b, i) => b.classList.toggle("on", i < n));
+    cForm.querySelector("[data-step-label]").textContent = "Question " + n + " of 3";
+    cForm.querySelector("[data-back]").hidden = n === 1;
+    nextLabel.textContent = n === 3 ? "Send my listing " : "Next ";
+    renderAnswers();
+    const cur = steps[n - 1];
+    cur.classList.remove("fade-in"); void cur.offsetWidth; cur.classList.add("fade-in");
+    if (focus) cur.querySelector("[data-check]").focus();
+  }
+  cForm.querySelector("[data-back]").addEventListener("click", () => goStep(cRoot, step - 1, true));
+  cForm.addEventListener("submit", e => {
+    e.preventDefault(); // Mock: never sends anywhere.
+    const input = steps[step - 1].querySelector("[data-check]");
+    const m = check(input); showError(input, m);
+    if (m) { input.focus(); return; }
+    if (step < 3) { goStep(cRoot, step + 1, true); return; }
+    showSuccess(cRoot, cForm.elements.name.value).querySelector("h3").focus();
+  });
+  // Phone or email switch: swaps the keyboard and autofill for the one field.
+  const cContact = cForm.querySelector("#c-contact");
+  cForm.querySelectorAll('input[name="c-by"]').forEach(r => r.addEventListener("change", () => {
+    const email = r.value === "email" && r.checked;
+    cContact.type = email ? "email" : "tel";
+    cContact.inputMode = email ? "email" : "tel";
+    cContact.autocomplete = email ? "email" : "tel";
+    cContact.placeholder = email ? "you@agency.co.nz" : "027 ...";
+    cContact.value = ""; showError(cContact, "");
+    cContact.focus();
+  }));
+  cForm.querySelector("[data-paste]").addEventListener("click", async () => {
+    const input = cForm.querySelector("#c-link");
+    try { const t = await navigator.clipboard.readText(); if (t) { input.value = t.trim(); showError(input, check(input)); } } catch (_) { /* no clipboard access: just focus */ }
+    input.focus();
+  });
+
+  /* ---------- B: film plays only on screen, never with reduced motion ---------- */
+  const v = document.querySelector("video[data-bg]");
+  if (reduce) { v.removeAttribute("src"); v.load(); }
+  else if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause())).observe(v);
+  }
+
+  /* ---------- mock controls ---------- */
+  const mockTier = document.getElementById("mock-tier");
+  function applyTier(t) {
+    ideas.forEach(root => { state[root.dataset.idea] = t; root.dataset.showTier = t ? "1" : ""; renderTier(root); });
+  }
+  // B keeps the film line once the agent has it, even after choosing "Not sure yet".
+  document.querySelector('[data-idea="b"] [data-tier-select]').addEventListener("change", e => { e.target.closest("[data-idea]").dataset.showTier = "1"; });
+  mockTier.addEventListener("change", () => applyTier(mockTier.value));
+  document.getElementById("mock-reset").addEventListener("click", () => { ideas.forEach(r => resetIdea(r, false)); applyTier(mockTier.value); });
+  document.getElementById("mock-errors").addEventListener("click", () => {
+    ideas.forEach(r => resetIdea(r, false)); applyTier(mockTier.value);
+    ideas.forEach(root => {
+      const f = root.querySelector("form");
+      if (f.hasAttribute("data-steps")) { const i = f.querySelector("#c-name"); showError(i, check(i)); }
+      else {
+        f.elements.name.value = "Sam Rewi"; f.elements.contact.value = "027 50";
+        f.querySelectorAll("[data-check]").forEach(i => showError(i, check(i)));
+      }
+    });
+  });
+  document.getElementById("mock-success").addEventListener("click", () => ideas.forEach(root => showSuccess(root, "Sam Rewi")));
+
+  const fromUrl = new URLSearchParams(location.search).get("tier");
+  const start = fromUrl in TIERS ? fromUrl : "";
+  mockTier.value = start;
+  applyTier(start);
+  goStep(cRoot, 1, false);
+})();
+</script>
+</body>
+</html>

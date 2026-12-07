@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About page ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f6f1e8; --surface: #fffdf9; --white: #fff; --ink: #1a1a1a; --muted: #5c5850;
+    --teal: #39998e; --deep: #1f5f58; --lsage: #a8d5cd; --butter: #ffdc7c;
+    --rule: rgba(26,26,26,.15); --ease: cubic-bezier(.22,1,.36,1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--cream); color: var(--ink); font: 16px/1.55 "Hanken Grotesk", system-ui, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+  .serif, h1, h2, h3 { font-family: "Newsreader", Georgia, serif; font-optical-sizing: auto; font-weight: 350; letter-spacing: -0.02em; margin: 0; }
+  em { font-style: italic; font-weight: 300; color: var(--deep); }
+  h1 { font-size: clamp(2.6rem, 10vw, 5.25rem); line-height: 1; }
+  h1 span, h1 em { display: block; padding-bottom: .04em; }
+  h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); line-height: 1.04; }
+  .lede { margin: 16px 0 0; font-size: 1.15rem; line-height: 1.6; color: var(--muted); max-width: 44ch; }
+  section { padding: 88px 0; }
+  @media (min-width: 768px) { section { padding: 112px 0; } }
+  .teal { background: var(--deep); color: var(--cream); }
+  .teal em { color: var(--lsage); }
+  .teal .lede { color: rgba(246,241,232,.82); }
+  .white { background: var(--white); }
+
+  /* Mock chrome */
+  .label { background: var(--ink); color: var(--cream); font-size: 14px; padding: 12px 0; position: relative; z-index: 3; }
+  .label b { font-weight: 600; }
+  .site-header { position: sticky; top: 0; z-index: 2; background: rgba(255,253,249,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 2px rgba(26,26,26,.06); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
+  .wordmark { display: flex; align-items: center; gap: 10px; font: 20px/1 "DM Serif Display", Georgia, serif; }
+  .nav { display: none; gap: 32px; font-size: 14px; font-weight: 500; color: var(--muted); align-items: center; }
+  .nav .on { color: var(--teal); }
+  .nav .btn { background: var(--ink); color: var(--cream); border-radius: 999px; padding: 9px 18px; }
+  @media (min-width: 768px) { .nav { display: flex; } .burger { display: none; } }
+
+  /* Shared parts */
+  .facts { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: rgba(26,26,26,.75); font-size: 17px; }
+  .facts li { display: flex; align-items: center; gap: 12px; }
+  .facts li + li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--teal); }
+  .ring { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center; transition: transform .5s var(--ease), background .5s var(--ease), color .5s var(--ease); }
+  .go { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; font-weight: 500; font-size: 1.05rem; }
+  .go:hover .ring, a.row:hover .ring { transform: rotate(-45deg); background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .teal a.row:hover .ring { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .rows { margin-top: 36px; border-top: 1px solid var(--rule); }
+  .teal .rows { border-color: rgba(246,241,232,.22); }
+  .row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); transition: padding .5s var(--ease); }
+  .teal .row { border-color: rgba(246,241,232,.22); }
+  a.row:hover { padding-left: 12px; }
+  .row .t { font-family: "Newsreader", serif; font-weight: 350; font-size: clamp(1.45rem, 2.6vw, 2.1rem); line-height: 1.15; letter-spacing: -0.015em; }
+  .row .s { grid-column: 1; color: var(--muted); font-size: .95rem; }
+  .teal .row .s { color: rgba(246,241,232,.78); }
+  .row .ring { grid-column: 2; grid-row: 1 / span 2; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); flex: none; transform: translateY(-3px); }
+  .li { display: flex; align-items: baseline; gap: 12px; }
+  .vs { position: absolute; left: 10px; bottom: 10px; background: rgba(26,26,26,.78); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+  .note { font-size: 13px; color: var(--muted); border: 1px dashed rgba(26,26,26,.3); border-radius: 4px; padding: 1px 8px; display: inline-block; }
+  .arrow { width: 18px; height: 18px; }
+
+  /* ===== A */
+  .a-hero { padding-top: 72px; }
+  @media (min-width: 768px) { .a-hero { padding-top: 96px; } }
+  .a-grid { display: grid; gap: 48px; }
+  @media (min-width: 960px) { .a-grid { grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: end; } }
+  .a-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .a-pair figure { margin: 0; }
+  .a-pair figure:nth-child(2) { margin-top: 56px; }
+  .a-pair .ph { aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; }
+  .a-pair img { width: 100%; height: 100%; object-fit: cover; }
+  .a-pair figcaption { margin-top: 12px; }
+  .a-pair figcaption b { display: block; font: 400 1.35rem/1.2 "Newsreader", serif; }
+  .a-pair figcaption span { color: var(--muted); font-size: .95rem; }
+  .a-pair .li-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: .9rem; font-weight: 500; color: var(--deep); border-bottom: 1px solid rgba(31,95,88,.35); }
+  .a-story { display: grid; gap: 10px; margin-top: 36px; }
+  .a-story p { margin: 0; max-width: 24ch; font: 350 clamp(1.7rem, 3.8vw, 3rem)/1.12 "Newsreader", serif; letter-spacing: -0.015em; }
+  .two { display: grid; gap: 40px; }
+  @media (min-width: 900px) { .two { grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: start; } }
+
+  /* ===== B */
+  .b-hero { position: relative; min-height: 88svh; display: flex; flex-direction: column; overflow: hidden; padding: 128px 0 56px; margin-top: -61px; }
+  .b-back { position: absolute; inset: 0; }
+  .b-back video, .b-back img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); }
+  .b-back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(246,241,232,.9), rgba(246,241,232,.7) 50%, var(--cream)); }
+  .b-hero .wrap { position: relative; margin-top: auto; width: 100%; }
+  .b-people { margin-top: 36px; border-top: 1px solid var(--ink); }
+  .b-person { display: grid; grid-template-columns: 88px 1fr auto; align-items: center; gap: 4px 20px; padding: 22px 0; border-bottom: 1px solid var(--rule); transition: padding .5s var(--ease); }
+  @media (min-width: 768px) { .b-person { grid-template-columns: 120px 1fr auto; } }
+  .b-person:hover { padding-left: 12px; }
+  .b-person:hover .ring { transform: rotate(-45deg); background: var(--ink); color: var(--cream); }
+  .b-person .ph { grid-row: 1 / span 2; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+  .b-person .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .b-person .t { font: 350 clamp(1.5rem, 3.4vw, 2.6rem)/1.1 "Newsreader", serif; letter-spacing: -0.02em; }
+  .b-person .s { grid-column: 2; color: var(--muted); }
+  .b-person .ring { grid-column: 3; grid-row: 1 / span 2; }
+  .b-lines { display: grid; gap: 10px; margin-top: 36px; }
+  .b-lines p { margin: 0; max-width: 24ch; font: 350 clamp(1.7rem, 3.8vw, 3rem)/1.12 "Newsreader", serif; letter-spacing: -0.015em; }
+  .b-split { display: grid; gap: 48px; }
+  @media (min-width: 900px) { .b-split { grid-template-columns: 1fr 1fr; gap: 72px; } }
+  .b-split h3 { font-size: clamp(1.6rem, 2.8vw, 2.25rem); line-height: 1.1; }
+  .b-split ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; font-size: 1.1rem; }
+
+  /* ===== C */
+  .c-hero { padding-top: 72px; }
+  @media (min-width: 768px) { .c-hero { padding-top: 96px; } }
+  .c-letter { margin-top: 48px; display: grid; gap: 40px; }
+  @media (min-width: 960px) { .c-letter { grid-template-columns: 280px 1fr; gap: 80px; } }
+  .c-faces { display: flex; gap: 14px; }
+  @media (min-width: 960px) { .c-faces { flex-direction: column; position: sticky; top: 100px; align-self: start; } }
+  .c-face { display: flex; align-items: center; gap: 14px; }
+  .c-face .ph { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex: none; }
+  .c-face .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .c-face b { display: block; font: 400 1.2rem/1.2 "Newsreader", serif; }
+  .c-face span { color: var(--muted); font-size: .9rem; }
+  .c-face a { color: var(--deep); font-size: .85rem; font-weight: 500; }
+  .c-body p { margin: 0 0 22px; max-width: 34ch; font: 350 clamp(1.35rem, 2.2vw, 1.75rem)/1.45 "Newsreader", serif; }
+  .c-body .sign { font: italic 300 2rem/1 "Newsreader", serif; color: var(--deep); margin-top: 8px; }
+  .c-three { list-style: none; padding: 0; margin: 40px 0 0; display: grid; border-top: 1px solid var(--rule); }
+  @media (min-width: 900px) { .c-three { grid-template-columns: repeat(3, 1fr); } .c-three li + li { border-left: 1px solid var(--rule); padding-left: 28px; } }
+  .c-three li { padding: 24px 28px 24px 0; border-bottom: 1px solid var(--rule); }
+  @media (min-width: 900px) { .c-three li { border-bottom: 0; } }
+  .c-three b { display: block; font: 350 clamp(1.4rem, 2.2vw, 1.8rem)/1.15 "Newsreader", serif; }
+  .c-three span { display: block; margin-top: 8px; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#39998e" stroke-width="2"/><path d="M26 13H15v14h11M15 20h9" fill="none" stroke="#1a1a1a" stroke-width="2"/></symbol>
+</svg>
+
+<!-- ================================================================ A -->
+<div class="label"><div class="wrap"><b>A · Two portraits.</b> The founders lead: big headline beside two tall portraits, the story in four lines, the promises on the deep teal band, photographers on white, then "Talk to us" as ruled rows. Cream, teal, white, cream.</div></div>
+<header class="site-header"><div class="wrap"><span class="wordmark"><svg width="28" height="28"><use href="#logo"/></svg>Evince</span><nav class="nav"><span>For Agents</span><span>For Photographers</span><span class="on">About</span><span>Contact</span><span class="btn">Pick your path</span></nav></div></header>
+
+<section class="a-hero">
+  <div class="wrap a-grid">
+    <div>
+      <h1><span>Who makes</span><em>your films.</em></h1>
+      <p class="lede">Evince is a small team based in Auckland, making listing films for agents and photographers across New Zealand.</p>
+    </div>
+    <div class="a-pair">
+      <figure>
+        <div class="ph"><img src="../media/harry.jpg" alt="Harry Wood"></div>
+        <figcaption><b>Harry Wood</b><span>Co-founder</span><br><a class="li-link" href="#">LinkedIn <svg class="arrow"><use href="#arr"/></svg></a></figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><img src="../media/andre.jpg" alt="Andre Cronin-Nwofor"></div>
+        <figcaption><b>Andre Cronin-Nwofor</b><span>Co-founder</span><br><a class="li-link" href="#">LinkedIn <svg class="arrow"><use href="#arr"/></svg></a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Why Evince <em>exists.</em></h2>
+    <div class="a-story">
+      <p>Most listings never get a video.</p>
+      <p>A shoot costs time and money many listings can't justify.</p>
+      <p>So we make the film <em>from the photos it already has.</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="teal">
+  <div class="wrap">
+    <h2>What we <em>promise.</em></h2>
+    <div class="rows">
+      <div class="row"><span class="t">Nothing in the home <em>is changed.</em></span><span class="s">The film shows the home as it is.</span></div>
+      <div class="row"><span class="t">A person watches <em>every film.</em></span><span class="s">Every shot is checked against the listing photos.</span></div>
+      <div class="row"><span class="t">Staged rooms are <em>always labelled.</em></span><span class="s">"Virtually staged", for as long as they're on screen.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap two">
+    <h2>For <em>photographers.</em></h2>
+    <div class="rows" style="margin-top:0">
+      <div class="row"><span class="t">We never contact <em>your agents.</em></span></div>
+      <div class="row"><span class="t">Your photos are used only <em>for the films you order.</em></span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Talk to <em>us.</em></h2>
+    <p class="lede">We reply within 2 hours during business hours.</p>
+    <div class="rows">
+      <a class="row" href="#"><span class="t">evince.help@gmail.com</span><span class="s">Email us</span><span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></a>
+      <a class="row" href="#"><span class="t">027 505 7536</span><span class="s">Call Harry</span><span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></a>
+      <a class="row" href="#"><span class="t">Pick your <em>path.</em></span><span class="s">Ordering a film, or partnering as a photographer</span><span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ B -->
+<div class="label"><div class="wrap"><b>B · Film behind.</b> Same opening as Home, /agents and /photographers: a film plays behind the cream fade. Then the founders as ruled rows with round photos (each row goes to their LinkedIn), the story, promises and photographers side by side on white, and "Talk to us" on the teal band.</div></div>
+<header class="site-header"><div class="wrap"><span class="wordmark"><svg width="28" height="28"><use href="#logo"/></svg>Evince</span><nav class="nav"><span>For Agents</span><span>For Photographers</span><span class="on">About</span><span>Contact</span><span class="btn">Pick your path</span></nav></div></header>
+
+<section class="b-hero">
+  <div class="b-back">
+    <img src="../media/22-wharf-road-poster.jpg" alt="">
+    <video data-inview muted loop playsinline preload="metadata" poster="../media/22-wharf-road-poster.jpg"><source src="../media/22-wharf-road.mp4" type="video/mp4"></video>
+  </div>
+  <div class="wrap">
+    <h1><span>Who makes</span><em>your films.</em></h1>
+    <p class="lede" style="color:var(--ink)">Evince is a small team based in Auckland, making listing films for agents and photographers across New Zealand.</p>
+    <ul class="facts"><li>Two founders</li><li>Auckland</li><li>New Zealand wide</li></ul>
+  </div>
+</section>
+
+<section style="padding-top:24px">
+  <div class="wrap">
+    <h2>The <em>founders.</em></h2>
+    <div class="b-people">
+      <a class="b-person" href="#"><span class="ph"><img src="../media/harry.jpg" alt=""></span><span class="t">Harry Wood</span><span class="s">Co-founder · LinkedIn</span><span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></a>
+      <a class="b-person" href="#"><span class="ph"><img src="../media/andre.jpg" alt=""></span><span class="t">Andre Cronin-Nwofor</span><span class="s">Co-founder · LinkedIn</span><span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></a>
+    </div>
+    <div style="margin-top:96px">
+      <h2>Why Evince <em>exists.</em></h2>
+      <div class="b-lines">
+        <p>Most listings never get a video.</p>
+        <p>A shoot costs time and money many listings can't justify.</p>
+        <p>So we make the film <em>from the photos it already has.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap b-split">
+    <div>
+      <h3>What we <em>promise.</em></h3>
+      <ul>
+        <li class="li"><span class="dot"></span>Nothing in the home is changed.</li>
+        <li class="li"><span class="dot"></span>A person watches every film.</li>
+        <li class="li"><span class="dot"></span>Staged rooms are always labelled.</li>
+      </ul>
+      <div style="position:relative;margin-top:24px;border-radius:12px;overflow:hidden;aspect-ratio:3/2"><img src="../media/after-staging.jpg" alt="A virtually staged room" style="width:100%;height:100%;object-fit:cover"><span class="vs">Virtually staged</span></div>
+    </div>
+    <div>
+      <h3>For <em>photographers.</em></h3>
+      <ul>
+        <li class="li"><span class="dot"></span>We never contact your agents.</li>
+        <li class="li"><span class="dot"></span>Your photos are used only for the films you order.</li>
+      </ul>
+      <a class="go" href="#" style="margin-top:24px">How the partnership works <span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="teal">
+  <div class="wrap">
+    <h2>Talk to <em>us.</em></h2>
+    <p class="lede">We reply within 2 hours during business hours.</p>
+    <div class="rows">
+      <a class="row" href="#"><span class="t">evince.help@gmail.com</span><span class="s">Email us</span><span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></a>
+      <a class="row" href="#"><span class="t">027 505 7536</span><span class="s">Call Harry</span><span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ C -->
+<div class="label"><div class="wrap"><b>C · A note from us.</b> The page reads as a short signed letter from the two founders, their photos fixed beside it on desktop. Then the three promises in ruled columns, a teal band for photographers, and "Talk to us". <span style="opacity:.75">The letter reuses the plan's "Why Evince exists" words.</span></div></div>
+<header class="site-header"><div class="wrap"><span class="wordmark"><svg width="28" height="28"><use href="#logo"/></svg>Evince</span><nav class="nav"><span>For Agents</span><span>For Photographers</span><span class="on">About</span><span>Contact</span><span class="btn">Pick your path</span></nav></div></header>
+
+<section class="c-hero">
+  <div class="wrap">
+    <h1><span>Who makes</span><em>your films.</em></h1>
+    <div class="c-letter">
+      <div class="c-faces">
+        <div class="c-face"><span class="ph"><img src="../media/harry.jpg" alt="Harry Wood"></span><div><b>Harry Wood</b><span>Co-founder</span><br><a href="#">LinkedIn</a></div></div>
+        <div class="c-face"><span class="ph"><img src="../media/andre.jpg" alt="Andre Cronin-Nwofor"></span><div><b>Andre Cronin-Nwofor</b><span>Co-founder</span><br><a href="#">LinkedIn</a></div></div>
+      </div>
+      <div class="c-body">
+        <p>Evince is a small team based in Auckland, making listing films for agents and photographers across New Zealand.</p>
+        <p>Most listings never get a video. A shoot costs time and money that many listings can't justify.</p>
+        <p>So we turn the photos a listing already has into a film that shows how the home feels to move through, with no film crew.</p>
+        <p>Nothing in the home is changed, and a person watches every film before it goes out.</p>
+        <p class="sign">Harry &amp; Andre</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap">
+    <h2>What we <em>promise.</em></h2>
+    <ul class="c-three">
+      <li><b>Nothing in the home <em>is changed.</em></b><span>The film shows the home as it is.</span></li>
+      <li><b>A person watches <em>every film.</em></b><span>Before it's sent to you.</span></li>
+      <li><b>Staged rooms are <em>always labelled.</em></b><span>"Virtually staged", for as long as they're on screen.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="teal">
+  <div class="wrap two">
+    <h2>For <em>photographers.</em></h2>
+    <div>
+      <div class="rows" style="margin-top:0">
+        <div class="row"><span class="t">We never contact <em>your agents.</em></span></div>
+        <div class="row"><span class="t">Your photos are used only <em>for the films you order.</em></span></div>
+        <a class="row" href="#"><span class="t">How the partnership works</span><span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Talk to <em>us.</em></h2>
+    <ul class="facts" style="font-size:1.25rem;margin-top:24px">
+      <li><a href="#" style="border-bottom:1px solid var(--teal)">evince.help@gmail.com</a></li>
+      <li><a href="#" style="border-bottom:1px solid var(--teal)">027 505 7536</a></li>
+    </ul>
+    <p class="lede">We reply within 2 hours during business hours.</p>
+    <a class="go" href="#" style="margin-top:20px">Pick your path <span class="ring"><svg class="arrow"><use href="#arr"/></svg></span></a>
+  </div>
+</section>
+
+<script>
+  (function () {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    document.querySelectorAll("video[data-inview]").forEach(function (v) {
+      v.muted = true;
+      new IntersectionObserver(function (e) { e[0].isIntersecting ? v.play().catch(function () {}) : v.pause(); }).observe(v);
+    });
+  })();
+</script>
+</body>
+</html>

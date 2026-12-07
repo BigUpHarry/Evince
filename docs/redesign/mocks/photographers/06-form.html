@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photographers: the form (#order), 3 ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f6f1e8; --surface: #fffdf9; --white: #fff; --ink: #1a1a1a; --muted: #5c5850;
+    --teal: #39998e; --deep: #1f5f58; --lsage: #a8d5cd; --sage: #7fbfb5; --butter: #ffdc7c;
+    --rule: rgba(26,26,26,.15); --err: #a3352b;
+    --ease: cubic-bezier(.22,1,.36,1);
+    --serif: "Newsreader", Georgia, serif; --sans: "Hanken Grotesk", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.6 var(--sans); overflow-x: hidden; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+  section.idea { padding: 104px 0 112px; }
+  @media (max-width: 640px) { section.idea { padding: 72px 0 80px; } }
+
+  /* Label bar (mock only) */
+  .bar { background: #232220; color: #eee9df; font-size: 14px; line-height: 1.45; padding: 12px 0; }
+  .bar .wrap { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .bar b { color: #fff; }
+  .bar button { font: inherit; font-size: 13px; color: #eee9df; background: none; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .bar button:hover { border-color: #fff; }
+
+  /* Type */
+  h2 { font: 350 clamp(2.1rem, 5vw, 3.4rem)/1.05 var(--serif); letter-spacing: -.02em; font-optical-sizing: auto; margin: 0; }
+  h2 em, .q em, .done-h em { font-weight: 300; font-style: italic; color: var(--deep); }
+  .lead { font-size: 19px; color: var(--muted); max-width: 30em; margin: 20px 0 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; color: var(--muted); }
+  .dots { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 10px; }
+  .dots li { display: flex; gap: 12px; align-items: baseline; }
+  .dots li::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--teal); transform: translateY(-3px); }
+  .link { text-decoration: underline; text-decoration-color: var(--teal); text-underline-offset: 4px; }
+
+  /* Inputs */
+  .field { display: block; }
+  .field + .field { margin-top: 18px; }
+  .lab { display: block; font-weight: 500; font-size: 15px; margin-bottom: 8px; }
+  .inp { display: block; width: 100%; min-height: 56px; border: 1px solid rgba(26,26,26,.2); border-radius: 12px; background: var(--white); padding: 0 16px; font: 18px var(--sans); color: var(--ink); outline: none; transition: border-color .2s, box-shadow .2s; }
+  .inp::placeholder { color: rgba(92,88,80,.65); }
+  .inp:focus-visible { border-color: var(--deep); box-shadow: 0 0 0 3px rgba(57,153,142,.35); }
+  .inp[aria-invalid="true"] { border-color: var(--err); }
+  .withpaste { display: flex; gap: 8px; }
+  .withpaste .inp { flex: 1; min-width: 0; }
+  .paste { flex: none; min-height: 56px; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(26,26,26,.2); background: var(--cream); font: 500 16px var(--sans); color: var(--ink); cursor: pointer; }
+  .paste:hover { border-color: rgba(26,26,26,.45); }
+  .hint { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+  .errmsg { font-size: 14px; font-weight: 500; color: var(--err); margin: 8px 0 0; }
+  .errmsg:empty { display: none; }
+
+  /* Round arrow button (house part) */
+  .go { display: inline-flex; align-items: center; gap: 14px; min-height: 48px; background: none; border: 0; padding: 0; font: 500 18px var(--sans); color: var(--ink); cursor: pointer; }
+  .go .ring { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--ink); background: var(--ink); color: var(--cream); transition: transform .5s var(--ease); }
+  .go:hover .ring, .go:focus-visible .ring { transform: rotate(-45deg); }
+  .go svg { width: 18px; height: 18px; }
+  .back { background: none; border: 0; font: 16px var(--sans); color: var(--muted); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; min-height: 44px; padding: 0; }
+  .back:hover { color: var(--ink); }
+
+  .contactlines { margin-top: 24px; color: var(--muted); }
+  .contactlines p { margin: 0 0 4px; }
+  .contactlines a { color: var(--ink); }
+  .fine { margin-top: 16px; font-size: 13px; color: var(--muted); }
+
+  .done-h { font: 350 clamp(1.8rem, 3.4vw, 2.5rem)/1.1 var(--serif); letter-spacing: -.02em; margin: 16px 0 0; }
+  .tick { width: 40px; height: 40px; color: var(--teal); }
+  [hidden] { display: none !important; }
+  .fadein { animation: fadein .5s var(--ease) both; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ============ A: one question at a time ============ */
+  .a-grid { display: grid; gap: 40px; margin-top: 0; }
+  @media (min-width: 900px) { .a-grid { grid-template-columns: 5fr 6fr; gap: 72px; align-items: start; } }
+  .a-card { border: 1px solid rgba(26,26,26,.1); background: var(--surface); border-radius: 28px; padding: 24px; }
+  @media (min-width: 640px) { .a-card { padding: 40px; } }
+  .prog { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+  .prog span { display: flex; gap: 4px; }
+  .prog i { width: 28px; height: 4px; border-radius: 4px; background: rgba(26,26,26,.15); transition: background .3s; }
+  .prog i.on { background: var(--teal); }
+  .q { display: block; font: 350 clamp(1.8rem, 3.6vw, 2.6rem)/1.1 var(--serif); letter-spacing: -.02em; margin: 24px 0 16px; }
+  .toggle { display: inline-flex; border: 1px solid var(--rule); background: var(--cream); border-radius: 999px; padding: 4px; margin-bottom: 12px; font-size: 14px; }
+  .toggle button { min-height: 36px; padding: 0 16px; border-radius: 999px; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; }
+  .toggle button[aria-checked="true"] { background: var(--ink); color: var(--cream); }
+  .a-nav { display: flex; align-items: center; gap: 16px; margin-top: 28px; }
+  .a-nav .go { margin-left: auto; }
+  .sofar { list-style: none; margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(26,26,26,.1); display: grid; gap: 6px; font-size: 14px; }
+  .sofar li { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); }
+  .sofar li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .sofar button { flex: none; background: none; border: 0; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 0; }
+  .orfwd { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--rule); font-size: 15px; color: var(--muted); }
+
+  /* ============ B: one sheet on the teal band ============ */
+  #idea-b { background: var(--deep); color: var(--cream); }
+  #idea-b h2 em, #idea-b .done-h em { color: var(--lsage); }
+  #idea-b .lead, #idea-b .muted, #idea-b .hint, #idea-b .contactlines, #idea-b .fine { color: rgba(246,241,232,.78); }
+  #idea-b .contactlines a { color: var(--cream); }
+  #idea-b .link { text-decoration-color: var(--lsage); }
+  #idea-b .lab { color: var(--cream); }
+  #idea-b .inp { border-color: transparent; }
+  #idea-b .inp:focus-visible { box-shadow: 0 0 0 3px var(--lsage); }
+  #idea-b .inp[aria-invalid="true"] { border-color: var(--butter); box-shadow: 0 0 0 2px var(--butter); }
+  #idea-b .errmsg { color: var(--butter); }
+  #idea-b .paste { background: rgba(246,241,232,.12); color: var(--cream); border-color: rgba(246,241,232,.35); }
+  #idea-b .go { color: var(--cream); }
+  #idea-b .go .ring { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  #idea-b .tick { color: var(--lsage); }
+  #idea-b .dots li::before { background: var(--lsage); }
+  .b-grid { display: grid; gap: 40px; }
+  @media (min-width: 900px) { .b-grid { grid-template-columns: 5fr 6fr; gap: 80px; align-items: start; } }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 28px; font-size: 15px; }
+  .facts span { display: inline-flex; align-items: center; gap: 14px; }
+  .facts span + span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--lsage); }
+  .b-two { display: grid; gap: 18px; margin-top: 18px; }
+  @media (min-width: 640px) { .b-two { grid-template-columns: 1fr 1fr; } }
+  .b-two .field + .field { margin-top: 0; }
+  .b-send { margin-top: 28px; }
+  details.fwd { margin-top: 28px; border-top: 1px solid rgba(246,241,232,.22); border-bottom: 1px solid rgba(246,241,232,.22); }
+  details.fwd summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; cursor: pointer; font-weight: 500; }
+  details.fwd summary::-webkit-details-marker { display: none; }
+  .plus { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(246,241,232,.5); display: grid; place-items: center; transition: transform .4s var(--ease); }
+  .plus svg { width: 16px; height: 16px; }
+  details[open] .plus { transform: rotate(45deg); }
+  .fwd-body { padding: 0 0 20px; }
+  .fwd-body ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .copyrow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 14px; }
+  .copyrow code { font: 500 17px var(--sans); background: rgba(246,241,232,.12); padding: 8px 12px; border-radius: 10px; word-break: break-all; }
+  .chip { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid currentColor; background: none; color: inherit; font: 500 15px var(--sans); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+
+  /* ============ C: two ways in, with your name on it ============ */
+  #idea-c { background: var(--white); }
+  #idea-c .inp { background: var(--white); }
+  .c-grid { display: grid; gap: 40px; }
+  @media (min-width: 900px) { .c-grid { grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; } }
+  .frame { position: relative; margin-top: 32px; border-radius: 20px; overflow: hidden; aspect-ratio: 16/9; background: #222; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .endcard { position: absolute; inset: auto 0 0 0; padding: 18px 20px; background: linear-gradient(to top, rgba(10,10,10,.72), rgba(10,10,10,0)); color: #fff; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .studio { font: 400 clamp(1.3rem, 3vw, 1.9rem)/1.05 var(--serif); letter-spacing: -.01em; overflow-wrap: anywhere; transition: opacity .25s; }
+  .studio small { display: block; font: 500 11px var(--sans); letter-spacing: .04em; opacity: .8; margin-top: 6px; }
+  .pill { flex: none; background: rgba(20,20,20,.8); color: #fff; font-size: 13px; padding: 5px 11px; border-radius: 999px; }
+  .cap { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+  .tabs { display: flex; border-bottom: 1px solid var(--rule); gap: 24px; }
+  .tabs button { background: none; border: 0; padding: 12px 0; margin-bottom: -1px; font: 500 17px var(--sans); color: var(--muted); border-bottom: 2px solid transparent; cursor: pointer; min-height: 48px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--teal); }
+  .panel { padding-top: 28px; }
+  .steps3 { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .steps3 li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .steps3 li::before { content: counter(s); width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; font: 400 18px var(--serif); }
+  .steps3 b { font-weight: 500; }
+  .steps3 p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+  #idea-c .copyrow code { background: var(--cream); }
+  .chip.dark { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="tick" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 20.5l5 5 9-10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ================================================================ A -->
+<div class="bar"><div class="wrap">
+  <span><b>A · One question at a time.</b> The /agents form's sibling: four short questions, gallery link first, because the gallery is the order. Cream.</span>
+  <button type="button" data-preview="a">Show success state</button>
+</div></div>
+
+<section class="idea" id="idea-a">
+  <div class="wrap a-grid">
+    <div>
+      <h2>Send us a recent gallery. <em>We'll make the film.</em></h2>
+      <p class="lead">Your free film and reel, in your branding, within 48 hours. Four quick questions, about a minute on your phone.</p>
+      <ul class="dots">
+        <li>One listing film and vertical reel from a gallery you've already delivered</li>
+        <li>A one page sheet you can send your agents</li>
+        <li>14 days to try it with them. No contract, no minimum.</li>
+      </ul>
+    </div>
+
+    <div>
+      <form class="a-card" id="a-form" novalidate>
+        <div class="prog" aria-live="polite"><span aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><b id="a-count" style="font-weight:400">Question 1 of 4</b></div>
+
+        <div class="a-step" data-step="0">
+          <label class="q" for="a-link">Paste a link to a <em>recent gallery.</em></label>
+          <div class="withpaste">
+            <input class="inp" id="a-link" name="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="pixieset.com/..." aria-describedby="a-link-hint a-err">
+            <button class="paste" type="button" data-paste="a-link">Paste</button>
+          </div>
+          <p class="hint" id="a-link-hint">Any link that opens the delivered gallery: Pixieset, Dropbox, Google Drive, your own site.</p>
+          <p class="orfwd">No link handy? Forward the gallery email to <a class="link" href="mailto:evince.help@gmail.com?subject=Free%20film%20gallery">evince.help@gmail.com</a> instead. That's the whole order.</p>
+        </div>
+
+        <div class="a-step" data-step="1" hidden>
+          <label class="q" for="a-name">What's your <em>name?</em></label>
+          <input class="inp" id="a-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="a-err">
+        </div>
+
+        <div class="a-step" data-step="2" hidden>
+          <label class="q" for="a-biz">What's your <em>business called?</em></label>
+          <input class="inp" id="a-biz" name="business" type="text" autocomplete="organization" autocapitalize="words" enterkeyhint="next" placeholder="Harbour Light Photography" aria-describedby="a-biz-hint a-err">
+          <p class="hint" id="a-biz-hint">The film carries your branding only. Never ours.</p>
+        </div>
+
+        <div class="a-step" data-step="3" hidden>
+          <label class="q" for="a-contact">How do we <em>reach you?</em></label>
+          <div class="toggle" role="radiogroup" aria-label="Reply by">
+            <button type="button" role="radio" aria-checked="false" data-by="tel">Phone</button>
+            <button type="button" role="radio" aria-checked="true" data-by="email">Email</button>
+          </div>
+          <input class="inp" id="a-contact" name="contact" type="email" inputmode="email" autocomplete="email" enterkeyhint="send" placeholder="you@yourstudio.co.nz" aria-describedby="a-err">
+        </div>
+
+        <p class="errmsg" id="a-err" role="alert"></p>
+
+        <div class="a-nav">
+          <button class="back" type="button" id="a-back" hidden>Back</button>
+          <button class="go" type="submit"><span id="a-go">Next</span><span class="ring" aria-hidden="true"><svg><use href="#arrow"/></svg></span></button>
+        </div>
+
+        <ul class="sofar" id="a-sofar" aria-label="Your answers so far" hidden></ul>
+      </form>
+
+      <div class="a-card fadein" id="a-done" role="status" hidden>
+        <svg class="tick" aria-hidden="true"><use href="#tick"/></svg>
+        <p class="done-h">Gallery received. <em>We're on it.</em></p>
+        <ul class="dots">
+          <li>We reply within 2 hours during business hours.</li>
+          <li>Your film and reel arrive in <b class="js-biz">your branding</b> within 48 hours. A person checks every shot.</li>
+          <li>With them, a one page sheet for your agents. Show it to three and we'll call you in a week to ask what they said.</li>
+        </ul>
+        <p class="small" style="margin-top:20px"><button class="back" type="button" data-reset="a">Start again (mock only)</button></p>
+      </div>
+
+      <div class="contactlines">
+        <p>We reply within 2 hours during business hours. Or call Harry on <a href="tel:+64275057536">027 505 7536</a>.</p>
+      </div>
+      <p class="fine">By sending a gallery you confirm you can use its photos. See our <a href="#" class="link">terms</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ B -->
+<div class="bar"><div class="wrap">
+  <span><b>B · One sheet on the teal band.</b> All four fields on one screen, gallery link on top, the forward-the-email route one tap away. Deep teal band, so the page ends on colour.</span>
+  <button type="button" data-preview="b">Show success state</button>
+</div></div>
+
+<section class="idea" id="idea-b">
+  <div class="wrap b-grid">
+    <div>
+      <h2>One gallery. <em>One free film.</em></h2>
+      <p class="lead">Send a gallery you've delivered recently. We make the listing film and vertical reel in your branding, and send them back within 48 hours.</p>
+      <div class="facts" aria-label="The short version"><span>Your branding only</span><span>No contract</span><span>No minimum</span><span>We never contact your agents</span></div>
+    </div>
+
+    <div>
+      <form id="b-form" novalidate>
+        <div class="field">
+          <label class="lab" for="b-link">Link to a recent gallery</label>
+          <div class="withpaste">
+            <input class="inp" id="b-link" name="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="pixieset.com/..." aria-describedby="b-link-err">
+            <button class="paste" type="button" data-paste="b-link">Paste</button>
+          </div>
+          <p class="errmsg" id="b-link-err"></p>
+        </div>
+        <div class="b-two">
+          <div class="field">
+            <label class="lab" for="b-name">Your name</label>
+            <input class="inp" id="b-name" name="name" type="text" autocomplete="name" autocapitalize="words" aria-describedby="b-name-err">
+            <p class="errmsg" id="b-name-err"></p>
+          </div>
+          <div class="field">
+            <label class="lab" for="b-biz">Business name</label>
+            <input class="inp" id="b-biz" name="business" type="text" autocomplete="organization" autocapitalize="words" aria-describedby="b-biz-err">
+            <p class="errmsg" id="b-biz-err"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lab" for="b-contact">Email or phone</label>
+          <input class="inp" id="b-contact" name="contact" type="text" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="b-contact-err">
+          <p class="errmsg" id="b-contact-err"></p>
+        </div>
+
+        <div class="b-send">
+          <button class="go" type="submit">Send my gallery<span class="ring" aria-hidden="true"><svg><use href="#arrow"/></svg></span></button>
+        </div>
+
+        <details class="fwd">
+          <summary>No link? Forward the gallery email instead. <span class="plus" aria-hidden="true"><svg><use href="#plus"/></svg></span></summary>
+          <div class="fwd-body">
+            <ol>
+              <li>Open the email your gallery went out in.</li>
+              <li>Forward it to us. Add your business name and a phone number.</li>
+              <li>That's the whole order.</li>
+            </ol>
+            <div class="copyrow">
+              <code>evince.help@gmail.com</code>
+              <button class="chip" type="button" data-copy="evince.help@gmail.com">Copy</button>
+              <a class="chip" href="mailto:evince.help@gmail.com?subject=Free%20film%20gallery">Open email</a>
+            </div>
+          </div>
+        </details>
+      </form>
+
+      <div class="fadein" id="b-done" role="status" hidden>
+        <svg class="tick" aria-hidden="true"><use href="#tick"/></svg>
+        <p class="done-h">Thanks. <em>Your gallery's with us.</em></p>
+        <ul class="dots">
+          <li>We reply within 2 hours during business hours.</li>
+          <li>Film and reel back within 48 hours, in <b class="js-biz">your branding</b>.</li>
+          <li>Nothing goes to your agents unless you send it.</li>
+        </ul>
+        <p class="small" style="margin-top:20px"><button class="back" type="button" data-reset="b" style="color:inherit">Start again (mock only)</button></p>
+      </div>
+
+      <div class="contactlines">
+        <p>We reply within 2 hours during business hours. Or call Harry on <a href="tel:+64275057536">027 505 7536</a>.</p>
+      </div>
+      <p class="fine">By sending a gallery you confirm you can use its photos. See our <a href="#" class="link">terms</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ C -->
+<div class="bar"><div class="wrap">
+  <span><b>C · Two ways in, your name on it.</b> Pick "paste a link" or "forward the email"; as you type your business name it appears on an example end card. White section.</span>
+  <button type="button" data-preview="c">Show success state</button>
+</div></div>
+
+<section class="idea" id="idea-c">
+  <div class="wrap c-grid">
+    <div>
+      <h2>Your gallery in, <em>your film out.</em></h2>
+      <p class="lead">Send one recent gallery however suits you. The free film comes back in your branding within 48 hours.</p>
+      <figure style="margin:0">
+        <div class="frame">
+          <img src="../media/22-wharf-road-poster.jpg" alt="Still from an example listing film" loading="lazy">
+          <div class="endcard">
+            <div class="studio"><span id="c-studio">Your Studio</span><small>PHOTOGRAPHY &amp; FILM</small></div>
+            <span class="pill">▶ Film · 1:33</span>
+          </div>
+        </div>
+        <figcaption class="cap" id="c-cap">Example only. Type your business name and see where it goes. Films carry your branding only.</figcaption>
+      </figure>
+    </div>
+
+    <div>
+      <div id="c-forms">
+        <div class="tabs" role="tablist" aria-label="How to send your gallery">
+          <button type="button" role="tab" id="c-tab-link" aria-controls="c-panel-link" aria-selected="true">Paste a link</button>
+          <button type="button" role="tab" id="c-tab-fwd" aria-controls="c-panel-fwd" aria-selected="false" tabindex="-1">Forward the email</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="c-panel-link" aria-labelledby="c-tab-link">
+          <form id="c-form" novalidate>
+            <div class="field">
+              <label class="lab" for="c-link">Link to a recent gallery</label>
+              <div class="withpaste">
+                <input class="inp" id="c-link" name="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="pixieset.com/..." aria-describedby="c-link-err">
+                <button class="paste" type="button" data-paste="c-link">Paste</button>
+              </div>
+              <p class="errmsg" id="c-link-err"></p>
+            </div>
+            <div class="field">
+              <label class="lab" for="c-biz">Business name</label>
+              <input class="inp" id="c-biz" name="business" type="text" autocomplete="organization" autocapitalize="words" aria-describedby="c-biz-err">
+              <p class="errmsg" id="c-biz-err"></p>
+            </div>
+            <div class="field">
+              <label class="lab" for="c-name">Your name</label>
+              <input class="inp" id="c-name" name="name" type="text" autocomplete="name" autocapitalize="words" aria-describedby="c-name-err">
+              <p class="errmsg" id="c-name-err"></p>
+            </div>
+            <div class="field">
+              <label class="lab" for="c-contact">Email or phone</label>
+              <input class="inp" id="c-contact" name="contact" type="text" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="c-contact-err">
+              <p class="errmsg" id="c-contact-err"></p>
+            </div>
+            <div style="margin-top:28px">
+              <button class="go" type="submit">Send my gallery<span class="ring" aria-hidden="true"><svg><use href="#arrow"/></svg></span></button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel" role="tabpanel" id="c-panel-fwd" aria-labelledby="c-tab-fwd" hidden>
+          <ol class="steps3">
+            <li><div><b>Find the gallery email</b><p>The one you sent your agent when you delivered.</p></div></li>
+            <li><div><b>Forward it to us</b>
+              <div class="copyrow" style="margin-top:8px">
+                <code>evince.help@gmail.com</code>
+                <button class="chip" type="button" data-copy="evince.help@gmail.com">Copy</button>
+              </div></div></li>
+            <li><div><b>Add your business name and number</b><p>That's the whole order. No form to fill.</p></div></li>
+          </ol>
+          <p style="margin-top:24px"><a class="chip dark" href="mailto:evince.help@gmail.com?subject=Free%20film%20gallery">Open my email</a></p>
+        </div>
+      </div>
+
+      <div class="fadein" id="c-done" role="status" hidden>
+        <svg class="tick" aria-hidden="true"><use href="#tick"/></svg>
+        <p class="done-h">Gallery received. <em>Your film's on its way.</em></p>
+        <ul class="dots">
+          <li>We reply within 2 hours during business hours.</li>
+          <li>Within 48 hours you'll have the film and reel with <b class="js-biz">your branding</b> on the end card, like the example.</li>
+          <li>Plus a one page sheet you can send your agents.</li>
+        </ul>
+        <p class="small" style="margin-top:20px"><button class="back" type="button" data-reset="c">Start again (mock only)</button></p>
+      </div>
+
+      <div class="contactlines">
+        <p>We reply within 2 hours during business hours. Or call Harry on <a href="tel:+64275057536">027 505 7536</a>.</p>
+      </div>
+      <p class="fine">By sending a gallery you confirm you can use its photos. See our <a href="#" class="link">terms</a>.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  const checks = {
+    link: (v) => /\S+\.\S+/.test(v) ? "" : "Paste a link to the gallery.",
+    name: (v) => v.trim() ? "" : "Add your name.",
+    business: (v) => v.trim() ? "" : "Add your business name. It goes on the film.",
+    contact: (v) => (/\S+@\S+\.\S+/.test(v) || v.replace(/\D/g, "").length >= 7) ? "" : "Add an email or phone number."
+  };
+
+  // Mock only: nothing is ever sent anywhere.
+  function done(id) {
+    const biz = ($("#" + id + "-biz") || {}).value;
+    $$("#" + id + "-done .js-biz").forEach((el) => { el.textContent = biz && biz.trim() ? biz.trim() + "'s branding" : "your branding"; });
+    const hide = id === "c" ? $("#c-forms") : $("#" + id + "-form");
+    hide.hidden = true;
+    const d = $("#" + id + "-done");
+    d.hidden = false;
+    d.setAttribute("tabindex", "-1");
+    d.focus({ preventScroll: true });
+    if (id === "c") $("#c-cap").textContent = "Example only. This is where your name goes on the film.";
+  }
+  function reset(id) {
+    const f = $("#" + id + "-form");
+    f.reset();
+    $$(".inp", f).forEach((i) => i.removeAttribute("aria-invalid"));
+    $$(".errmsg", f).forEach((e) => (e.textContent = ""));
+    (id === "c" ? $("#c-forms") : f).hidden = false;
+    $("#" + id + "-done").hidden = true;
+    if (id === "a") aGo(0);
+    if (id === "c") { $("#c-studio").textContent = "Your Studio"; $("#c-cap").textContent = "Example only. Type your business name and see where it goes. Films carry your branding only."; }
+  }
+  $$("[data-reset]").forEach((b) => b.addEventListener("click", () => reset(b.dataset.reset)));
+  $$("[data-preview]").forEach((b) => b.addEventListener("click", () => {
+    const id = b.dataset.preview;
+    const showing = !$("#" + id + "-done").hidden;
+    if (showing) { reset(id); b.textContent = "Show success state"; }
+    else { done(id); b.textContent = "Show the form"; $("#idea-" + id).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+  }));
+
+  // Paste buttons
+  $$("[data-paste]").forEach((b) => b.addEventListener("click", async () => {
+    const inp = $("#" + b.dataset.paste);
+    try { const t = await navigator.clipboard.readText(); if (t) { inp.value = t.trim(); inp.dispatchEvent(new Event("input")); } }
+    catch (e) { /* clipboard blocked */ }
+    inp.focus();
+  }));
+  // Copy buttons
+  $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1800); }
+    catch (e) { b.textContent = "Select and copy"; }
+  }));
+
+  /* ---- A: one at a time ---- */
+  const aForm = $("#a-form"), aSteps = $$(".a-step", aForm);
+  const aLabels = ["Gallery", "Name", "Business", "Contact"];
+  let aStep = 0;
+  function aGo(n, focus) {
+    aStep = n;
+    aSteps.forEach((s, i) => (s.hidden = i !== n));
+    $$(".prog i", aForm).forEach((b, i) => b.classList.toggle("on", i <= n));
+    $("#a-count").textContent = "Question " + (n + 1) + " of 4";
+    $("#a-go").textContent = n === 3 ? "Send my gallery" : "Next";
+    $("#a-back").hidden = n === 0;
+    $("#a-err").textContent = "";
+    const so = $("#a-sofar");
+    so.innerHTML = "";
+    so.hidden = n === 0;
+    aSteps.slice(0, n).forEach((s, i) => {
+      const inp = $(".inp", s);
+      const li = document.createElement("li");
+      const sp = document.createElement("span");
+      sp.textContent = inp.value; // text, never HTML
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.textContent = "Edit";
+      btn.setAttribute("aria-label", "Edit " + aLabels[i].toLowerCase());
+      btn.addEventListener("click", () => aGo(i, true));
+      li.append(sp, btn); so.append(li);
+    });
+    if (focus) $(".inp", aSteps[n]).focus();
+  }
+  $("#a-back").addEventListener("click", () => aGo(aStep - 1, true));
+  $$("[data-by]").forEach((b) => b.addEventListener("click", () => {
+    $$("[data-by]").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+    const c = $("#a-contact"), tel = b.dataset.by === "tel";
+    c.type = tel ? "tel" : "email"; c.inputMode = tel ? "tel" : "email"; c.autocomplete = tel ? "tel" : "email";
+    c.placeholder = tel ? "027 ..." : "you@yourstudio.co.nz";
+    c.focus();
+  }));
+  aForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const inp = $(".inp", aSteps[aStep]);
+    const msg = checks[inp.name](inp.value);
+    inp.setAttribute("aria-invalid", String(!!msg));
+    $("#a-err").textContent = msg;
+    if (msg) { inp.focus(); return; }
+    if (aStep < 3) aGo(aStep + 1, true); else done("a");
+  });
+
+  /* ---- B and C: whole form ---- */
+  ["b", "c"].forEach((id) => {
+    const f = $("#" + id + "-form");
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let first = null;
+      $$(".inp", f).forEach((inp) => {
+        const msg = checks[inp.name](inp.value);
+        inp.setAttribute("aria-invalid", String(!!msg));
+        $("#" + inp.id + "-err").textContent = msg;
+        if (msg && !first) first = inp;
+      });
+      if (first) first.focus(); else done(id);
+    });
+    $$(".inp", f).forEach((inp) => inp.addEventListener("input", () => {
+      if (inp.getAttribute("aria-invalid") === "true" && !checks[inp.name](inp.value)) {
+        inp.setAttribute("aria-invalid", "false");
+        $("#" + inp.id + "-err").textContent = "";
+      }
+    }));
+  });
+
+  /* ---- C: live end card and tabs ---- */
+  $("#c-biz").addEventListener("input", (e) => { $("#c-studio").textContent = e.target.value.trim() || "Your Studio"; });
+  const tabs = $$("#idea-c [role=tab]");
+  function pick(t) {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute("aria-selected", String(on));
+      x.tabIndex = on ? 0 : -1;
+      $("#" + x.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; pick(n); n.focus(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

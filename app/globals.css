@@ -37,6 +37,12 @@
   --sidebar-accent-foreground: #1a1a1a;
   --sidebar-border: #e0d9cc;
   --sidebar-ring: #39998e;
+  --surface: #fffdf9;
+  --ink: #1a1a1a;
+  --primary-deep: #2d7a71;
+  --primary-deeper: #1f5f58;
+  --sage: #7fbfb5;
+  --amber: #e8b04a;
 }
 
 .dark {
@@ -75,8 +81,9 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
-  --font-serif: var(--font-dm-serif), 'DM Serif Display', Georgia, serif;
+  --font-sans: var(--font-hanken), 'Hanken Grotesk', system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), 'Newsreader', Georgia, serif;
+  --font-wordmark: var(--font-dm-serif), 'DM Serif Display', Georgia, serif;
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -114,6 +121,12 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-deeper: var(--primary-deeper);
+  --color-sage: var(--sage);
+  --color-amber: var(--amber);
 }
 
 @layer base {
@@ -124,3 +137,80 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ---------- Premium layer ---------- */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Gradient seam: surface sections blend into the cream page instead of hard edges */
+.bg-surface-seam { background: linear-gradient(to bottom, var(--background), var(--surface) 160px, var(--surface) calc(100% - 160px), var(--background)); }
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+/* ---------- Loader (spec §4.1) ---------- */
+.site-loader {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: radial-gradient(600px 300px at 50% 45%, #fffaf0, var(--background));
+}
+.site-loader .loader-ring,
+.site-loader .loader-mark {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: loader-draw 1s cubic-bezier(.65,0,.35,1) forwards;
+}
+.site-loader .loader-mark { animation-delay: .25s; animation-duration: .8s; }
+@keyframes loader-draw { to { stroke-dashoffset: 0; } }
+.loader-word { display: flex; overflow: hidden; font-family: var(--font-dm-serif), Georgia, serif; font-size: 46px; line-height: 1.15; color: var(--ink); }
+.loader-word span { display: inline-block; transform: translateY(110%); animation: loader-rise .5s cubic-bezier(.65,0,.35,1) forwards; }
+@keyframes loader-rise { to { transform: none; } }
+.loader-bar { width: 140px; height: 2px; border-radius: 2px; background: var(--border); overflow: hidden; }
+.loader-bar i { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); animation: loader-fill 2s linear forwards; }
+@keyframes loader-fill { to { transform: scaleX(1); } }
+.site-loader.is-fading { transition: opacity .4s ease; opacity: 0; }
+/* Aperture: the logo fades and settles while the hole opens from the ring's centre. */
+.site-loader > * { transition: opacity .35s cubic-bezier(.22,1,.36,1), transform .35s cubic-bezier(.22,1,.36,1); }
+.site-loader.is-opening > * { opacity: 0; transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) {
+  .site-loader * { animation-duration: .01s !important; animation-delay: 0s !important; }
+}
+
+/* ---------- Worked with: rolling credits ---------- */
+.credits-window { mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
+.credits-roll { animation: credits-roll 18s linear infinite; }
+@keyframes credits-roll { to { transform: translateY(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .credits-window { height: auto; mask-image: none; -webkit-mask-image: none; }
+  .credits-roll { animation: none; }
+  .credits-roll > [aria-hidden] { display: none; }
+}
+
+/* ---------- Vimeo: crop letterboxing, player chrome is ours ---------- */
+.vimeo-fill iframe { position: absolute; inset: 0; width: 100%; height: 100%; transform: scale(1.35); transform-origin: center; pointer-events: none; }
+
+/* ---------- Social phone (spec §5.4b) ---------- */
+/* Hidden until animated; motion's inline opacity overrides these once each animation starts. */
+[data-social-state="idle"] :is([data-title], [data-rise], [data-text]),
+[data-social-state="playing"] :is([data-title], [data-rise], [data-text]) { opacity: 0; }
+[data-social-state="final"] [data-phone] { transform: rotate(90deg); }
+[data-social-state="final"] [data-phone-wrap] { height: var(--turned-h); }
+.phone-video { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); object-fit: cover; }
+
+/* ---------- CTA aurora ---------- */
+.cta-aurora {
+  position: absolute; inset: -20%; pointer-events: none; filter: blur(40px);
+  background:
+    radial-gradient(40% 50% at 30% 50%, rgba(57,153,142,.18), transparent 70%),
+    radial-gradient(35% 45% at 70% 55%, rgba(255,220,124,.28), transparent 70%);
+  animation: aurora 14s ease-in-out infinite alternate;
+}
+@keyframes aurora { from { transform: translate3d(-4%,-2%,0) rotate(0deg); } to { transform: translate3d(4%,3%,0) rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .cta-aurora { animation: none; } }
+
+/* /photographers partner spots: the open spots breathe gently (off with reduced motion). */
+@keyframes spot-breathe { to { background-color: rgb(255 220 124 / 0.16); } }

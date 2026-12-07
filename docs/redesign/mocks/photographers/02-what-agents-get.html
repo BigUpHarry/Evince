@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photographers: what your agents get</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&family=Hanken+Grotesk:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f1e8; --surface: #fffdf9; --white: #ffffff; --ink: #1a1a1a; --muted: #5c5850;
+    --teal: #39998e; --teal-deeper: #1f5f58; --sage-light: #a8d5cd; --sage: #7fbfb5; --butter: #ffdc7c;
+    --rule: rgba(26,26,26,.15);
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Hanken Grotesk", system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow-x: hidden; }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button, input { font: inherit; color: inherit; }
+
+  /* ---- Mock chrome (not page content) ---- */
+  .label { background: #1a1a1a; color: #f6f1e8; font-size: 14px; padding: 10px 24px; line-height: 1.4; }
+  .label b { font-weight: 600; }
+  .note { font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); border: 1px dashed var(--rule); padding: 10px 12px; margin-top: 40px; }
+  .on-teal .note { color: rgba(246,241,232,.7); border-color: rgba(246,241,232,.25); }
+
+  /* ---- Shared page parts ---- */
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 24px; width: 100%; }
+  .section { padding: 80px 0; }
+  @media (min-width: 768px) { .section { padding: 112px 0; } }
+  .on-white { background: var(--white); }
+  .on-teal { background: var(--teal-deeper); color: var(--bg); }
+
+  .h2 { font-family: "Newsreader", serif; font-optical-sizing: auto; font-weight: 350; letter-spacing: -0.02em; line-height: 1.04; font-size: clamp(2rem, 4.6vw, 3.5rem); margin: 0; }
+  .h2 em, .h3 em { font-weight: 300; font-style: italic; color: var(--teal-deeper); }
+  .on-teal .h2 em, .on-teal .h3 em { color: var(--sage-light); }
+  .h3 { font-family: "Newsreader", serif; font-optical-sizing: auto; font-weight: 350; letter-spacing: -0.015em; line-height: 1.1; font-size: clamp(1.5rem, 2.8vw, 2.25rem); margin: 0; }
+  .lede { margin: 16px 0 0; max-width: 46ch; font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .on-teal .lede { color: rgba(246,241,232,.8); }
+  .small { font-size: 14px; color: var(--muted); }
+  .on-teal .small { color: rgba(246,241,232,.7); }
+
+  .facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: rgba(26,26,26,.75); font-size: 16px; }
+  .facts li { display: flex; align-items: center; gap: 12px; }
+  .facts li + li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--teal); }
+  .on-teal .facts { color: rgba(246,241,232,.85); }
+  .on-teal .facts li + li::before { background: var(--sage-light); }
+  @media (min-width: 768px) { .facts { font-size: 18px; } }
+
+  .round { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid currentColor; transition: transform .5s var(--ease), background-color .5s var(--ease), color .5s var(--ease), border-color .5s var(--ease); }
+  .round svg { width: 18px; height: 18px; }
+  .cta { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; font-size: 17px; font-weight: 500; text-decoration: none; }
+  .cta:hover .round, .cta:focus-visible .round { transform: rotate(-45deg); background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .on-teal .cta:hover .round, .on-teal .cta:focus-visible .round { background: var(--bg); border-color: var(--bg); color: var(--teal-deeper); }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+  /* Film frames */
+  .frame { position: relative; overflow: hidden; border-radius: 16px; background: #222; }
+  .frame video, .frame img.fill { width: 100%; height: 100%; object-fit: cover; }
+  .landscape { aspect-ratio: 16 / 9; }
+  .phone { aspect-ratio: 9 / 19; border-radius: 28px; border: 6px solid var(--ink); background: var(--ink); }
+  .phone video { border-radius: 22px; }
+  .pill { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 999px; background: rgba(26,26,26,.75); color: #fff; font-size: 13px; line-height: 1.2; border: 0; cursor: pointer; }
+  .pill svg { width: 11px; height: 11px; }
+
+  /* Example studio branding burned into the film */
+  .brand { position: absolute; top: 12px; right: 12px; display: flex; align-items: center; gap: 8px; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.45); pointer-events: none; }
+  .brand .mono { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #fff; font: 500 11px/1 "Hanken Grotesk", sans-serif; letter-spacing: .02em; text-shadow: none; }
+  .brand .name { font-family: "Newsreader", serif; font-style: italic; font-size: 15px; line-height: 1.1; max-width: 18ch; }
+  .phone .brand { top: 16px; right: auto; left: 50%; transform: translateX(-50%); flex-direction: column; gap: 4px; text-align: center; }
+  .phone .brand .name { font-size: 12px; max-width: 14ch; }
+  .lower { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; background: linear-gradient(to top, rgba(0,0,0,.55), transparent); color: #fff; pointer-events: none; text-align: right; }
+  .lower b { display: block; font-family: "Newsreader", serif; font-weight: 400; font-size: 18px; line-height: 1.1; }
+  .lower span { font-size: 12px; opacity: .85; }
+  .phone .lower { text-align: center; padding-bottom: 56px; }
+  .example-tag { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .on-teal .example-tag { color: rgba(246,241,232,.7); }
+
+  /* Before/after staging slider */
+  .ba { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 16px; --p: 50%; user-select: none; touch-action: pan-y; }
+  .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ba .before { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+  .ba .handle { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+  .ba .handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .ba .handle::before { content: "\2039\00a0\203A"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 1; font-size: 18px; color: var(--ink); white-space: nowrap; }
+  .ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .ba .tag { position: absolute; bottom: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(26,26,26,.75); color: #fff; font-size: 12px; font-weight: 600; pointer-events: none; }
+  .ba .tag.l { left: 12px; } .ba .tag.r { right: 12px; }
+
+  /* ============ A: Gallery to film ============ */
+  .a-sheet { margin-top: 48px; }
+  .a-sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); font-size: 15px; color: var(--muted); }
+  .a-sheet-head b { color: var(--ink); font-weight: 500; }
+  .a-grid { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  @media (min-width: 768px) { .a-grid { grid-template-columns: repeat(8, 1fr); gap: 8px; } }
+  .a-grid li { position: relative; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .5s var(--ease), opacity .5s var(--ease); }
+  .a-grid img { width: 100%; height: 100%; object-fit: cover; }
+  .a-grid.cycling li { opacity: .55; }
+  .a-grid.cycling li.on { opacity: 1; outline-color: var(--teal); }
+  .a-arrow { display: flex; align-items: center; gap: 14px; margin: 28px 0; color: var(--teal-deeper); font-family: "Newsreader", serif; font-style: italic; font-size: 22px; }
+  .a-arrow::before, .a-arrow::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .a-arrow svg { width: 20px; height: 20px; transform: rotate(90deg); }
+  .a-films { display: grid; gap: 32px; align-items: end; }
+  @media (min-width: 768px) { .a-films { grid-template-columns: 1fr 230px; gap: 40px; } }
+  .a-reel { width: min(60vw, 240px); }
+  @media (min-width: 768px) { .a-reel { width: 230px; } }
+  .cap { margin-top: 14px; }
+  .cap h3 { margin: 0; font-family: "Newsreader", serif; font-weight: 400; font-size: 20px; }
+  .cap p { margin: 4px 0 0; max-width: 40ch; font-size: 15.5px; line-height: 1.55; color: var(--muted); }
+  .on-teal .cap p { color: rgba(246,241,232,.75); }
+  .a-stage { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--rule); display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 768px) { .a-stage { grid-template-columns: .8fr 1.2fr; gap: 56px; } }
+  .a-stage p { margin: 12px 0 0; max-width: 40ch; line-height: 1.6; color: var(--muted); }
+
+  /* ============ B: Put your name on it (teal band) ============ */
+  .b-top { display: grid; gap: 32px; align-items: end; }
+  @media (min-width: 900px) { .b-top { grid-template-columns: 1fr minmax(320px, 420px); gap: 56px; } }
+  .b-field label { display: block; font-size: 15px; color: rgba(246,241,232,.8); margin-bottom: 8px; }
+  .b-field input { width: 100%; min-height: 52px; padding: 10px 0; background: transparent; border: 0; border-bottom: 1px solid rgba(246,241,232,.45); color: var(--bg); font-family: "Newsreader", serif; font-size: 26px; letter-spacing: -0.01em; border-radius: 0; }
+  .b-field input::placeholder { color: rgba(246,241,232,.45); }
+  .b-field input:focus { outline: none; border-bottom-color: var(--sage-light); }
+  .b-field .small { margin-top: 8px; }
+  .b-films { margin-top: 48px; display: grid; gap: 28px; align-items: end; }
+  @media (min-width: 768px) { .b-films { grid-template-columns: 1fr 220px; gap: 40px; } }
+  .b-films .phone { width: min(56vw, 220px); border-color: #10322e; background: #10322e; }
+  @media (min-width: 768px) { .b-films .phone { width: 220px; } }
+  .b-promise { margin-top: 48px; display: grid; gap: 0; border-top: 1px solid rgba(246,241,232,.2); }
+  @media (min-width: 768px) { .b-promise { grid-template-columns: repeat(3, 1fr); } }
+  .b-promise div { padding: 20px 0; border-bottom: 1px solid rgba(246,241,232,.2); }
+  @media (min-width: 768px) { .b-promise div { border-bottom: 0; padding: 24px 24px 0 0; } .b-promise div + div { padding-left: 24px; border-left: 1px solid rgba(246,241,232,.2); } }
+  .b-promise b { display: block; font-family: "Newsreader", serif; font-weight: 400; font-size: 21px; line-height: 1.2; }
+  .b-promise span { display: block; margin-top: 4px; font-size: 15.5px; color: rgba(246,241,232,.75); }
+  .b-stage { margin-top: 56px; display: grid; gap: 24px; align-items: center; }
+  @media (min-width: 768px) { .b-stage { grid-template-columns: 1fr 1fr; gap: 48px; } }
+  .b-stage p { margin: 10px 0 0; max-width: 40ch; color: rgba(246,241,232,.8); line-height: 1.6; }
+
+  /* ============ C: What lands in your inbox (white) ============ */
+  .c-head { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .c-head { grid-template-columns: 1fr auto; align-items: end; } }
+  .c-from { font-size: 15px; color: var(--muted); line-height: 1.5; }
+  .c-from b { color: var(--ink); font-weight: 500; }
+  .c-list { margin-top: 40px; border-top: 1px solid var(--rule); }
+  .c-row { border-bottom: 1px solid var(--rule); }
+  .c-row summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 40px 1fr auto; gap: 4px 16px; align-items: center; padding: 20px 0; }
+  .c-row summary::-webkit-details-marker { display: none; }
+  .c-ico { grid-row: 1 / span 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--bg); color: var(--teal-deeper); }
+  .c-ico svg { width: 20px; height: 20px; }
+  .c-title { font-family: "Newsreader", serif; font-size: clamp(21px, 2.6vw, 28px); line-height: 1.15; letter-spacing: -0.01em; }
+  .c-meta { grid-column: 2; font-size: 14px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  .c-row summary .round { grid-column: 3; grid-row: 1 / span 2; }
+  .c-row summary .round svg { transition: transform .5s var(--ease); }
+  .c-row[open] summary .round svg { transform: rotate(45deg); }
+  .c-row summary:hover .round { background: var(--ink); color: var(--white); }
+  .c-body { padding: 0 0 32px; display: grid; gap: 24px; }
+  @media (min-width: 768px) { .c-body { padding-left: 56px; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; } }
+  .c-body p { margin: 0; color: var(--muted); line-height: 1.6; max-width: 42ch; }
+  .c-body ul { margin: 12px 0 0; padding: 0; list-style: none; }
+  .c-body li { position: relative; padding-left: 18px; margin-top: 6px; color: var(--muted); }
+  .c-body li::before { content: ""; position: absolute; left: 0; top: .65em; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+  .c-reel { width: min(56vw, 220px); }
+  .c-card { aspect-ratio: 16 / 9; border-radius: 16px; background: #10322e; color: var(--bg); display: grid; place-content: center; text-align: center; gap: 10px; padding: 24px; }
+  .c-card .mono { margin: 0 auto; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--bg); display: grid; place-items: center; font-size: 15px; font-weight: 500; }
+  .c-card b { font-family: "Newsreader", serif; font-style: italic; font-weight: 300; font-size: clamp(22px, 3vw, 30px); line-height: 1.1; }
+  .c-card span { font-size: 14px; opacity: .75; }
+  .c-foot { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; justify-content: space-between; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared SVG bits -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="film" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9.5l4.5 2.5-4.5 2.5z" fill="currentColor"/></symbol>
+  <symbol id="reel" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10l3.5 2-3.5 2z" fill="currentColor"/></symbol>
+  <symbol id="sofa" viewBox="0 0 24 24"><path d="M5 11V8a2 2 0 012-2h10a2 2 0 012 2v3M3 13a2 2 0 014 0v2h10v-2a2 2 0 014 0v4H3zM5 17v2M19 17v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="badge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 12.5l2 2 4-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- =========================================================
+     A · Gallery to film
+     ========================================================= -->
+<div class="label"><b>A · Gallery to film.</b> Cream. A contact sheet of "the gallery you delivered" sits above the film and reel it became, so a photographer sees their own kind of work turned into something new to sell, with their name on it.</div>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="h2">The gallery you shot. <em>The film your agents get.</em></h2>
+    <p class="lede">We make a landscape film and a vertical reel from the photos you already delivered. Your branding on both. Nothing new to shoot.</p>
+
+    <div class="a-sheet">
+      <div class="a-sheet-head"><span><b>Your delivered gallery</b> · 22 Wharf Road</span><span>8 of the photos used</span></div>
+      <ul class="a-grid" id="a-grid" aria-label="Gallery stills the film was made from">
+        <li><img src="../media/22-wharf-road-still-1.jpg" alt="" loading="lazy"></li>
+        <li><img src="../media/22-wharf-road-still-2.jpg" alt="" loading="lazy"></li>
+        <li><img src="../media/22-wharf-road-still-3.jpg" alt="" loading="lazy"></li>
+        <li><img src="../media/22-wharf-road-still-4.jpg" alt="" loading="lazy"></li>
+        <li><img src="../media/22-wharf-road-still-5.jpg" alt="" loading="lazy"></li>
+        <li><img src="../media/22-wharf-road-still-6.jpg" alt="" loading="lazy"></li>
+        <li><img src="../media/22-wharf-road-still-7.jpg" alt="" loading="lazy"></li>
+        <li><img src="../media/22-wharf-road-still-8.jpg" alt="" loading="lazy"></li>
+      </ul>
+    </div>
+
+    <div class="a-arrow" aria-hidden="true"><svg><use href="#arrow"/></svg>48 hours later</div>
+
+    <div class="a-films">
+      <div>
+        <div class="frame landscape">
+          <video src="../media/22-wharf-road.mp4" poster="../media/22-wharf-road-poster.jpg" muted loop playsinline preload="none" data-inview></video>
+          <div class="brand"><span class="mono">HL</span><span class="name">Harbour Light Photography</span></div>
+          <button class="pill" type="button" aria-label="Watch the 22 Wharf Road landscape film, 1:23"><svg><use href="#play"/></svg>Watch · 1:23</button>
+        </div>
+        <div class="cap">
+          <h3>The landscape film</h3>
+          <p>60 to 90 seconds, with captions and music. For the listing page, the agent's website and email.</p>
+        </div>
+      </div>
+      <div class="a-reel">
+        <div class="frame phone">
+          <video src="../media/22-wharf-road-reel.mp4" poster="../media/22-wharf-road-reel-poster.jpg" muted loop playsinline preload="none" data-inview></video>
+          <div class="brand"><span class="mono">HL</span><span class="name">Harbour Light Photography</span></div>
+          <button class="pill" type="button" aria-label="Watch the 22 Wharf Road vertical reel"><svg><use href="#play"/></svg>Watch</button>
+        </div>
+        <div class="cap">
+          <h3>The vertical reel</h3>
+          <p>25 to 30 seconds, made to fill the phone. For Instagram and TikTok.</p>
+        </div>
+      </div>
+    </div>
+    <span class="example-tag">"Harbour Light Photography" is an example. Your films carry your branding only.</span>
+
+    <ul class="facts" style="margin-top:32px" aria-label="Every partner film">
+      <li>Made from your photos</li><li>Your branding only</li><li>A person checks every shot</li><li>48 hours from the gallery</li>
+    </ul>
+
+    <div class="a-stage">
+      <div>
+        <h3 class="h3">Empty room? <em>Shown furnished.</em></h3>
+        <p>Empty rooms can be shown furnished. Each one says Virtually staged for as long as it is on screen. Nothing else in the home is changed.</p>
+      </div>
+      <div>
+        <div class="ba" data-ba>
+          <img src="../media/after-staging.jpg" alt="The same room, virtually staged with furniture" loading="lazy">
+          <img class="before" src="../media/before-staging.jpg" alt="An empty room, as photographed" loading="lazy">
+          <span class="handle" aria-hidden="true"></span>
+          <span class="tag l" aria-hidden="true">As shot</span>
+          <span class="tag r">Virtually staged</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the photo as shot with the virtually staged version">
+        </div>
+        <p class="small" style="margin-top:8px">Drag the handle, or use the arrow keys.</p>
+      </div>
+    </div>
+
+    <p class="note">Motion: when the section is in view, the contact sheet lights one still at a time (teal outline), every 1.4s, so the eye reads "these photos made that film". Off with reduced motion. Videos play only in view.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     B · Put your name on it
+     ========================================================= -->
+<div class="label"><b>B · Put your name on it.</b> Deep teal band. The photographer types their business name and watches it land on the film and the reel. Answers "would I put my name on this?" by letting them try.</div>
+
+<section class="section on-teal">
+  <div class="wrap">
+    <div class="b-top">
+      <div>
+        <h2 class="h2">Your films. <em>Your name on every frame.</em></h2>
+        <p class="lede">A landscape film and a vertical reel, made from your gallery and branded as your studio. Your agents see you, not us.</p>
+      </div>
+      <div class="b-field">
+        <label for="b-name">Try it with your business name</label>
+        <input id="b-name" type="text" maxlength="36" placeholder="Harbour Light Photography" autocomplete="organization">
+        <p class="small">Nothing is sent. This only changes the preview below.</p>
+      </div>
+    </div>
+
+    <div class="b-films">
+      <div>
+        <div class="frame landscape">
+          <video src="../media/22-wharf-road.mp4" poster="../media/22-wharf-road-poster.jpg" muted loop playsinline preload="none" data-inview></video>
+          <div class="brand"><span class="mono" data-mono>HL</span><span class="name" data-name>Harbour Light Photography</span></div>
+          <div class="lower"><b>22 Wharf Road</b><span>Presented by <span data-name>Harbour Light Photography</span></span></div>
+          <button class="pill" type="button" aria-label="Watch the 22 Wharf Road landscape film, 1:23"><svg><use href="#play"/></svg>Watch · 1:23</button>
+        </div>
+        <div class="cap"><h3>The landscape film</h3><p>60 to 90 seconds, with captions and music.</p></div>
+      </div>
+      <div>
+        <div class="frame phone">
+          <video src="../media/22-wharf-road-reel.mp4" poster="../media/22-wharf-road-reel-poster.jpg" muted loop playsinline preload="none" data-inview></video>
+          <div class="brand"><span class="mono" data-mono>HL</span><span class="name" data-name>Harbour Light Photography</span></div>
+          <div class="lower"><b>22 Wharf Road</b></div>
+          <button class="pill" type="button" aria-label="Watch the 22 Wharf Road vertical reel"><svg><use href="#play"/></svg>Watch</button>
+        </div>
+        <div class="cap"><h3>The vertical reel</h3><p>25 to 30 seconds, for Instagram and TikTok.</p></div>
+      </div>
+    </div>
+    <span class="example-tag">Example branding. On your films we use your own logo and colours.</span>
+
+    <div class="b-promise">
+      <div><b>Your branding only.</b><span>No Evince logo, no credit, nowhere in the film.</span></div>
+      <div><b>Your clients stay yours.</b><span>We never contact your agents.</span></div>
+      <div><b>Delivered as files.</b><span>You pass them on however you like.</span></div>
+    </div>
+
+    <div class="b-stage">
+      <div class="ba" data-ba>
+        <img src="../media/after-staging.jpg" alt="The same room, virtually staged with furniture" loading="lazy">
+        <img class="before" src="../media/before-staging.jpg" alt="An empty room, as photographed" loading="lazy">
+        <span class="handle" aria-hidden="true"></span>
+        <span class="tag l" aria-hidden="true">As shot</span>
+        <span class="tag r">Virtually staged</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the photo as shot with the virtually staged version">
+      </div>
+      <div>
+        <h3 class="h3">Empty rooms, <em>shown furnished.</em></h3>
+        <p>Staged rooms say Virtually staged for as long as they are on screen. Nothing else in the home is changed, so your photos stay honest.</p>
+        <p style="margin-top:28px"><a class="cta" href="#order">Send my gallery <span class="round" aria-hidden="true"><svg><use href="#arrow"/></svg></span></a></p>
+      </div>
+    </div>
+
+    <p class="note">Copy note (proposed): the "Delivered as files" line follows the brief; don't promise a neutral web address. The name field never leaves the page. Initials in the ring come from the typed name.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     C · What lands in your inbox
+     ========================================================= -->
+<div class="label"><b>C · What lands in your inbox.</b> White section. The delivery shown as a list of files, each row opening to preview it. Speaks partner to partner: here is exactly what you'll hand your agents.</div>
+
+<section class="section on-white">
+  <div class="wrap">
+    <div class="c-head">
+      <div>
+        <h2 class="h2">What you hand <em>your agents.</em></h2>
+        <p class="lede">For every gallery you send, this comes back within 48 hours, ready to pass on under your name.</p>
+      </div>
+      <p class="c-from">From: <b>Evince</b><br>To: <b>Harbour Light Photography</b> <span>(example)</span><br>Re: 22 Wharf Road, 4 files</p>
+    </div>
+
+    <div class="c-list">
+      <details class="c-row" open>
+        <summary>
+          <span class="c-ico" aria-hidden="true"><svg><use href="#film"/></svg></span>
+          <span class="c-title">The landscape film</span>
+          <span class="c-meta">harbour-light_22-wharf-rd_film.mp4 · 16:9 · 1:23</span>
+          <span class="round" aria-hidden="true"><svg><use href="#plus"/></svg></span>
+        </summary>
+        <div class="c-body">
+          <div class="frame landscape">
+            <video src="../media/22-wharf-road.mp4" poster="../media/22-wharf-road-poster.jpg" muted loop playsinline preload="none" data-inview></video>
+            <div class="brand"><span class="mono">HL</span><span class="name">Harbour Light Photography</span></div>
+            <button class="pill" type="button" aria-label="Watch the 22 Wharf Road landscape film, 1:23"><svg><use href="#play"/></svg>Watch · 1:23</button>
+          </div>
+          <div>
+            <p>60 to 90 seconds, made from your delivered photos, with captions and music.</p>
+            <ul><li>For the listing page, website and email</li><li>A person watches every film before it's sent</li><li>One revision round included</li></ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="c-row">
+        <summary>
+          <span class="c-ico" aria-hidden="true"><svg><use href="#reel"/></svg></span>
+          <span class="c-title">The vertical reel</span>
+          <span class="c-meta">harbour-light_22-wharf-rd_reel.mp4 · 9:16</span>
+          <span class="round" aria-hidden="true"><svg><use href="#plus"/></svg></span>
+        </summary>
+        <div class="c-body">
+          <div class="c-reel">
+            <div class="frame phone">
+              <video src="../media/22-wharf-road-reel.mp4" poster="../media/22-wharf-road-reel-poster.jpg" muted loop playsinline preload="none" data-inview></video>
+              <div class="brand"><span class="mono">HL</span><span class="name">Harbour Light Photography</span></div>
+              <button class="pill" type="button" aria-label="Watch the 22 Wharf Road vertical reel"><svg><use href="#play"/></svg>Watch</button>
+            </div>
+          </div>
+          <div>
+            <p>25 to 30 seconds, made to fill the phone. Same home, same photos, a second thing to sell.</p>
+            <ul><li>For Instagram and TikTok</li><li>Your branding at the start and end</li></ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="c-row">
+        <summary>
+          <span class="c-ico" aria-hidden="true"><svg><use href="#sofa"/></svg></span>
+          <span class="c-title">Staged rooms, labelled</span>
+          <span class="c-meta">inside the film · "Virtually staged" on screen</span>
+          <span class="round" aria-hidden="true"><svg><use href="#plus"/></svg></span>
+        </summary>
+        <div class="c-body">
+          <div>
+            <div class="ba" data-ba>
+              <img src="../media/after-staging.jpg" alt="The same room, virtually staged with furniture" loading="lazy">
+              <img class="before" src="../media/before-staging.jpg" alt="An empty room, as photographed" loading="lazy">
+              <span class="handle" aria-hidden="true"></span>
+              <span class="tag l" aria-hidden="true">As shot</span>
+              <span class="tag r">Virtually staged</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Compare the photo as shot with the virtually staged version">
+            </div>
+            <p class="small" style="margin-top:8px">Drag the handle, or use the arrow keys.</p>
+          </div>
+          <div>
+            <p>Empty rooms can be shown furnished. The label stays on screen for as long as the room does.</p>
+            <ul><li>Nothing else in the home is changed</li><li>Your original photo is never altered</li></ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="c-row">
+        <summary>
+          <span class="c-ico" aria-hidden="true"><svg><use href="#badge"/></svg></span>
+          <span class="c-title">Your branding, set once</span>
+          <span class="c-meta">logo · colours · end card</span>
+          <span class="round" aria-hidden="true"><svg><use href="#plus"/></svg></span>
+        </summary>
+        <div class="c-body">
+          <div class="c-card" aria-label="Example end card">
+            <span class="mono">HL</span>
+            <b>Harbour Light Photography</b>
+            <span>Example end card</span>
+          </div>
+          <div>
+            <p>Send your logo with your first gallery. Every film after that carries it, and only it.</p>
+            <ul><li>Films carry your branding only</li><li>We never contact your agents. Your clients stay yours.</li></ul>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="c-foot">
+      <ul class="facts" aria-label="Every delivery"><li>48 hours from the gallery</li><li>Delivered as files</li><li>One revision round</li></ul>
+      <a class="cta" href="#order">Send my gallery <span class="round" aria-hidden="true"><svg><use href="#arrow"/></svg></span></a>
+    </div>
+
+    <p class="note">"Harbour Light Photography" and the file names are examples. "Your original photo is never altered" and "send your logo with your first gallery" are proposed copy, Harry to confirm they match how onboarding works. First row open by default so a phone visitor sees a film without tapping.</p>
+  </div>
+</section>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Videos: play only while in view.
+  const vio = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const v = e.target;
+      if (e.isIntersecting && !reduce) { v.preload = "auto"; v.play().catch(() => {}); }
+      else v.pause();
+    }
+  }, { threshold: 0.35 });
+  document.querySelectorAll("video[data-inview]").forEach((v) => vio.observe(v));
+
+  // Before/after sliders.
+  document.querySelectorAll("[data-ba]").forEach((ba) => {
+    const input = ba.querySelector("input");
+    const set = () => ba.style.setProperty("--p", input.value + "%");
+    input.addEventListener("input", set); set();
+  });
+
+  // A: light the gallery stills one at a time while in view.
+  const grid = document.getElementById("a-grid");
+  if (grid && !reduce) {
+    const items = [...grid.children]; let i = 0, timer = null;
+    const tick = () => { items.forEach((li, n) => li.classList.toggle("on", n === i)); i = (i + 1) % items.length; };
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !timer) { grid.classList.add("cycling"); tick(); timer = setInterval(tick, 1400); }
+      else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; grid.classList.remove("cycling"); items.forEach((li) => li.classList.remove("on")); }
+    }, { threshold: 0.5 }).observe(grid);
+  }
+
+  // B: live business name on the film and reel.
+  const nameInput = document.getElementById("b-name");
+  if (nameInput) {
+    const fallback = "Harbour Light Photography";
+    nameInput.addEventListener("input", () => {
+      const name = nameInput.value.trim() || fallback;
+      const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+      document.querySelectorAll("[data-name]").forEach((el) => { el.textContent = name; });
+      document.querySelectorAll("[data-mono]").forEach((el) => { el.textContent = initials; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

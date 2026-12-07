@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick your path: A vs C</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#1a1a1a;font:13px 'Helvetica Neue',sans-serif;color:#fff}
+.bar{height:44px;display:flex;align-items:center;gap:10px;padding:0 14px}
+.bar button{font:inherit;background:transparent;color:#fff;border:1px solid #555;border-radius:7px;padding:5px 10px;cursor:pointer}
+.bar select{font:inherit;background:#2a2a2a;color:#fff;border:1px solid #555;border-radius:7px;padding:4px 8px}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:calc(100% - 44px);padding:0 8px 8px}
+.pane{position:relative;overflow:hidden;border-radius:8px;background:#f6f1e8}
+.pane h2{position:absolute;z-index:2;top:8px;left:8px;margin:0;font-size:12px;background:#1a1a1a;padding:4px 8px;border-radius:6px}
+iframe{border:0;transform-origin:0 0;position:absolute;top:0;left:0}
+</style></head><body>
+<div class="bar">
+  <b>Pick your path · A (split screen) vs C (switch)</b>
+  <button data-hash="">Both to top</button>
+  <button data-hash="#doors">Both to Pick your path</button>
+  <label>Width <select id="w"><option value="1280">Desktop 1280</option><option value="1440">Desktop 1440</option><option value="390">Phone 390</option></select></label>
+  <span style="opacity:.6">Each side is the full site; scroll inside it.</span>
+</div>
+<div class="panes">
+  <div class="pane"><h2>A · Split screen</h2><iframe id="a" title="Option A"></iframe></div>
+  <div class="pane"><h2>C · Switch</h2><iframe id="c" title="Option C"></iframe></div>
+</div>
+<script>
+const base='http://localhost:3100/';
+const urls={a:base+'?doors=a',c:base};
+let hash='';
+function layout(){
+  const W=+document.getElementById('w').value;
+  document.querySelectorAll('.pane').forEach(p=>{
+    const f=p.querySelector('iframe'); const s=p.clientWidth/W;
+    f.style.width=W+'px'; f.style.height=(p.clientHeight/s)+'px'; f.style.transform=`scale(${s})`;
+  });
+}
+function load(){ for(const k of ['a','c']) document.getElementById(k).src=urls[k]+(hash?(urls[k].includes('?')?'':'')+hash:'')+''; }
+document.querySelectorAll('[data-hash]').forEach(b=>b.onclick=()=>{hash=b.dataset.hash; for(const k of ['a','c']) document.getElementById(k).src=urls[k]+hash+'#'.slice(1)+ (hash?'':'') ; });
+document.getElementById('w').onchange=()=>{layout(); load()};
+addEventListener('resize',layout); layout(); load();
+</script></body></html>

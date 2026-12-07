@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Film section options</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--surface:#fffdf9;--ink:#1a1a1a;--muted:#5c5850;--teal:#39998e;--deeper:#1f5f58;--rule:rgba(26,26,26,.15)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+.label{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;font-size:13px;padding:8px 24px}
+.wrap{max-width:1152px;margin:0 auto;padding:0 24px}
+h2{font-family:'Newsreader',serif;font-weight:350;letter-spacing:-.02em;line-height:1.04;margin:0;font-size:clamp(30px,4.4vw,54px)}
+h2 em{font-weight:300;color:var(--deeper)}
+.muted{color:var(--muted)}
+video,img{display:block}
+
+/* ---- A: photos become the film (scroll) ---- */
+.A{height:260vh;position:relative}
+.A .stage{position:sticky;top:34px;height:calc(100vh - 34px);overflow:hidden}
+.A .head{position:absolute;left:0;right:0;top:7vh;text-align:center;padding:0 24px}
+.A .head p{margin:12px 0 0;font-size:17px}
+.A .ph{position:absolute;left:50%;top:56%;width:clamp(120px,17vw,220px);aspect-ratio:3/2;border-radius:6px;overflow:hidden;box-shadow:0 6px 20px -10px rgba(26,26,26,.4);will-change:transform}
+.A .ph img{width:100%;height:100%;object-fit:cover}
+.A .screen{position:absolute;left:50%;top:56%;width:min(86vw,860px);aspect-ratio:16/9;transform:translate(-50%,-50%);border-radius:14px;overflow:hidden;opacity:0}
+.A .screen video{width:100%;height:100%;object-fit:cover}
+.A .count{font-variant-numeric:tabular-nums}
+
+/* ---- B: what you send / what you get ---- */
+.B{padding:96px 0}
+.B .grid{display:grid;gap:28px;align-items:center;margin-top:40px}
+@media(min-width:900px){.B .grid{grid-template-columns:1fr auto 1.6fr;gap:36px}}
+.B .sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.B .sheet img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.B .arrow{font-size:30px;color:var(--teal);text-align:center}
+@media(max-width:899px){.B .arrow{transform:rotate(90deg)}}
+.B .film{border-radius:14px;overflow:hidden;aspect-ratio:16/9}
+.B .film video{width:100%;height:100%;object-fit:cover}
+.B .cap{margin-top:12px;font-size:15px}
+.B .cap b{color:var(--ink);font-weight:600}
+
+/* ---- C: screening ---- */
+.C{background:#141414;color:#f6f1e8;padding:88px 0 72px}
+.C h2{color:#f6f1e8}
+.C h2 em{color:#7fbfb5}
+.C .row{display:grid;gap:24px;margin-top:40px;align-items:end}
+@media(min-width:900px){.C .row{grid-template-columns:1fr 220px;gap:28px}}
+.C .wide{aspect-ratio:2.39/1;overflow:hidden;border-radius:4px}
+.C .wide video,.C .reel video{width:100%;height:100%;object-fit:cover}
+.C .reel{aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:6px solid #2a2a2a;max-width:220px}
+.C .credits{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:22px;font-size:14px;color:rgba(246,241,232,.65)}
+.C .credits b{color:#f6f1e8;font-weight:500}
+.C .tags{display:flex;gap:28px;margin-top:10px;font-size:13px;color:rgba(246,241,232,.55)}
+@media(max-width:899px){.C .reel{display:none}}
+
+@media(prefers-reduced-motion:reduce){.A{height:auto}.A .stage{position:static;height:auto}}
+</style></head><body>
+
+<div class="label" id="lab"><b>A · Photos become the film.</b> Pick a film:
+  <button data-k="40-tralee-terrace">40 Tralee Terrace</button>
+  <button data-k="bayleys-new-plymouth">Bayleys New Plymouth</button>
+  <button data-k="72-waiheke-road">72 Waiheke Road</button>
+  <button data-k="22-wharf-road">22 Wharf Road</button>
+</div>
+<section class="A" id="A">
+  <div class="stage">
+    <div class="head"><h2>From the listing photos <em>to one film.</em></h2><p class="muted">Scroll to watch it happen.</p></div>
+    <div id="photos"></div>
+    <div class="screen" id="screen"><video id="vid" muted loop playsinline autoplay></video></div>
+  </div>
+</section>
+<div style="height:60vh"></div>
+<script>
+const start=[[-.34,-.12,-6],[-.12,-.2,4],[.12,-.16,-3],[.34,-.1,5],[-.36,.16,3],[-.12,.22,-4],[.13,.2,6],[.35,.15,-5]];
+const ease=t=>1-Math.pow(1-t,3);
+const A=document.getElementById('A'),screen=document.getElementById('screen'),P=document.getElementById('photos'),vid=document.getElementById('vid');
+let phs=[];
+function load(k){
+  P.innerHTML=[1,2,3,4,5,6,7,8].map(i=>`<div class="ph"><img src="media/${k}-still-${i}.jpg" alt=""></div>`).join('');
+  phs=[...P.children]; vid.src=`media/${k}.mp4`; vid.play().catch(()=>{});
+  document.querySelectorAll('[data-k]').forEach(b=>b.style.cssText=b.dataset.k===k?'background:#fff;color:#1a1a1a':'');
+  history.replaceState(null,'','?film='+k);
+}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{load(b.dataset.k); window.scrollTo(0,0)});
+load(new URLSearchParams(location.search).get('film')||'40-tralee-terrace');
+function frame(){
+  const r=A.getBoundingClientRect(); const total=A.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/total));
+  const gather=ease(Math.min(1,p/0.6)), reveal=Math.min(1,Math.max(0,(p-0.5)/0.3));
+  phs.forEach((el,i)=>{const [x,y,rot]=start[i];
+    el.style.transform=`translate(calc(-50% + ${x*innerWidth*(1-gather)}px), calc(-50% + ${y*innerHeight*(1-gather)}px)) rotate(${rot*(1-gather)}deg) scale(${1+gather*0.6})`;
+    el.style.opacity=1-reveal;});
+  screen.style.opacity=reveal; screen.style.transform=`translate(-50%,-50%) scale(${0.85+0.15*reveal})`;
+  requestAnimationFrame(frame);
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(frame); else screen.style.opacity=1;
+</script>
+<style>#lab button{font:inherit;font-size:12px;margin-left:6px;padding:4px 10px;border-radius:6px;border:1px solid #555;background:transparent;color:#fff;cursor:pointer}
+@media(max-width:600px){.A .ph{width:34vw}}</style>
+</body></html>

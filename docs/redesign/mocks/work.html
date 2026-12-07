@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work section options</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--surface:#fffdf9;--ink:#1a1a1a;--muted:#5c5850;--teal:#39998e;--deeper:#1f5f58;--rule:rgba(26,26,26,.15)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+.label{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;font-size:13px;padding:8px 24px}
+.wrap{max-width:1152px;margin:0 auto;padding:0 24px}
+h2{font-family:'Newsreader',serif;font-weight:350;letter-spacing:-.02em;line-height:1.04;margin:0;font-size:clamp(32px,4.6vw,56px)}
+h2 em{font-weight:300;color:var(--deeper)}
+.sec{padding:96px 0}
+.meta{font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+video,img{display:block}
+.play{position:absolute;inset:auto auto 14px 14px;display:inline-flex;align-items:center;gap:8px;background:rgba(26,26,26,.72);color:#fff;border-radius:999px;padding:7px 14px 7px 10px;font-size:13px;backdrop-filter:blur(4px)}
+.play:before{content:"";width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+
+/* A: index with floating preview */
+.idx{margin-top:44px;border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule);cursor:pointer;transition:padding .5s cubic-bezier(.22,1,.36,1)}
+.row:hover{padding-left:14px}
+.row .t{font-family:'Newsreader',serif;font-size:clamp(28px,3.4vw,46px);line-height:1.05}
+.row .t em{font-weight:300;color:var(--deeper)}
+.row .rt{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row .meta{grid-column:1/-1}
+.row .thumb{display:none}
+@media(max-width:899px){.row .thumb{display:block;grid-column:1/-1;order:-1;aspect-ratio:16/9;border-radius:10px;overflow:hidden;position:relative}.row .thumb img{width:100%;height:100%;object-fit:cover}}
+#float{position:fixed;z-index:25;width:360px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .25s,transform .35s cubic-bezier(.22,1,.36,1);box-shadow:0 20px 50px -20px rgba(26,26,26,.5)}
+#float.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#float video{width:100%;height:100%;object-fit:cover}
+@media(max-width:899px){#float{display:none}}
+
+/* B: feature + bento */
+.feat{margin-top:44px;position:relative;aspect-ratio:21/9;border-radius:16px;overflow:hidden}
+@media(max-width:899px){.feat{aspect-ratio:16/10}}
+.feat video{width:100%;height:100%;object-fit:cover}
+.feat .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 22px;background:linear-gradient(transparent,rgba(26,26,26,.7));color:#fff;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.feat .cap .t{font-family:'Newsreader',serif;font-size:clamp(26px,3vw,40px)}
+.feat .cap .meta{color:rgba(255,255,255,.8)}
+.feat .cap .meta b{color:#fff}
+.bento{display:grid;gap:14px;margin-top:14px;grid-template-columns:1fr}
+@media(min-width:900px){.bento{grid-template-columns:1fr 1fr 0.62fr;grid-template-rows:auto auto}}
+.tile{position:relative;border-radius:14px;overflow:hidden;cursor:pointer}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover}
+.tile.land{aspect-ratio:16/10}
+.tile.reel{aspect-ratio:9/16}
+@media(min-width:900px){.tile.reel{grid-column:3;grid-row:1/span 2;aspect-ratio:auto}}
+@media(max-width:899px){.tile.reel{max-width:300px;justify-self:center;width:100%}}
+.tile .tag{position:absolute;top:12px;left:12px;background:var(--surface);color:var(--ink);font-size:12px;padding:5px 10px;border-radius:999px}
+.tcap{margin-top:8px}
+
+/* C: film strip */
+.strip{margin-top:40px;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(24px,calc((100vw - 1104px)/2)) 12px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.slide{flex:none;width:min(78vw,760px);scroll-snap-align:center}
+.slide .frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .5s}
+.slide:not(.active) .frame{transform:scale(.94);opacity:.55}
+.slide .frame img,.slide .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .t{font-family:'Newsreader',serif;font-size:26px;margin-top:14px}
+.ctrls{display:flex;gap:10px;margin-top:22px}
+.ctrls button{width:46px;height:46px;border-radius:50%;border:1px solid var(--ink);background:transparent;font-size:18px;cursor:pointer}
+.counter{margin-left:auto;font-size:14px;color:var(--muted);align-self:center;font-variant-numeric:tabular-nums}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:50;background:rgba(20,20,20,.92);display:none;place-items:center;padding:24px}
+#lb.on{display:grid}
+#lb video{max-width:min(1100px,100%);max-height:80vh;border-radius:10px}
+#lb .x{position:absolute;top:16px;right:20px;color:#fff;font-size:28px;background:none;border:0;cursor:pointer}
+#lb .m{color:rgba(255,255,255,.8);font-size:14px;margin-top:12px;text-align:center}
+</style></head><body>
+
+<div class="label"><b>A · The index.</b> One row per film, set like a credits list. Point at a row and the film plays in a small frame that follows you. Click for the full film. Phones show a still above each row.</div>
+<section class="sec"><div class="wrap">
+  <h2>Our <em>work.</em></h2>
+  <div class="idx" id="idx"></div>
+</div></section>
+<div id="float"><video muted loop playsinline></video></div>
+
+<div class="label"><b>B · Feature and grid.</b> One film playing big with its credits, then a grid of the rest, with the vertical reel standing tall beside them so both formats are on show.</div>
+<section class="sec"><div class="wrap">
+  <h2>Our <em>work.</em></h2>
+  <div class="feat" data-open="72-waiheke-road"><video src="media/72-waiheke-road.mp4" muted loop playsinline autoplay></video>
+    <div class="cap"><div><div class="t">72 Waiheke Road</div><div class="meta"><b>Waiheke Homes</b> · Waiheke Island</div></div><span class="play" style="position:static">Watch the film</span></div></div>
+  <div class="bento" id="bento"></div>
+</div></section>
+
+<div class="label"><b>C · Film strip.</b> Big films side by side you swipe or click through. The one in the middle plays, the others wait. A counter shows where you are.</div>
+<section class="sec"><div class="wrap"><h2>Our <em>work.</em></h2></div>
+  <div class="strip" id="strip"></div>
+  <div class="wrap ctrls"><button id="prev" aria-label="Previous film">←</button><button id="next" aria-label="Next film">→</button><span class="counter" id="count"></span></div>
+</section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Film"><button class="x" aria-label="Close">×</button><div><video controls playsinline></video><div class="m"></div></div></div>
+
+<script>
+const F=[
+ {k:'72-waiheke-road',t:'72 Waiheke Road',a:'Waiheke Homes',p:'Waiheke Island',r:'1:33'},
+ {k:'bayleys-new-plymouth',t:'New Plymouth home',a:'Bayleys',p:'New Plymouth',r:'1:41',demo:true},
+ {k:'22-wharf-road',t:'22 Wharf Road',a:'Waiheke Homes',p:'Waiheke Island',r:'1:23'},
+ {k:'40-tralee-terrace',t:'40 Tralee Terrace',a:'agency to confirm',p:'place to confirm',r:'0:44'},
+ {k:'11-pacific-parade',t:'11 Pacific Parade',a:'Waiheke Homes',p:'Waiheke Island',r:'1:37'},
+];
+const meta=f=>`<b>${f.a}</b> · ${f.p}`;
+// A
+const idx=document.getElementById('idx'),fl=document.getElementById('float'),fv=fl.querySelector('video');
+idx.innerHTML=F.map(f=>`<div class="row" data-open="${f.k}" data-k="${f.k}"><div class="thumb"><img src="media/${f.k}-poster.jpg" alt=""><span class="play">Play</span></div><div class="t">${f.t.replace(/(\S+)$/,'<em>$1</em>')}</div><div class="rt">${f.r}</div><div class="meta">${meta(f)}</div></div>`).join('');
+idx.querySelectorAll('.row').forEach(r=>{
+  r.addEventListener('mouseenter',()=>{fv.src=`media/${r.dataset.k}.mp4`;fv.play().catch(()=>{});fl.classList.add('on')});
+  r.addEventListener('mouseleave',()=>{fl.classList.remove('on');fv.pause()});
+  r.addEventListener('mousemove',e=>{fl.style.left=(e.clientX+200)+'px';fl.style.top=e.clientY+'px'});
+});
+// B
+document.getElementById('bento').innerHTML=
+ [F[1],F[3]].map(f=>`<div><div class="tile land" data-open="${f.k}"><img src="media/${f.k}-poster.jpg" alt=""><span class="play">${f.r}</span></div><div class="tcap meta"><b>${f.t}</b> · ${f.a}, ${f.p}</div></div>`).join('')+
+ `<div class="tile reel" data-open="22-wharf-road-reel"><video src="media/22-wharf-road-reel.mp4" muted loop playsinline autoplay></video><span class="tag">Vertical reel</span><span class="play">22 Wharf Road</span></div>`+
+ [F[2],F[4]].map(f=>`<div><div class="tile land" data-open="${f.k}"><img src="media/${f.k}-poster.jpg" alt=""><span class="play">${f.r}</span></div><div class="tcap meta"><b>${f.t}</b> · ${f.a}, ${f.p}</div></div>`).join('');
+// C
+const strip=document.getElementById('strip');
+strip.innerHTML=F.map((f,i)=>`<div class="slide" data-i="${i}"><div class="frame" data-open="${f.k}"><img src="media/${f.k}-poster.jpg" alt=""><video muted loop playsinline data-src="media/${f.k}.mp4"></video><span class="play">Watch · ${f.r}</span></div><div class="t">${f.t}</div><div class="meta">${meta(f)}</div></div>`).join('');
+const slides=[...strip.children];let cur=0;
+function activate(i){cur=i;slides.forEach((s,j)=>{s.classList.toggle('active',j===i);const v=s.querySelector('video');if(j===i){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()});document.getElementById('count').textContent=`${String(i+1).padStart(2,'0')} / ${String(F.length).padStart(2,'0')}`}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>.6)activate(+e.target.dataset.i)}),{root:strip,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+const go=d=>slides[Math.max(0,Math.min(F.length-1,cur+d))].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+prev.onclick=()=>go(-1);next.onclick=()=>go(1);activate(0);
+// lightbox
+const lb=document.getElementById('lb'),lv=lb.querySelector('video');
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o)return;const k=o.dataset.open;const f=F.find(x=>x.k===k);lv.src=`media/${k}.mp4`;lb.querySelector('.m').innerHTML=f?`${f.t} · ${f.a}, ${f.p}`:'22 Wharf Road · vertical reel';lb.classList.add('on');lv.play().catch(()=>{})});
+lb.querySelector('.x').onclick=()=>{lb.classList.remove('on');lv.pause()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('on');lv.pause()}});
+</script></body></html>
