@@ -20,6 +20,8 @@ const input =
  * Gallery link first, because the gallery is the order. Monthly volume is asked on the follow up call, not here.
  */
 export function PartnerRequestForm() {
+  // When the form first showed: answers faster than a person could type are treated as a bot.
+  const [openedAt] = useState(() => Date.now())
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
   const [error, setError] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
@@ -37,7 +39,7 @@ export function PartnerRequestForm() {
   async function onSubmit(values: PartnerRequestValues) {
     setStatus("submitting")
     setError(null)
-    const result = await submitLead("partner-request", values)
+    const result = await submitLead("partner-request", values, { openedAt })
     if (result.success) setStatus("success")
     else {
       setStatus("error")

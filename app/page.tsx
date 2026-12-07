@@ -1,3 +1,5 @@
+import type { Metadata } from "next"
+import { pageMeta } from "@/lib/page-meta"
 import { Header } from "@/components/site/header"
 import { Footer } from "@/components/site/footer"
 import { Loader } from "@/components/site/loader/loader"
@@ -10,6 +12,13 @@ import { WorkIndex } from "@/components/home/work-index"
 import { HowItWorksSteps } from "@/components/home/how-it-works-steps"
 import { OurStory } from "@/components/home/our-story"
 import { Closing } from "@/components/home/closing"
+
+
+export const metadata: Metadata = pageMeta(
+  "/",
+  "Listing Films for NZ Real Estate | Evince",
+  "Listing films and real estate video made from your listing photos. Live in 48 hours. No shoot.",
+)
 
 export default function Page() {
   return (

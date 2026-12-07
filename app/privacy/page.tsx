@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
+import { pageMeta } from "@/lib/page-meta"
 import { LegalPage } from "@/components/site/legal-page"
 import { CONTACT } from "@/lib/site-nav"
 
-export const metadata: Metadata = { title: "Privacy | Evince" }
+export const metadata: Metadata = pageMeta("/privacy", "Privacy | Evince", "What Evince collects, why, and who it is shared with.")
 
 export default function PrivacyPage() {
   return (

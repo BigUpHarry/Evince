@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMeta } from "@/lib/page-meta"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
@@ -6,10 +7,7 @@ import { Header } from "@/components/site/header"
 import { Footer } from "@/components/site/footer"
 import { CONTACT } from "@/lib/site-nav"
 
-export const metadata: Metadata = {
-  title: "Contact Evince | Listing Films NZ",
-  description: "Talk to Evince about listing films and real estate video, New Zealand wide.",
-}
+export const metadata: Metadata = pageMeta("/contact", "Contact Evince | Listing Films NZ", "Talk to Evince about listing films and real estate video, New Zealand wide.")
 
 const DOORS = [
   { href: "/agents", t: "I'm an agent", s: "Send a listing. Live in 48 hours." },

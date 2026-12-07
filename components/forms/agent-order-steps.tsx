@@ -39,6 +39,8 @@ export function AgentOrderSteps({ tier, extras }: { tier: OrderChoiceId | null; 
   const [step, setStep] = useState(0)
   const [by, setBy] = useState<"tel" | "email">("tel")
   const [choosing, setChoosing] = useState(false)
+  // When the form first showed: answers faster than a person could type are treated as a bot.
+  const [openedAt] = useState(() => Date.now())
   const [status, setStatus] = useState<LeadStatus>("idle")
   const [error, setError] = useState<string | null>(null)
   // Disabled until hydrated: a native submit before then would put the visitor's details in the URL.
@@ -82,7 +84,7 @@ export function AgentOrderSteps({ tier, extras }: { tier: OrderChoiceId | null; 
   async function onSubmit(values: AgentOrderValues) {
     setStatus("submitting")
     setError(null)
-    const result = await submitLead("agent-order", values)
+    const result = await submitLead("agent-order", values, { openedAt })
     if (result.success) setStatus("success")
     else {
       setStatus("error")
