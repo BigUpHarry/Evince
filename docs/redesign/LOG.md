@@ -64,3 +64,8 @@
 
 - The one-sentence section is replaced by three illustrated steps (option A of `docs/redesign/mocks/how.html`): the photos you send, the film being checked by a person, the film and vertical reel ready to publish. `components/home/how-it-works-steps.tsx`, content in `lib/how-it-works.ts` with tests.
 - First place on Home the vertical reel appears (as a still on a phone).
+
+## 7 Dec 2026 · Our story
+
+- Three designs compared in the page flow; Harry chose **B, the manifesto** (four big lines that light up as you scroll, then the founders' faces and "Meet the founders"). The founders' note and the story-plus-promise versions are kept in `components/home/our-story.tsx` in case he switches.
+- The old word-by-word reveal (`lib/our-story.ts` and its test) is removed; new test in `tests/unit/our-story.test.ts`.

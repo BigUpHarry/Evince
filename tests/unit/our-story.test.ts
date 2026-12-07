@@ -1,26 +1,21 @@
+import fs from "node:fs"
+import path from "node:path"
 import { describe, expect, it } from "vitest"
-import { STORY, plainText, pieces, isSpace, wordCount } from "@/lib/our-story"
 
-describe("our story copy", () => {
-  it("tells the new story in two paragraphs, verbatim", () => {
-    expect(STORY.map(plainText)).toEqual([
-      "Most listings never get a video. A shoot costs time and money that many listings can't justify.",
-      "Evince turns the photos a listing already has into a film that shows how the home feels to move through, with no film crew. Nothing in the home is changed, and a person watches every film before it goes out.",
-    ])
+const src = fs.readFileSync(path.resolve(__dirname, "../../components/home/our-story.tsx"), "utf8")
+
+describe("our story", () => {
+  it("keeps the trust lines", () => {
+    expect(src).toContain("Most listings never get a video.")
+    expect(src).toContain("Nothing in the home is changed, and a person watches every film.")
   })
-  it("highlights the three key phrases", () => {
-    const marked = STORY.flat().filter((t) => t.mark).map((t) => [t.text, t.mark])
-    expect(marked).toEqual([
-      ["never get a video", "teal"],
-      ["the photos a listing already has", "butter"],
-      ["a person watches every film", "teal"],
-    ])
+
+  it("links to the founders", () => {
+    expect(src).toContain('href="/about"')
+    expect(src).toContain("Meet the founders")
   })
-  it("splits text into words and preserved spaces", () => {
-    expect(pieces("a big  house")).toEqual(["a", " ", "big", "  ", "house"])
-    expect(isSpace("  ")).toBe(true)
-    expect(isSpace("big")).toBe(false)
-    // "." after the highlighted phrase is its own piece, so 17 words count as 18.
-    expect(wordCount(STORY[0])).toBe(18)
+
+  it("lights every line by default, so nothing stays faint without JavaScript", () => {
+    expect(src).toContain("useState(true)")
   })
 })
