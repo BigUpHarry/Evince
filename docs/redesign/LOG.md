@@ -121,3 +121,4 @@
 ## 7 Dec 2026: header button
 
 - The black "Pick your path" button is gone. Ideas in `docs/redesign/mocks/header/index.html`; Harry picked C on desktop (a serif link, last words in teal italic, thin teal underline) and B in the phone menu (a full width deep teal pill with an arrow).
+- Home logo roll no longer pauses on hover (Harry, 7 Dec 2026). Reduced motion still shows the logos as a still list.

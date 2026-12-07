@@ -183,7 +183,6 @@
 /* ---------- Worked with: rolling credits ---------- */
 .credits-window { mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
 .credits-roll { animation: credits-roll 18s linear infinite; }
-.credits-window:hover .credits-roll { animation-play-state: paused; }
 @keyframes credits-roll { to { transform: translateY(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .credits-window { height: auto; mask-image: none; -webkit-mask-image: none; }
