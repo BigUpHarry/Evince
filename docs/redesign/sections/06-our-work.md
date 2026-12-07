@@ -4,7 +4,9 @@
 
 **Research (studios such as Buck, Oddfellows, Giant Ant, Locomotive, Collins, Instrument):** few films shown well; a still first, video after; credits tied to each film; no testimonial carousels (proof sits on the work). Mockups: `docs/redesign/mocks/work.html`, compared in the page flow with `compare-work.html`.
 
-**Decided by Harry, 7 Dec 2026**
+**Changed by Harry, 7 Dec 2026 (later):** switched to **A, the index**, because too many films were playing on Home. Nothing plays until a visitor points at a row (desktop preview) or taps it. The film strip is kept in `components/home/work-strip.tsx`.
+
+**Decided by Harry, 7 Dec 2026 (first)**
 - Option C, the film strip (he liked A, the index, almost as much and may switch: `components/home/work-index.tsx` is kept ready).
 - Addresses only, no agency names.
 

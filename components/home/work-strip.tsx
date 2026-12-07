@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
 /**
  * "Our work" as a film strip: large films side by side to swipe or step through. The one in the middle plays
  * (muted, only while the strip is on screen); clicking any film opens it full size.
- * Harry chose this over the index on 7 Dec 2026 and may switch later (see components/home/work-index.tsx).
+ * NOT IN USE: Harry switched Home to the index (work-index.tsx) on 7 Dec 2026, as too many films were playing.
  */
 export function WorkStrip() {
   const stripRef = useRef<HTMLDivElement>(null)

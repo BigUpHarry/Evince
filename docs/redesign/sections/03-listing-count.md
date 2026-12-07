@@ -20,6 +20,8 @@
 
 ## Worked with (rolling credits, grey logos)
 
+**Changed by Harry, 7 Dec 2026 (later):** logos about twice as big, white on a **deep teal band** (`--primary-deeper`) to break up the cream; chosen over a white band. The box logos (Bayleys, Barfoot & Thompson) have white versions with the names showing in teal (`public/images/agencies/*-white.svg`).
+
 **Decided by Harry, 6 Dec 2026:** option 5 of the mockup, rolling credits, with grey logos instead of names (compared in `docs/redesign/mocks/credits.html`).
 
 - Heading: "Already rolling for agents at *these agencies.*"

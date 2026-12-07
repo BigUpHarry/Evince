@@ -6,7 +6,7 @@ import { ListingCount } from "@/components/home/listing-count"
 import { WorkedWith } from "@/components/home/worked-with"
 import { PhotosToFilm } from "@/components/home/photos-to-film"
 import { PickYourPath } from "@/components/home/pick-your-path"
-import { WorkStrip } from "@/components/home/work-strip"
+import { WorkIndex } from "@/components/home/work-index"
 import { HowItWorksSteps } from "@/components/home/how-it-works-steps"
 import { OurStory } from "@/components/home/our-story"
 import { Closing } from "@/components/home/closing"
@@ -21,7 +21,7 @@ export default function Page() {
         <ListingCount />
         <WorkedWith />
         <PickYourPath />
-        <WorkStrip />
+        <WorkIndex />
         <HowItWorksSteps />
         <OurStory />
         <Closing />

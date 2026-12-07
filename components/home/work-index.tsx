@@ -7,8 +7,9 @@ import { FilmLightbox } from "@/components/home/film-lightbox"
 import { WORK, type WorkFilm } from "@/lib/work"
 
 /**
- * NOT IN USE. "Our work" as a credits-style index: one row per film; on desktop a small preview follows the pointer.
- * Harry liked this as much as the film strip (7 Dec 2026) and may switch: swap <WorkStrip /> for <WorkIndex /> in app/page.tsx.
+ * "Our work" as a credits-style index: one row per film; on desktop a small preview follows the pointer, and nothing
+ * plays until you point at or tap a film. Harry switched to this from the film strip on 7 Dec 2026 (too many films
+ * playing on Home); the strip is kept in work-strip.tsx.
  */
 export function WorkIndex() {
   const [open, setOpen] = useState<WorkFilm | null>(null)
@@ -26,6 +27,7 @@ export function WorkIndex() {
             <li key={f.slug}>
               <button
                 type="button"
+                aria-label={`Watch ${f.title}, ${f.runtime}`}
                 onClick={() => setOpen(f)}
                 onMouseEnter={() => setHover(f)}
                 onMouseLeave={() => setHover(null)}
