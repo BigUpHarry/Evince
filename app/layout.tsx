@@ -9,7 +9,7 @@ import './globals.css'
 // Headings: Newsreader (optical sizes, italics). Body: Hanken Grotesk. DM Serif Display is kept for the "Evince" wordmark only.
 const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-newsreader" })
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" })
-const dmSerif = DM_Serif_Display({ weight: "400", subsets: ["latin"], variable: "--font-dm-serif" })
+const dmSerif = DM_Serif_Display({ weight: "400", subsets: ["latin", "latin-ext"], variable: "--font-dm-serif" })
 
 export const metadata: Metadata = {
   title: 'Listing Films for NZ Real Estate | Evince',

@@ -1,67 +1,47 @@
 import Link from "next/link"
-import { Mail, Linkedin, Phone } from "lucide-react"
 import { NAV_LINKS, LEGAL_LINKS, CONTACT } from "@/lib/site-nav"
-import { LogoMark } from "./logo"
+import { FooterWordmark } from "./footer-wordmark"
 
+/**
+ * Site footer: links and contact up top, then "Evince" set large across the bottom on white. The dot of the "i"
+ * bounces into place once per page load (Harry, 7 Dec 2026).
+ */
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-card">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <Link href="/" className="flex items-center gap-2.5 font-wordmark text-2xl text-foreground">
-            <LogoMark size={32} />
-            Evince
-          </Link>
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Listing films from the photos you already have.
+    <footer className="overflow-hidden border-t border-border bg-white">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="grid gap-8 pt-14 md:grid-cols-[1fr_auto_auto] md:gap-16">
+          <p className="max-w-[18ch] font-serif text-[1.6rem] leading-tight text-foreground">
+            Listing films from the photos <em className="font-light text-primary-deeper">you already have.</em>
           </p>
-          <ul className="mt-5 space-y-2.5 text-sm">
-            <li>
-              <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-primary">
-                <Mail size={16} aria-hidden />
-                {CONTACT.email}
-              </a>
+          <nav aria-label="Pages">
+            <ul className="space-y-2.5 text-[0.95rem]">
+              {NAV_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="transition-colors hover:text-primary">{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ul className="space-y-2.5 text-[0.95rem]">
+            <li><a href={`mailto:${CONTACT.email}`} className="transition-colors hover:text-primary">{CONTACT.email}</a></li>
+            <li><a href={CONTACT.phoneHref} className="transition-colors hover:text-primary">{CONTACT.phone}</a></li>
+            <li className="text-muted-foreground">
+              <nav aria-label="Legal" className="inline">
+                {LEGAL_LINKS.map((l, i) => (
+                  <span key={l.href}>
+                    {i ? " · " : ""}
+                    <Link href={l.href} className="transition-colors hover:text-primary">{l.label}</Link>
+                  </span>
+                ))}
+              </nav>
             </li>
-            <li>
-              <a href={CONTACT.phoneHref} className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-primary">
-                <Phone size={16} aria-hidden />
-                {CONTACT.phone}
-              </a>
-            </li>
-            {CONTACT.linkedin && (
-              <li>
-                <a href={CONTACT.linkedin} aria-label="Evince on LinkedIn" className="text-muted-foreground transition-colors hover:text-primary">
-                  <Linkedin size={16} />
-                </a>
-              </li>
-            )}
           </ul>
         </div>
-        <nav aria-label="Pages">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Pages</p>
-          <ul className="space-y-2.5 text-sm">
-            {NAV_LINKS.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="text-muted-foreground transition-colors hover:text-primary">{l.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="Legal">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Legal</p>
-          <ul className="space-y-2.5 text-sm">
-            {LEGAL_LINKS.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="text-muted-foreground transition-colors hover:text-primary">{l.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-      <div className="border-t border-border px-6 py-6">
-        <div className="mx-auto flex max-w-6xl flex-col gap-1 text-sm text-muted-foreground md:flex-row md:justify-between">
-          <p>Made in New Zealand. Serving New Zealand wide.</p>
-          <p>© 2026 Evince.</p>
+        <FooterWordmark animated className="mt-6 mb-4 text-[clamp(5.5rem,24vw,20rem)]" />
+        <div className="flex flex-wrap justify-between gap-1.5 border-t border-border py-5 text-[0.8rem] text-muted-foreground">
+          <span>Made in New Zealand. Serving New Zealand wide.</span>
+          <span>© 2026 Evince</span>
         </div>
       </div>
     </footer>

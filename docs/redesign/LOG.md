@@ -75,3 +75,9 @@
 - Five closings compared in the page flow; Harry chose **5, the film bookend** ("Ready when you are.", "Or talk to us" with the email and phone, the two door rows, 22 Wharf Road playing behind a cream fade). The four others are kept in `components/home/closing.tsx`.
 - `components/home/cta.tsx` (black pill buttons) removed from Home. Test in `tests/unit/closing.test.ts`; e2e heading updated.
 - Home is now: hero, photos to film, listing count, agency logos, Pick your path, Our work, How it works, Our story, closing, footer.
+
+## 7 Dec 2026 · Footer
+
+- Harry compared his footer with four ideas in the page flow and chose the big wordmark on solid white, with a bouncing dot on the "i". Tuned twice: from a staged roll-and-hop to a real bounce with no pauses, then quicker (about 1.2 s) with one tiny settle on the i instead of two recoil bounces. Plays once per page load only.
+- `components/site/footer.tsx` is now this footer on every page; `footer-wordmark.tsx` and `lib/wordmark-dot.ts` (tested) hold the dot. DM Serif Display now also loads its latin-ext subset for the dotless ı.
+- With this, every Home section has been redesigned: hero, photos to film, listing count, agency logos, Pick your path, Our work, How it works, Our story, closing, footer.
