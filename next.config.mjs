@@ -38,8 +38,11 @@ const nextConfig = {
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }]
   },
+  // Vercel resizes each photo to the screen it's shown on, as AVIF or WebP, at quality 90 (looks the same as the originals).
   images: {
-    unoptimized: true,
+    formats: ["image/avif", "image/webp"],
+    qualities: [90],
+    minimumCacheTTL: 2678400,
   },
   async redirects() {
     return [

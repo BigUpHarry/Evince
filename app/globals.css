@@ -214,3 +214,15 @@
 
 /* /photographers partner spots: the open spots breathe gently (off with reduced motion). */
 @keyframes spot-breathe { to { background-color: rgb(255 220 124 / 0.16); } }
+
+/* ---------- Page heroes (/agents, /photographers): the rise-in, run by the browser ----------
+   Same fade and 22px slide as before (0.9s, staggered 0.12s), but it starts at first paint instead of
+   waiting for the page's code, so the headline shows sooner (Google measures when it appears). */
+@keyframes hero-rise { from { opacity: 0; transform: translateY(22px); } }
+[data-hero-rise] { animation: hero-rise .9s cubic-bezier(.22,1,.36,1) both; }
+[data-hero-rise="1"] { animation-delay: .12s; }
+[data-hero-rise="2"] { animation-delay: .24s; }
+@media (prefers-reduced-motion: reduce) {
+  [data-hero-rise] { animation-name: hero-fade; }
+}
+@keyframes hero-fade { from { opacity: 0; } }

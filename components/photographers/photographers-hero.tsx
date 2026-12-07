@@ -1,23 +1,14 @@
 "use client"
 
-import { motion, type Variants } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import { HeroBackdrop } from "@/components/home/hero-backdrop"
 import { useToOrder } from "@/components/photographers/use-to-order"
-import { useReducedMotionSafe } from "@/components/site/use-reduced-motion-safe"
-import { EASE_OUT } from "@/lib/motion"
 
 const FILM = { src: "/videos/films/40-tralee-terrace.mp4", poster: "/images/films/40-tralee-terrace-poster.jpg" }
 
 /** /photographers hero (idea D, Harry 7 Dec 2026): a listing film behind the cream fade, as on Home and /agents. */
 export function PhotographersHero() {
-  const reduce = useReducedMotionSafe()
   const toOrder = useToOrder()
-  const rise: Variants = {
-    hidden: { opacity: 0, y: reduce ? 0 : 22 },
-    shown: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.9, delay: i * 0.12, ease: EASE_OUT } }),
-  }
-  const anim = { variants: rise, initial: "hidden", animate: "shown" } as const
 
   return (
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden pt-32 pb-12 md:pb-16">
@@ -27,17 +18,15 @@ export function PhotographersHero() {
       </div>
 
       <div className="relative z-10 mx-auto mt-auto w-full max-w-6xl px-6">
-        <motion.h1
-          {...anim}
-          custom={0}
+        <h1 data-hero-rise="0"
           className="font-serif text-[clamp(2.3rem,9.8vw,5.25rem)] leading-[1] font-[350] tracking-[-0.02em] text-foreground"
         >
           {/* Three lines at every width. */}
           <span className="block whitespace-nowrap">Add video to</span>{" "}
           <span className="block whitespace-nowrap">every shoot.</span>{" "}
           <em className="block pb-[0.06em] font-light whitespace-nowrap text-primary-deeper">Without filming it.</em>
-        </motion.h1>
-        <motion.div {...anim} custom={1} className="mt-6 grid gap-1 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-12">
+        </h1>
+        <div data-hero-rise="1" className="mt-6 grid gap-1 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-12">
           <p className="max-w-[34ch] text-[1.05rem] leading-relaxed text-foreground md:text-xl">
             We turn your delivered gallery into a listing film and vertical reel in your branding, in 48 hours. You sell it to your agents. We
             make it.
@@ -50,11 +39,9 @@ export function PhotographersHero() {
             <li aria-hidden className="hidden h-1 w-1 rounded-full bg-primary sm:block" />
             <li className="basis-full sm:basis-auto">New Zealand wide</li>
           </ul>
-        </motion.div>
+        </div>
 
-        <motion.a
-          {...anim}
-          custom={2}
+        <a data-hero-rise="2"
           href="#order"
           onClick={toOrder}
           className="group mt-9 grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 border-y border-ink/15 py-5 transition-[padding] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:pl-3 focus-visible:pl-3 motion-reduce:transition-none lg:mt-7"
@@ -69,7 +56,7 @@ export function PhotographersHero() {
           >
             <ArrowRight size={18} strokeWidth={1.6} />
           </span>
-        </motion.a>
+        </a>
       </div>
     </section>
   )
