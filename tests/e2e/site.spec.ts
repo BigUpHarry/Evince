@@ -97,12 +97,13 @@ test("home says what we are and splits visitors", async ({ page }) => {
   await expect(doors.nth(1)).toContainText("See films for agents")
 
   await expect(page.getByText("7 in 10 New Zealand listings have no video.")).toBeVisible()
-  await expect(page.getByRole("button", { name: /^Play / })).toHaveCount(3)
-
-  // The example films play on click: nothing loads from Vimeo until a play button is pressed.
-  await expect(page.locator('iframe[src*="vimeo"]')).toHaveCount(0)
-  await page.getByRole("button", { name: "Play Modern Family Residence" }).click()
-  await expect(page.locator('iframe[src*="vimeo"]')).toHaveCount(1)
+  // Our work: a film strip; any film opens full size in a dialog.
+  const work = page.locator("#work")
+  await expect(work.getByRole("button", { name: /^Watch / })).toHaveCount(5)
+  await work.getByRole("button", { name: /^Watch 72 Waiheke Road/ }).click()
+  await expect(page.getByRole("dialog", { name: "72 Waiheke Road" })).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(page.getByRole("dialog")).toHaveCount(0)
 
   await expect(page.getByRole("link", { name: "Meet the founders" })).toHaveAttribute("href", "/about")
   await expect(page.getByRole("heading", { name: "Ready to start?" })).toBeVisible()

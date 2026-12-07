@@ -7,7 +7,7 @@ import { ListingCount } from "@/components/home/listing-count"
 import { WorkedWith } from "@/components/home/worked-with"
 import { PhotosToFilm } from "@/components/home/photos-to-film"
 import { PickYourPath } from "@/components/home/pick-your-path"
-import { FilmRow } from "@/components/home/film-row"
+import { WorkStrip } from "@/components/home/work-strip"
 import { OurStory } from "@/components/home/our-story"
 import { Cta } from "@/components/home/cta"
 
@@ -21,7 +21,7 @@ export default function Page() {
         <ListingCount />
         <WorkedWith />
         <PickYourPath />
-        <FilmRow />
+        <WorkStrip />
         <Section heading="How it works">
           <p className="mx-auto max-w-2xl text-center text-xl leading-relaxed text-muted-foreground md:text-2xl">
             Send us the photos. We make and check the film. You publish it.

@@ -52,3 +52,10 @@
 - `components/home/pick-your-path.tsx` (tabs with arrow keys, Home and End), content in `lib/doors.ts` with tests (no "free" or prices for agents, 48 hours only, films on disk). Agent link is now "See films for agents" (no prices).
 - The Home e2e test is updated to the new page (no price line, 7 in 10, the switch, three example films). It has not been run yet: run `pnpm test:e2e` with the dev server stopped.
 - Later the same day Harry compared C with A (the split screen) side by side in the full page flow and chose **A**. The switch was removed; `components/home/pick-your-path.tsx` is now the split screen, using the same `lib/doors.ts` content. The e2e Home test is updated to match (still not run).
+
+## 7 Dec 2026 · Our work
+
+- Research on how studios show work, three mockups (index, feature + grid with the vertical reel, film strip), then all three built into Home behind a temporary switch and compared side by side in the page flow. Harry chose the **film strip** for now; the index is kept in `components/home/work-index.tsx` in case he switches.
+- Addresses only, no agencies. `lib/work.ts` with tests; `components/home/work-strip.tsx` and `film-lightbox.tsx` (native dialog). The old three-film Vimeo row (`film-row.tsx`) is removed from Home.
+- Saved the vertical reel of 22 Wharf Road (`public/videos/films/22-wharf-road-reel.mp4`, 0–66.6 s, before the agent card).
+- Home e2e test updated (still not run).
