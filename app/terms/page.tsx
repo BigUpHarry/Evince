@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
+import { pageMeta } from "@/lib/page-meta"
 import { LegalPage } from "@/components/site/legal-page"
 import { CONTACT } from "@/lib/site-nav"
 
-export const metadata: Metadata = { title: "Terms | Evince" }
+export const metadata: Metadata = pageMeta("/terms", "Terms | Evince", "The terms for ordering listing films from Evince.")
 
 export default function TermsPage() {
   return (

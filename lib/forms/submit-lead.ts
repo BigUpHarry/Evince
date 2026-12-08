@@ -7,6 +7,7 @@ import {
   type AgentOrderValues,
   type PartnerRequestValues,
 } from "@/lib/forms/lead-schemas"
+import { noteSend, overLimit, readSends, tooFast } from "@/lib/forms/bot-guard"
 
 // Web3Forms rejects server-side calls on the free plan ("Use our API in client
 // side"), so this runs in the browser. The access key is public by design.
@@ -14,6 +15,8 @@ const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit"
 
 export type LeadKind = "agent-order" | "partner-request"
 export type LeadResult = { success: true } | { success: false; error: string }
+
+export const LEAD_LIMIT = `You've sent a few already. If something went wrong, please call Harry on ${CONTACT.phone}.`
 
 export const LEAD_ERROR = `We couldn't send that just now. Please call Harry on ${CONTACT.phone} or email ${CONTACT.email}.`
 
@@ -59,16 +62,22 @@ export function buildLeadPayload(
   }
 }
 
-export function submitLead(kind: "agent-order", values: AgentOrderValues): Promise<LeadResult>
-export function submitLead(kind: "partner-request", values: PartnerRequestValues): Promise<LeadResult>
+/** openedAt: when the form first showed, for the too-fast check. */
+export type LeadOptions = { openedAt?: number }
+
+export function submitLead(kind: "agent-order", values: AgentOrderValues, opts?: LeadOptions): Promise<LeadResult>
+export function submitLead(kind: "partner-request", values: PartnerRequestValues, opts?: LeadOptions): Promise<LeadResult>
 export async function submitLead(
   kind: LeadKind,
   values: AgentOrderValues | PartnerRequestValues,
+  opts: LeadOptions = {},
 ): Promise<LeadResult> {
   const parsed =
     kind === "agent-order" ? agentOrderSchema.safeParse(values) : partnerRequestSchema.safeParse(values)
   if (!parsed.success) return { success: false, error: LEAD_ERROR }
-  if (parsed.data.botcheck) return { success: true }
+  // Bots: a filled honeypot or an instant answer gets a quiet "success" and nothing is sent.
+  if (parsed.data.botcheck || tooFast(opts.openedAt)) return { success: true }
+  if (overLimit(readSends())) return { success: false, error: LEAD_LIMIT }
 
   const key = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
   if (!key) {
@@ -92,6 +101,7 @@ export async function submitLead(
       console.error("Web3Forms submission failed", result)
       return { success: false, error: LEAD_ERROR }
     }
+    noteSend()
     return { success: true }
   } catch (error) {
     console.error("Web3Forms submission error", error)

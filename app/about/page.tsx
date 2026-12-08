@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMeta } from "@/lib/page-meta"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
@@ -7,10 +8,7 @@ import { Footer } from "@/components/site/footer"
 import { CONTACT } from "@/lib/site-nav"
 import { cn } from "@/lib/utils"
 
-export const metadata: Metadata = {
-  title: "About Evince | Real Estate Film Makers NZ",
-  description: "Meet the two founders behind Evince listing films.",
-}
+export const metadata: Metadata = pageMeta("/about", "About Evince | Real Estate Film Makers NZ", "Meet the two founders behind Evince listing films.")
 
 const FOUNDERS = [
   { name: "Harry Wood", photo: "/images/founders/harry.jpg", linkedin: "https://www.linkedin.com/in/harry-wood-a959ab337/" },

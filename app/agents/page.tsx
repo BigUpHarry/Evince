@@ -1,5 +1,6 @@
 import { Suspense } from "react"
 import type { Metadata } from "next"
+import { pageMeta } from "@/lib/page-meta"
 import { Header } from "@/components/site/header"
 import { Footer } from "@/components/site/footer"
 import { AgentsHero } from "@/components/agents/agents-hero"
@@ -9,10 +10,7 @@ import { PromiseRows } from "@/components/agents/promises"
 import { HowThread } from "@/components/agents/how-thread"
 import { AgentOrderSteps, AgentOrderStepsFromUrl } from "@/components/forms/agent-order-steps"
 
-export const metadata: Metadata = {
-  title: "Listing Films for Agents | Evince",
-  description: "A listing film and vertical reel for every listing, from photos you already have. Live in 48 hours. No shoot.",
-}
+export const metadata: Metadata = pageMeta("/agents", "Listing Films for Agents | Evince", "A listing film and vertical reel for every listing, from photos you already have. Live in 48 hours. No shoot.")
 
 export default function AgentsPage() {
   return (

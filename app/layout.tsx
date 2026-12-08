@@ -4,6 +4,8 @@ import { Analytics } from '@vercel/analytics/next'
 import { GrainOverlay } from '@/components/site/grain-overlay'
 import { SmoothScroll } from '@/components/site/smooth-scroll'
 import { RevealOffHome } from '@/components/site/loader/reveal-off-home'
+import { StructuredData } from '@/components/site/structured-data'
+import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
 // Headings: Newsreader (optical sizes, italics). Body: Hanken Grotesk. DM Serif Display is kept for the "Evince" wordmark only.
@@ -12,6 +14,7 @@ const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" })
 const dmSerif = DM_Serif_Display({ weight: "400", subsets: ["latin", "latin-ext"], variable: "--font-dm-serif" })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Listing Films for NZ Real Estate | Evince',
   description:
     'Listing films and real estate video made from your listing photos. Live in 48 hours. No shoot.',
@@ -30,8 +33,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${hanken.variable} ${dmSerif.variable}`}>
+    <html lang="en-NZ" className={`${newsreader.variable} ${hanken.variable} ${dmSerif.variable}`}>
       <body className="font-sans antialiased" suppressHydrationWarning>
+        <StructuredData />
         <noscript>
           <style>{".site-loader{display:none}"}</style>
         </noscript>

@@ -17,7 +17,8 @@ const SKIP = [
   "lib/how-it-works-timeline.ts",
   "lib/session-flag.ts",
 ]
-const AI_ALLOWED = ["app/terms/page.tsx", "app/privacy/page.tsx"]
+// robots.ts names the AI crawlers it lets in; it is read by crawlers, not people.
+const AI_ALLOWED = ["app/terms/page.tsx", "app/privacy/page.tsx", "app/robots.ts"]
 // Harry, 6 Dec 2026: no pricing on the site for now. Home, /agents and /photographers are clear.
 const HOME_FILES = ["app/page.tsx", "components/home/", "components/site/"]
 const AGENT_FILES = ["app/agents/", "components/agents/", "components/forms/agent-order-steps.tsx", "lib/agent-films.ts"]
