@@ -48,8 +48,8 @@ export function PrimaryCta({
       style={{ x, y }}
       className={cn(
         "inline-flex items-center justify-center rounded-2xl bg-ink font-bold text-white",
-        "shadow-[0_14px_30px_-12px_rgba(26,26,26,.5)] transition-[box-shadow,transform] duration-300",
-        "hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-10px_rgba(57,153,142,.65)]",
+        "shadow-[0_0.875rem_1.875rem_-0.75rem_rgba(26,26,26,.5)] transition-[box-shadow,transform] duration-300",
+        "hover:-translate-y-0.5 hover:shadow-[0_1.125rem_2.5rem_-0.625rem_rgba(57,153,142,.65)]",
         size === "lg" ? "px-8 py-4 text-lg" : "px-5 py-2.5 text-sm",
         className,
       )}

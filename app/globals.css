@@ -149,15 +149,15 @@
 }
 
 /* Gradient seam: surface sections blend into the cream page instead of hard edges */
-.bg-surface-seam { background: linear-gradient(to bottom, var(--background), var(--surface) 160px, var(--surface) calc(100% - 160px), var(--background)); }
+.bg-surface-seam { background: linear-gradient(to bottom, var(--background), var(--surface) 10rem, var(--surface) calc(100% - 10rem), var(--background)); }
 
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 
 /* ---------- Loader (spec §4.1) ---------- */
 .site-loader {
   position: fixed; inset: 0; z-index: 100;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-  background: radial-gradient(600px 300px at 50% 45%, #fffaf0, var(--background));
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.125rem;
+  background: radial-gradient(37.5rem 18.75rem at 50% 45%, #fffaf0, var(--background));
 }
 .site-loader .loader-ring,
 .site-loader .loader-mark {
@@ -166,10 +166,10 @@
 }
 .site-loader .loader-mark { animation-delay: .25s; animation-duration: .8s; }
 @keyframes loader-draw { to { stroke-dashoffset: 0; } }
-.loader-word { display: flex; overflow: hidden; font-family: var(--font-dm-serif), Georgia, serif; font-size: 46px; line-height: 1.15; color: var(--ink); }
+.loader-word { display: flex; overflow: hidden; font-family: var(--font-dm-serif), Georgia, serif; font-size: 2.875rem; line-height: 1.15; color: var(--ink); }
 .loader-word span { display: inline-block; transform: translateY(110%); animation: loader-rise .5s cubic-bezier(.65,0,.35,1) forwards; }
 @keyframes loader-rise { to { transform: none; } }
-.loader-bar { width: 140px; height: 2px; border-radius: 2px; background: var(--border); overflow: hidden; }
+.loader-bar { width: 8.75rem; height: 2px; border-radius: 2px; background: var(--border); overflow: hidden; }
 .loader-bar i { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); animation: loader-fill 2s linear forwards; }
 @keyframes loader-fill { to { transform: scaleX(1); } }
 .site-loader.is-fading { transition: opacity .4s ease; opacity: 0; }
@@ -226,3 +226,12 @@
   [data-hero-rise] { animation-name: hero-fade; }
 }
 @keyframes hero-fade { from { opacity: 0; } }
+
+/* ---------- Wide screens (Harry, 8 Dec 2026) ----------
+   Up to 1440px wide nothing changes. Wider than that, the whole page grows with the window, like a browser
+   zoom, so a big monitor shows the same layout as a laptop instead of a small column in empty space.
+   Sizes are in rem so they follow this; media queries still use the browser's own 16px, so breakpoints don't move.
+   Stops growing at 175% (about 2520px wide). The 100% floor keeps a reader's larger default font. */
+@media (min-width: 1440px) {
+  html { font-size: clamp(100%, calc(100vw / 90), 175%); }
+}

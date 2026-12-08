@@ -26,7 +26,7 @@ function Ring({ dark }: { dark?: boolean }) {
       aria-hidden
       className={`grid h-12 w-12 flex-none place-items-center rounded-full border transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-45 ${dark ? "border-background group-hover:bg-background group-hover:text-ink" : "border-ink group-hover:bg-ink group-hover:text-background"}`}
     >
-      <ArrowRight size={18} strokeWidth={1.6} />
+      <ArrowRight size="1.125rem" strokeWidth={1.6} />
     </span>
   )
 }
@@ -74,7 +74,7 @@ function Heading({ dark, children }: { dark?: boolean; children?: React.ReactNod
 
 function Split({ dark }: { dark?: boolean }) {
   return (
-    <div className="relative z-10 mx-auto grid max-w-6xl items-end gap-11 px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-[72px]">
+    <div className="relative z-10 mx-auto grid max-w-6xl items-end gap-11 px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-[4.5rem]">
       <div>
         <Heading dark={dark} />
         <Contact dark={dark} />

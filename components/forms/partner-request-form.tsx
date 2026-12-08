@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils"
 type Field = Exclude<keyof PartnerRequestValues, "botcheck">
 
 const input =
-  "block min-h-14 w-full rounded-xl border border-transparent bg-white px-4 text-lg text-ink outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground/70 focus-visible:shadow-[0_0_0_3px_#a8d5cd] aria-[invalid=true]:border-accent aria-[invalid=true]:shadow-[0_0_0_2px_var(--accent)]"
+  "block min-h-14 w-full rounded-xl border border-transparent bg-white px-4 text-lg text-ink outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground/70 focus-visible:shadow-[0_0_0_0.1875rem_#a8d5cd] aria-[invalid=true]:border-accent aria-[invalid=true]:shadow-[0_0_0_2px_var(--accent)]"
 
 /**
  * The photographer form (idea B, Harry 7 Dec 2026): all four fields on one sheet, on the deep teal band.
@@ -96,14 +96,14 @@ export function PartnerRequestForm() {
   if (status === "success") {
     return (
       <div role="status">
-        <CheckCircle2 size={36} className="text-[#a8d5cd]" aria-hidden />
+        <CheckCircle2 size="2.25rem" className="text-[#a8d5cd]" aria-hidden />
         <p className="mt-4 font-serif text-[clamp(1.8rem,3.4vw,2.5rem)] leading-tight font-[350] text-background">
           Thanks. <em className="font-light text-[#a8d5cd]">Your gallery&apos;s with us.</em>
         </p>
         <ul className="mt-5 grid gap-2.5 text-background/90">
           {[CONTACT.replyLine, "Your film and reel come back within 48 hours, in your branding.", "Nothing goes to your agents unless you send it."].map((p) => (
             <li key={p} className="flex items-baseline gap-3">
-              <span aria-hidden className="h-[5px] w-[5px] flex-none -translate-y-[3px] rounded-full bg-[#a8d5cd]" />
+              <span aria-hidden className="h-[0.3125rem] w-[0.3125rem] flex-none -translate-y-[0.1875rem] rounded-full bg-[#a8d5cd]" />
               {p}
             </li>
           ))}
@@ -143,7 +143,7 @@ export function PartnerRequestForm() {
           {err("galleryLink")}
         </div>
 
-        <div className="mt-[18px] grid gap-[18px] sm:grid-cols-2">
+        <div className="mt-[1.125rem] grid gap-[1.125rem] sm:grid-cols-2">
           <div>
             <label htmlFor="partner-name" className={label}>
               Your name
@@ -168,7 +168,7 @@ export function PartnerRequestForm() {
           </div>
         </div>
 
-        <div className="mt-[18px]">
+        <div className="mt-[1.125rem]">
           <label htmlFor="partner-contact" className={label}>
             Email or phone
           </label>
@@ -192,7 +192,7 @@ export function PartnerRequestForm() {
 
         {status === "error" && error && (
           <div role="alert" className="mt-6 flex gap-3 rounded-xl border border-accent/50 bg-accent/10 p-4 text-sm text-background">
-            <AlertCircle size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />
+            <AlertCircle size="1.125rem" className="mt-0.5 shrink-0 text-accent" aria-hidden />
             <p>{error}</p>
           </div>
         )}
@@ -207,7 +207,7 @@ export function PartnerRequestForm() {
             aria-hidden
             className="grid h-12 w-12 place-items-center rounded-full bg-background text-ink transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-45 group-focus-visible:-rotate-45 motion-reduce:transition-none"
           >
-            {status === "submitting" ? <Loader2 size={18} className="animate-spin" /> : <ArrowRight size={18} strokeWidth={1.6} />}
+            {status === "submitting" ? <Loader2 size="1.125rem" className="animate-spin" /> : <ArrowRight size="1.125rem" strokeWidth={1.6} />}
           </span>
           {status === "submitting" && <span className="sr-only">Sending</span>}
         </button>
@@ -216,7 +216,7 @@ export function PartnerRequestForm() {
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium text-background [&::-webkit-details-marker]:hidden">
             No link? Forward the gallery email instead.
             <span aria-hidden className="grid h-9 w-9 flex-none place-items-center rounded-full border border-background/50 transition-transform duration-500 group-open:rotate-45 motion-reduce:transition-none">
-              <Plus size={16} strokeWidth={1.6} />
+              <Plus size="1rem" strokeWidth={1.6} />
             </span>
           </summary>
           <div className="pb-5 text-background/90">

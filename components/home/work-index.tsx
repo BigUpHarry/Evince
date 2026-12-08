@@ -38,8 +38,8 @@ export function WorkIndex() {
               >
                 <span className="relative col-span-2 mb-4 block aspect-video overflow-hidden rounded-lg lg:hidden">
                   <Image src={f.poster} alt="" fill sizes="100vw" className="object-cover" />
-                  <span className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-2 rounded-full bg-ink/70 py-1.5 pr-3.5 pl-2.5 text-[13px] text-white">
-                    <Play size={12} fill="currentColor" aria-hidden /> Play
+                  <span className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-2 rounded-full bg-ink/70 py-1.5 pr-3.5 pl-2.5 text-[0.8125rem] text-white">
+                    <Play size="0.75rem" fill="currentColor" aria-hidden /> Play
                   </span>
                 </span>
                 <span className="font-serif text-[clamp(1.9rem,3.4vw,2.9rem)] leading-tight text-foreground">{f.title}</span>
@@ -52,7 +52,7 @@ export function WorkIndex() {
       <div
         ref={floatRef}
         aria-hidden
-        className={`pointer-events-none fixed top-0 left-0 z-40 hidden aspect-video w-[340px] overflow-hidden rounded-lg shadow-[0_20px_50px_-20px_rgba(26,26,26,.5)] transition-opacity duration-200 lg:block ${hover ? "opacity-100" : "opacity-0"}`}
+        className={`pointer-events-none fixed top-0 left-0 z-40 hidden aspect-video w-[21.25rem] overflow-hidden rounded-lg shadow-[0_1.25rem_3.125rem_-1.25rem_rgba(26,26,26,.5)] transition-opacity duration-200 lg:block ${hover ? "opacity-100" : "opacity-0"}`}
       >
         {hover && (
           <video key={hover.slug} src={hover.src} muted autoPlay loop playsInline ref={(v) => { if (v) v.muted = true }} className="h-full w-full object-cover" />

@@ -14,7 +14,7 @@ export function StepNumber({ number, state }: { number: string; state: "on" | "d
     <div
       className={cn(
         "grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 text-xs font-bold transition-all duration-400",
-        state === "on" && "border-primary bg-primary text-white shadow-[0_0_0_6px_rgba(57,153,142,.15)]",
+        state === "on" && "border-primary bg-primary text-white shadow-[0_0_0_0.375rem_rgba(57,153,142,.15)]",
         state === "done" && "border-secondary bg-secondary text-ink",
         state === "off" && "border-muted bg-white text-ink",
       )}
@@ -28,7 +28,7 @@ export function StepNumber({ number, state }: { number: string; state: "on" | "d
 export function Steps({ active, progress }: { active: number; progress: MotionValue<number> }) {
   return (
     <div className="relative">
-      <div className="absolute top-2 bottom-2 left-[15px] w-0.5 overflow-hidden rounded bg-muted">
+      <div className="absolute top-2 bottom-2 left-[0.9375rem] w-0.5 overflow-hidden rounded bg-muted">
         <motion.i className="block h-full w-full origin-top [background:linear-gradient(#39998e,#ffdc7c)]" style={{ scaleY: progress }} />
       </div>
       {HOW_STEPS.map((step, i) => {

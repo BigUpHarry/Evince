@@ -34,7 +34,7 @@ export function DotGrid({ filled, label }: { filled: boolean[]; label: string })
   }, [reduce])
 
   return (
-    <div ref={ref} role="img" aria-label={label} className="grid max-w-[15rem] grid-cols-10 gap-[5px]">
+    <div ref={ref} role="img" aria-label={label} className="grid max-w-[15rem] grid-cols-10 gap-[0.3125rem]">
       {filled.map((on, i) => (
         <span
           key={i}

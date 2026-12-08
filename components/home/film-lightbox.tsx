@@ -21,7 +21,7 @@ export function FilmLightbox({ film, onClose }: { film: WorkFilm | null; onClose
       aria-label={film?.title}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-auto w-[min(1100px,calc(100vw-2rem))] max-w-none bg-transparent p-0 backdrop:bg-ink/90"
+      className="m-auto w-[min(68.75rem,calc(100vw-2rem))] max-w-none bg-transparent p-0 backdrop:bg-ink/90"
     >
       {film && (
         <div>
@@ -29,7 +29,7 @@ export function FilmLightbox({ film, onClose }: { film: WorkFilm | null; onClose
           <div className="mt-3 flex items-center justify-between text-sm text-white/80">
             <span>{film.title}</span>
             <button type="button" onClick={onClose} className="inline-flex min-h-11 items-center gap-1.5 text-white" autoFocus>
-              <X size={18} aria-hidden /> Close
+              <X size="1.125rem" aria-hidden /> Close
             </button>
           </div>
         </div>

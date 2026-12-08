@@ -53,7 +53,7 @@ function Spots() {
             : "We're taking five photography partners this summer, so every film gets made with care. The free film is for those five. When the spots are gone, the offer closes."}
         </p>
       </div>
-      <ol aria-label={`${total - left} of ${total} partner spots taken`} className="grid grid-cols-[repeat(5,minmax(0,64px))] gap-2.5">
+      <ol aria-label={`${total - left} of ${total} partner spots taken`} className="grid grid-cols-[repeat(5,minmax(0,4rem))] gap-2.5">
         {Array.from({ length: total }, (_, i) => {
           const isTaken = i < total - left
           return (
@@ -66,7 +66,7 @@ function Spots() {
               style={isTaken ? undefined : { animationDelay: `${(i - (total - left)) * 0.3}s` }}
             >
               <span className="sr-only">{isTaken ? "Taken" : "Open"}</span>
-              {isTaken && <Check size={20} strokeWidth={2} aria-hidden />}
+              {isTaken && <Check size="1.25rem" strokeWidth={2} aria-hidden />}
             </li>
           )
         })}
@@ -83,7 +83,7 @@ function Spots() {
           aria-hidden
           className="grid h-12 w-12 flex-none place-items-center rounded-full border border-accent text-background transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-45 group-hover:bg-accent group-hover:text-ink group-focus-visible:-rotate-45 group-focus-visible:bg-accent group-focus-visible:text-ink motion-reduce:transition-none"
         >
-          <ArrowRight size={18} strokeWidth={1.6} />
+          <ArrowRight size="1.125rem" strokeWidth={1.6} />
         </span>
       </a>
     </div>
@@ -102,11 +102,11 @@ export function FreeFilm() {
           Your first film is free. If you carry on, the whole agreement fits on a single page, and you can read it before you send anything.
         </p>
 
-        <div className="mt-12 grid gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-start md:gap-[72px]">
+        <div className="mt-12 grid gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-start md:gap-[4.5rem]">
           <div>
             <ul className="border-t border-background/20">
               {BIG.map(([a, b]) => (
-                <li key={b} className="border-b border-background/20 py-[18px] font-serif text-[clamp(1.6rem,3vw,2.3rem)] leading-[1.1] font-[350]">
+                <li key={b} className="border-b border-background/20 py-[1.125rem] font-serif text-[clamp(1.6rem,3vw,2.3rem)] leading-[1.1] font-[350]">
                   {a} <em className="font-light text-[#a8d5cd]">{b}</em>
                 </li>
               ))}
@@ -115,14 +115,14 @@ export function FreeFilm() {
             <ul className="mt-3.5 grid gap-2 text-background/90">
               {OFFER.map((o) => (
                 <li key={o} className="flex items-baseline gap-3">
-                  <span aria-hidden className="h-[5px] w-[5px] flex-none -translate-y-[3px] rounded-full bg-[#a8d5cd]" />
+                  <span aria-hidden className="h-[0.3125rem] w-[0.3125rem] flex-none -translate-y-[0.1875rem] rounded-full bg-[#a8d5cd]" />
                   {o}
                 </li>
               ))}
             </ul>
           </div>
 
-          <article aria-labelledby="agreement-h" className="rounded-[3px] bg-surface px-[22px] pt-7 pb-[22px] text-foreground shadow-[0_30px_60px_-30px_rgba(0,0,0,.55)] md:px-11 md:pt-11 md:pb-8">
+          <article aria-labelledby="agreement-h" className="rounded-[0.1875rem] bg-surface px-[1.375rem] pt-7 pb-[1.375rem] text-foreground shadow-[0_1.875rem_3.75rem_-1.875rem_rgba(0,0,0,.55)] md:px-11 md:pt-11 md:pb-8">
             <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-ink pb-3.5">
               <h3 id="agreement-h" className="font-serif text-[1.55rem] leading-tight">
                 Partner agreement

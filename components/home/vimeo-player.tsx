@@ -127,21 +127,21 @@ export function VimeoPlayer({
         src={poster}
         alt=""
         fill
-        sizes="(min-width: 1024px) 896px, 100vw"
+        sizes="(min-width: 1440px) 63vw, (min-width: 1024px) 896px, 100vw"
         className={cn("object-cover transition-opacity duration-700", playing && "opacity-0")}
       />
       <div ref={hostRef} className="vimeo-fill absolute inset-0" title={title} />
       {ended && (
         <div className="absolute inset-0 z-10 grid place-items-center">
           {/* Covers Vimeo's own end screen. */}
-          <Image src={poster} alt="" fill sizes="(min-width: 1024px) 896px, 100vw" className="object-cover" />
+          <Image src={poster} alt="" fill sizes="(min-width: 1440px) 63vw, (min-width: 1024px) 896px, 100vw" className="object-cover" />
           <div className="absolute inset-0 bg-ink/25" />
           <button
             type="button"
             onClick={replay}
             className="relative inline-flex min-h-11 items-center gap-2 rounded-full bg-ink/80 px-5 py-2.5 text-white backdrop-blur-sm transition hover:bg-ink"
           >
-            <RotateCcw size={18} aria-hidden />
+            <RotateCcw size="1.125rem" aria-hidden />
             Watch again
           </button>
         </div>
@@ -155,7 +155,7 @@ export function VimeoPlayer({
             aria-label={playing ? "Pause video" : "Play video"}
             className="grid h-10 w-10 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/65"
           >
-            {playing ? <Pause size={18} /> : <Play size={18} />}
+            {playing ? <Pause size="1.125rem" /> : <Play size="1.125rem" />}
           </button>
           <button
             type="button"
@@ -163,7 +163,7 @@ export function VimeoPlayer({
             aria-label={muted ? "Turn sound on" : "Turn sound off"}
             className="grid h-10 w-10 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/65"
           >
-            {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+            {muted ? <VolumeX size="1.125rem" /> : <Volume2 size="1.125rem" />}
           </button>
           <button
             type="button"
@@ -171,7 +171,7 @@ export function VimeoPlayer({
             aria-label="Watch fullscreen"
             className="grid h-10 w-10 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/65"
           >
-            <Maximize2 size={18} />
+            <Maximize2 size="1.125rem" />
           </button>
         </div>
       )}

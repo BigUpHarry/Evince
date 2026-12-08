@@ -100,7 +100,7 @@ export function Loader() {
     <>
       <div ref={overlayRef} data-loader aria-hidden className={`site-loader${phase === "fade" ? " is-fading" : ""}${phase === "opening" ? " is-opening" : ""}`}>
         <div className="flex items-center gap-3.5">
-          <svg ref={ringRef} width="58" height="58" viewBox="0 0 40 40">
+          <svg ref={ringRef} width="3.625rem" height="3.625rem" viewBox="0 0 40 40">
             <circle className="loader-ring" pathLength={1} {...LOGO_RING} fill="none" stroke="var(--primary)" strokeWidth={2.4} strokeLinecap="round" transform="rotate(-90 20 20)" />
             <path className="loader-mark" pathLength={1} d={LOGO_MARK_PATH} fill="none" stroke="var(--ink)" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
           </svg>

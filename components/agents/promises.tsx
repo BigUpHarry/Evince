@@ -19,7 +19,7 @@ function SendLink({ className }: { className?: string }) {
     <a href="#order" onClick={(e) => goToOrder(e)} className={cn("group inline-flex min-h-11 items-center gap-3.5 text-[1.05rem] font-medium text-background", className)}>
       Send my listing
       <span aria-hidden className={ring}>
-        <ArrowRight size={18} strokeWidth={1.6} />
+        <ArrowRight size="1.125rem" strokeWidth={1.6} />
       </span>
     </a>
   )
@@ -55,13 +55,13 @@ export function PromiseRows() {
                   aria-hidden
                   className="col-start-2 row-span-2 row-start-1 grid h-11 w-11 place-items-center rounded-full border border-background text-background transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-open:rotate-45 group-open:bg-background group-open:text-ink motion-reduce:transition-none"
                 >
-                  <Plus size={18} strokeWidth={1.6} />
+                  <Plus size="1.125rem" strokeWidth={1.6} />
                 </span>
               </summary>
               <ul className="grid gap-2 pb-6 text-background/90">
                 {r.points.map((p) => (
                   <li key={p} className="flex max-w-[60ch] items-baseline gap-3">
-                    <span aria-hidden className="h-[5px] w-[5px] flex-none -translate-y-[3px] rounded-full bg-[#a8d5cd]" />
+                    <span aria-hidden className="h-[0.3125rem] w-[0.3125rem] flex-none -translate-y-[0.1875rem] rounded-full bg-[#a8d5cd]" />
                     {p}
                   </li>
                 ))}

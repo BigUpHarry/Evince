@@ -13,8 +13,8 @@ const FILM = WORK.find((f) => f.slug === "22-wharf-road")!
 
 function Pill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-ink/75 py-1.5 pr-3.5 pl-2.5 text-[13px] text-white backdrop-blur-sm">
-      <Play size={12} fill="currentColor" aria-hidden />
+    <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-ink/75 py-1.5 pr-3.5 pl-2.5 text-[0.8125rem] text-white backdrop-blur-sm">
+      <Play size="0.75rem" fill="currentColor" aria-hidden />
       {children}
     </span>
   )
@@ -46,19 +46,19 @@ export function WhatYouGet() {
               aria-label={`Watch the ${FILM.title} landscape film, ${FILM.runtime}`}
               className="relative block aspect-video w-full overflow-hidden rounded-2xl"
             >
-              <LoopVideo src={FILM.src} poster={FILM.poster} sizes="(min-width: 768px) 760px, 100vw" />
+              <LoopVideo src={FILM.src} poster={FILM.poster} sizes="(min-width: 1440px) 53vw, (min-width: 768px) 760px, 100vw" />
               <Pill>Watch · {FILM.runtime}</Pill>
             </button>
             <Caption n={1} title="The landscape film" body="60 to 90 seconds, with your branding, captions and music. For the listing page, your website and email." />
           </div>
-          <div className="w-[min(60vw,240px)] md:w-[230px]">
+          <div className="w-[min(60vw,15rem)] md:w-[14.375rem]">
             <button
               type="button"
               onClick={() => setOpen({ ...WORK_REEL, title: `${WORK_REEL.title} vertical reel` })}
               aria-label={`Watch the ${WORK_REEL.title} vertical reel`}
-              className="relative block aspect-[9/19] w-full overflow-hidden rounded-[28px] border-[6px] border-ink bg-ink"
+              className="relative block aspect-[9/19] w-full overflow-hidden rounded-[1.75rem] border-[0.375rem] border-ink bg-ink"
             >
-              <LoopVideo src={WORK_REEL.src} poster={WORK_REEL.poster} className="rounded-[22px] overflow-hidden" sizes="240px" />
+              <LoopVideo src={WORK_REEL.src} poster={WORK_REEL.poster} className="rounded-[1.375rem] overflow-hidden" sizes="(min-width: 1440px) 17vw, 240px" />
               <Pill>Watch</Pill>
             </button>
             <Caption n={2} title="The vertical reel" body="25 to 30 seconds, made to fill the phone. For Instagram and TikTok." />
@@ -105,7 +105,7 @@ export function WhatYouGet() {
             aria-hidden
             className="grid h-11 w-11 place-items-center rounded-full border border-ink transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-45 group-hover:bg-ink group-hover:text-background group-focus-visible:-rotate-45 group-focus-visible:bg-ink group-focus-visible:text-background motion-reduce:transition-none"
           >
-            <ArrowRight size={18} strokeWidth={1.6} />
+            <ArrowRight size="1.125rem" strokeWidth={1.6} />
           </span>
         </a>
       </div>

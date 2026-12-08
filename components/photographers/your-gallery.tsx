@@ -16,8 +16,8 @@ const STILLS = Array.from({ length: 8 }, (_, i) => `/images/films/22-wharf-road/
 
 function Pill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-ink/75 py-1.5 pr-3.5 pl-2.5 text-[13px] text-white backdrop-blur-sm">
-      <Play size={12} fill="currentColor" aria-hidden />
+    <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-ink/75 py-1.5 pr-3.5 pl-2.5 text-[0.8125rem] text-white backdrop-blur-sm">
+      <Play size="0.75rem" fill="currentColor" aria-hidden />
       {children}
     </span>
   )
@@ -30,7 +30,7 @@ function YourBrand({ small }: { small?: boolean }) {
       aria-hidden
       className={cn(
         "absolute top-3 right-3 rounded-md bg-surface/95 font-serif leading-none text-foreground shadow-sm",
-        small ? "px-2 py-1 text-[11px]" : "px-2.5 py-1.5 text-sm",
+        small ? "px-2 py-1 text-[0.6875rem]" : "px-2.5 py-1.5 text-sm",
       )}
     >
       Your Studio
@@ -90,14 +90,14 @@ export function YourGallery() {
                   lit === i ? "outline outline-primary" : "outline-transparent",
                 )}
               >
-                <Image src={src} alt="" fill sizes="(min-width: 1024px) 270px, 25vw" className="object-cover" />
+                <Image src={src} alt="" fill sizes="(min-width: 1440px) 19vw, (min-width: 1024px) 270px, 25vw" className="object-cover" />
               </li>
             ))}
           </ul>
         </div>
 
         <p className="my-6 flex items-center gap-3 font-serif text-xl text-primary-deeper italic">
-          <ArrowDown size={18} strokeWidth={1.6} aria-hidden />
+          <ArrowDown size="1.125rem" strokeWidth={1.6} aria-hidden />
           48 hours later
         </p>
 
@@ -109,7 +109,7 @@ export function YourGallery() {
               aria-label={`Watch the ${FILM.title} landscape film, ${FILM.runtime}`}
               className="relative block aspect-video w-full overflow-hidden rounded-2xl"
             >
-              <LoopVideo src={FILM.src} poster={FILM.poster} sizes="(min-width: 768px) 760px, 100vw" />
+              <LoopVideo src={FILM.src} poster={FILM.poster} sizes="(min-width: 1440px) 53vw, (min-width: 768px) 760px, 100vw" />
               <YourBrand />
               <Pill>Watch · {FILM.runtime}</Pill>
             </button>
@@ -118,14 +118,14 @@ export function YourGallery() {
               60 to 90 seconds, with captions and music. For the listing page, the agent&apos;s website and email.
             </p>
           </div>
-          <div className="w-[min(60vw,240px)] md:w-[230px]">
+          <div className="w-[min(60vw,15rem)] md:w-[14.375rem]">
             <button
               type="button"
               onClick={() => setOpen({ ...WORK_REEL, title: `${WORK_REEL.title} vertical reel` })}
               aria-label={`Watch the ${WORK_REEL.title} vertical reel`}
-              className="relative block aspect-[9/19] w-full overflow-hidden rounded-[28px] border-[6px] border-ink bg-ink"
+              className="relative block aspect-[9/19] w-full overflow-hidden rounded-[1.75rem] border-[0.375rem] border-ink bg-ink"
             >
-              <LoopVideo src={WORK_REEL.src} poster={WORK_REEL.poster} className="overflow-hidden rounded-[22px]" sizes="240px" />
+              <LoopVideo src={WORK_REEL.src} poster={WORK_REEL.poster} className="overflow-hidden rounded-[1.375rem]" sizes="(min-width: 1440px) 17vw, 240px" />
               <YourBrand small />
               <Pill>Watch</Pill>
             </button>

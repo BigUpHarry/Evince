@@ -51,10 +51,10 @@ export function WorkStrip() {
 
       <div
         ref={stripRef}
-        className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[max(24px,calc((100vw-1104px)/2))] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[max(1.5rem,calc((100vw-69rem)/2))] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {WORK.map((f, i) => (
-          <div key={f.slug} data-i={i} aria-roledescription="slide" aria-label={`${i + 1} of ${WORK.length}: ${f.title}`} className="w-[min(82vw,760px)] flex-none snap-center">
+          <div key={f.slug} data-i={i} aria-roledescription="slide" aria-label={`${i + 1} of ${WORK.length}: ${f.title}`} className="w-[min(82vw,47.5rem)] flex-none snap-center">
             <button
               type="button"
               onClick={() => setOpen(f)}
@@ -64,10 +64,10 @@ export function WorkStrip() {
                 i === active ? "" : "scale-[.94] opacity-60",
               )}
             >
-              <Image src={f.poster} alt="" fill sizes="(min-width: 1024px) 760px, 82vw" className="object-cover" />
+              <Image src={f.poster} alt="" fill sizes="(min-width: 1440px) 53vw, (min-width: 1024px) 760px, 82vw" className="object-cover" />
               {i === active && onScreen && !reduce && <ActiveLoop film={f} />}
-              <span className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-2 rounded-full bg-ink/70 py-1.5 pr-3.5 pl-2.5 text-[13px] text-white backdrop-blur-sm">
-                <Play size={12} fill="currentColor" aria-hidden /> Watch · {f.runtime}
+              <span className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-2 rounded-full bg-ink/70 py-1.5 pr-3.5 pl-2.5 text-[0.8125rem] text-white backdrop-blur-sm">
+                <Play size="0.75rem" fill="currentColor" aria-hidden /> Watch · {f.runtime}
               </span>
             </button>
             <p className="mt-3 font-serif text-2xl text-foreground">{f.title}</p>
@@ -77,10 +77,10 @@ export function WorkStrip() {
 
       <div className="mx-auto mt-5 flex max-w-6xl items-center gap-2.5 px-6">
         <button type="button" aria-label="Previous film" disabled={active === 0} onClick={() => go(-1)} className="grid h-11 w-11 place-items-center rounded-full border border-ink transition hover:bg-ink hover:text-background disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-foreground">
-          <ArrowLeft size={18} strokeWidth={1.6} />
+          <ArrowLeft size="1.125rem" strokeWidth={1.6} />
         </button>
         <button type="button" aria-label="Next film" disabled={active === WORK.length - 1} onClick={() => go(1)} className="grid h-11 w-11 place-items-center rounded-full border border-ink transition hover:bg-ink hover:text-background disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-foreground">
-          <ArrowRight size={18} strokeWidth={1.6} />
+          <ArrowRight size="1.125rem" strokeWidth={1.6} />
         </button>
         <span aria-live="polite" className="ml-auto text-sm text-muted-foreground tabular-nums">
           {String(active + 1).padStart(2, "0")} / {String(WORK.length).padStart(2, "0")}

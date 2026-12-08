@@ -41,8 +41,8 @@ const QUESTIONS: { q: string; a: { who: Who; text: React.ReactNode }[] }[] = [
 
 function Avatar({ who, size }: { who: Who; size: number }) {
   return (
-    <span className="relative flex-none overflow-hidden rounded-full" style={{ width: size, height: size }}>
-      <Image src={PHOTO[who]} alt="" fill sizes={`${size}px`} className="object-cover" />
+    <span className="relative flex-none overflow-hidden rounded-full" style={{ width: `${size / 16}rem`, height: `${size / 16}rem` }}>
+      <Image src={PHOTO[who]} alt="" fill sizes={`(min-width: 1440px) ${Math.ceil(size / 14.4)}vw, ${size}px`} className="object-cover" />
     </span>
   )
 }
@@ -51,7 +51,7 @@ function Reply({ who, children }: { who: Who; children: React.ReactNode }) {
   return (
     <div className="mt-2.5 flex items-end gap-2.5">
       <Avatar who={who} size={34} />
-      <div className="max-w-[34rem] rounded-[20px] rounded-bl-md bg-surface px-4 py-3 leading-relaxed text-foreground shadow-[0_1px_0_rgba(26,26,26,.06)]">
+      <div className="max-w-[34rem] rounded-[1.25rem] rounded-bl-md bg-surface px-4 py-3 leading-relaxed text-foreground shadow-[0_1px_0_rgba(26,26,26,.06)]">
         <span className="mb-0.5 block text-[0.8rem] font-medium text-primary-deeper">{who}</span>
         {children}
       </div>
@@ -70,7 +70,7 @@ export function AskUs() {
           aria-hidden
           className="grid h-11 w-11 place-items-center rounded-full border border-ink transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-45 group-hover:bg-ink group-hover:text-background group-focus-visible:-rotate-45 group-focus-visible:bg-ink group-focus-visible:text-background motion-reduce:transition-none"
         >
-          <ArrowRight size={18} strokeWidth={1.6} />
+          <ArrowRight size="1.125rem" strokeWidth={1.6} />
         </span>
       </a>
       <p className="mt-2 text-[0.95rem] text-muted-foreground">
@@ -109,20 +109,20 @@ export function AskUs() {
           <div className="mt-8 hidden lg:block">{cta}</div>
         </div>
 
-        <div role="group" aria-label="Questions photographers ask, as a message thread" className="rounded-[28px] border border-ink/10 bg-background/60 p-4 sm:p-6">
+        <div role="group" aria-label="Questions photographers ask, as a message thread" className="rounded-[1.75rem] border border-ink/10 bg-background/60 p-4 sm:p-6">
           <p className="text-center text-xs text-muted-foreground">Questions photographers ask us</p>
           <div className="mt-2">
             {QUESTIONS.map((x, i) => (
               <details key={x.q} open={i === 0} className="group mt-4">
                 <summary
                   className={cn(
-                    "ml-auto flex w-fit max-w-[94%] cursor-pointer list-none items-center gap-3 rounded-[20px] rounded-br-md border px-4 py-2.5 leading-snug transition-colors sm:max-w-[88%] [&::-webkit-details-marker]:hidden",
+                    "ml-auto flex w-fit max-w-[94%] cursor-pointer list-none items-center gap-3 rounded-[1.25rem] rounded-br-md border px-4 py-2.5 leading-snug transition-colors sm:max-w-[88%] [&::-webkit-details-marker]:hidden",
                     "border-primary-deeper/30 bg-background text-foreground hover:border-primary-deeper",
                     "group-open:border-primary-deeper group-open:bg-primary-deeper group-open:text-white",
                   )}
                 >
                   {x.q}
-                  <Plus size={16} aria-hidden className="flex-none transition-transform group-open:rotate-45" />
+                  <Plus size="1rem" aria-hidden className="flex-none transition-transform group-open:rotate-45" />
                 </summary>
                 {x.a.map((r, j) => (
                   <Reply key={j} who={r.who}>

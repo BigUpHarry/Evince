@@ -20,13 +20,13 @@ export function WorkedWith({ tone = "teal" }: { tone?: "teal" | "white" }) {
           Already rolling for agents at{" "}
           <em className={cn("font-light", teal ? "text-[#a8d5cd]" : "text-primary-deeper")}>these agencies.</em>
         </h2>
-        <div className="credits-window h-[340px] overflow-hidden md:h-[440px]">
+        <div className="credits-window h-[21.25rem] overflow-hidden md:h-[27.5rem]">
           <ul className="credits-roll flex flex-col items-center">
             {[...AGENCIES, ...AGENCIES].map((a, i) => (
               <li
                 key={`${a.name}-${i}`}
                 aria-hidden={i >= AGENCIES.length || undefined}
-                className="flex h-[104px] items-center justify-center md:h-[128px]"
+                className="flex h-[6.5rem] items-center justify-center md:h-[8rem]"
               >
                 <Image
                   src={teal ? whiteLogo(a.logo) : a.logo}
@@ -35,7 +35,7 @@ export function WorkedWith({ tone = "teal" }: { tone?: "teal" | "white" }) {
                   height={a.height}
                   unoptimized
                   // On teal: white logo files; the Waiheke Homes picture is turned white with a filter.
-                  className={cn("h-auto w-[min(72vw,calc(var(--w)*1.55px))] md:w-[calc(var(--w)*1.9px)]", teal && !a.logo.endsWith(".svg") && "brightness-0 invert")}
+                  className={cn("h-auto w-[min(72vw,calc(var(--w)*0.096875rem))] md:w-[calc(var(--w)*0.11875rem)]", teal && !a.logo.endsWith(".svg") && "brightness-0 invert")}
                   style={{ ["--w" as string]: a.width }}
                 />
               </li>

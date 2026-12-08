@@ -39,8 +39,8 @@ function StepArt({ art }: { art: Art }) {
     return (
       <div aria-hidden className="relative h-56">
         {art.images.map((src, i) => (
-          <div key={src} className={`absolute aspect-[3/2] w-[58%] overflow-hidden rounded-md shadow-[0_8px_20px_-10px_rgba(26,26,26,.4)] ${place[i]}`}>
-            <Image src={src} alt="" fill sizes="(min-width: 768px) 200px, 55vw" className="object-cover" />
+          <div key={src} className={`absolute aspect-[3/2] w-[58%] overflow-hidden rounded-md shadow-[0_0.5rem_1.25rem_-0.625rem_rgba(26,26,26,.4)] ${place[i]}`}>
+            <Image src={src} alt="" fill sizes="(min-width: 1440px) 14vw, (min-width: 768px) 200px, 55vw" className="object-cover" />
           </div>
         ))}
       </div>
@@ -49,10 +49,10 @@ function StepArt({ art }: { art: Art }) {
   if (art.kind === "checked") {
     return (
       <div aria-hidden className="relative h-56 overflow-hidden rounded-xl">
-        <Image src={art.image} alt="" fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover" />
-        <span className="absolute right-3 bottom-3 inline-flex items-center gap-2 rounded-full bg-surface py-1.5 pr-3 pl-1.5 text-[13px] text-foreground">
+        <Image src={art.image} alt="" fill sizes="(min-width: 1440px) 25vw, (min-width: 768px) 360px, 100vw" className="object-cover" />
+        <span className="absolute right-3 bottom-3 inline-flex items-center gap-2 rounded-full bg-surface py-1.5 pr-3 pl-1.5 text-[0.8125rem] text-foreground">
           <span className="grid h-5 w-5 place-items-center rounded-full bg-primary text-white">
-            <Check size={12} strokeWidth={3} />
+            <Check size="0.75rem" strokeWidth={3} />
           </span>
           Checked by a person
         </span>
@@ -62,10 +62,10 @@ function StepArt({ art }: { art: Art }) {
   return (
     <div aria-hidden className="flex h-56 items-end justify-center gap-3">
       <div className="relative aspect-video w-[62%] overflow-hidden rounded-lg">
-        <Image src={art.film} alt="" fill sizes="(min-width: 768px) 220px, 60vw" className="object-cover" />
+        <Image src={art.film} alt="" fill sizes="(min-width: 1440px) 16vw, (min-width: 768px) 220px, 60vw" className="object-cover" />
       </div>
-      <div className="relative aspect-[9/19] w-[24%] overflow-hidden rounded-2xl border-[5px] border-ink">
-        <Image src={art.reel} alt="" fill sizes="(min-width: 768px) 90px, 25vw" className="object-cover" />
+      <div className="relative aspect-[9/19] w-[24%] overflow-hidden rounded-2xl border-[0.3125rem] border-ink">
+        <Image src={art.reel} alt="" fill sizes="(min-width: 1440px) 7vw, (min-width: 768px) 90px, 25vw" className="object-cover" />
       </div>
     </div>
   )

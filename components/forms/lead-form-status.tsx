@@ -15,7 +15,7 @@ export function LeadFormStatus({
   if (status === "success") {
     return (
       <div role="status" className="rounded-3xl border border-border bg-card p-10 text-center">
-        <CheckCircle2 size={40} className="mx-auto text-primary" aria-hidden />
+        <CheckCircle2 size="2.5rem" className="mx-auto text-primary" aria-hidden />
         <p className="mt-5 text-lg leading-relaxed text-foreground">{successText}</p>
       </div>
     )
@@ -23,7 +23,7 @@ export function LeadFormStatus({
   if (status === "error" && error) {
     return (
       <div role="alert" className="flex gap-3 rounded-2xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-foreground">
-        <AlertCircle size={18} className="mt-0.5 shrink-0 text-destructive" aria-hidden />
+        <AlertCircle size="1.125rem" className="mt-0.5 shrink-0 text-destructive" aria-hidden />
         <p>{error}</p>
       </div>
     )

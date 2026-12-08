@@ -54,7 +54,7 @@ export function PhotographersHero() {
             aria-hidden
             className="col-start-2 row-span-2 row-start-1 grid h-12 w-12 place-items-center rounded-full border border-ink text-ink transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-45 group-hover:bg-ink group-hover:text-background group-focus-visible:-rotate-45 group-focus-visible:bg-ink group-focus-visible:text-background motion-reduce:transition-none"
           >
-            <ArrowRight size={18} strokeWidth={1.6} />
+            <ArrowRight size="1.125rem" strokeWidth={1.6} />
           </span>
         </a>
       </div>

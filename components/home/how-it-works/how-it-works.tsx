@@ -26,7 +26,7 @@ function PinnedStory() {
   return (
     <div ref={outerRef} className="relative h-[400vh]">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-[300px_1fr] items-center gap-12 px-6 pt-16">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-[18.75rem_1fr] items-center gap-12 px-6 pt-16">
           <div>
             <Heading />
             <div className="mt-10">

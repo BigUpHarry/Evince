@@ -68,7 +68,7 @@ export function Header() {
           <Link
             href={cta.href}
             onClick={(e) => handleNav(e, cta)}
-            className="border-b border-primary pb-[3px] font-serif text-lg leading-none font-normal tracking-[-0.01em] text-foreground transition-[border-width] hover:border-b-2"
+            className="border-b border-primary pb-[0.1875rem] font-serif text-lg leading-none font-normal tracking-[-0.01em] text-foreground transition-[border-width] hover:border-b-2"
           >
             {lead} <em className="font-light text-primary-deeper">{tail}</em>
           </Link>
@@ -80,7 +80,7 @@ export function Header() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
-          {open ? <X size={24} /> : <Menu size={24} />}
+          {open ? <X size="1.5rem" /> : <Menu size="1.5rem" />}
         </button>
       </div>
 
@@ -118,7 +118,7 @@ export function Header() {
                 className="group mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-primary-deeper px-5 py-3.5 text-[1.05rem] font-medium text-background transition-colors hover:bg-[#174a44]"
               >
                 {cta.label}
-                <ArrowRight size={16} strokeWidth={1.8} aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5" />
+                <ArrowRight size="1rem" strokeWidth={1.8} aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
             </div>
           </motion.nav>

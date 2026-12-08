@@ -81,14 +81,14 @@ function ScrollVersion() {
               photoRefs.current[i] = el
             }}
             aria-hidden
-            className="absolute top-[58%] left-1/2 aspect-[3/2] w-[34vw] overflow-hidden rounded-md shadow-[0_8px_24px_-12px_rgba(26,26,26,.45)] will-change-transform sm:w-[24vw] lg:w-[min(17vw,220px)]"
+            className="absolute top-[58%] left-1/2 aspect-[3/2] w-[34vw] overflow-hidden rounded-md shadow-[0_0.5rem_1.5rem_-0.75rem_rgba(26,26,26,.45)] will-change-transform sm:w-[24vw] lg:w-[min(17vw,13.75rem)]"
           >
-            <Image src={src} alt="" fill sizes="(min-width: 1024px) 220px, 34vw" className="object-cover" />
+            <Image src={src} alt="" fill sizes="(min-width: 1440px) 16vw, (min-width: 1024px) 220px, 34vw" className="object-cover" />
           </div>
         ))}
         <div
           ref={screenRef}
-          className="absolute top-[58%] left-1/2 aspect-video w-[min(88vw,860px)] overflow-hidden rounded-2xl opacity-0 shadow-[0_24px_60px_-30px_rgba(26,26,26,.45)]"
+          className="absolute top-[58%] left-1/2 aspect-video w-[min(88vw,53.75rem)] overflow-hidden rounded-2xl opacity-0 shadow-[0_1.5rem_3.75rem_-1.875rem_rgba(26,26,26,.45)]"
         >
           <video
             ref={videoRef}

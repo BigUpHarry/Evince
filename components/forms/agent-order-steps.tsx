@@ -103,15 +103,15 @@ export function AgentOrderSteps({ tier, extras }: { tier: OrderChoiceId | null; 
 
   if (status === "success") {
     return (
-      <div role="status" className="rounded-[28px] border border-ink/10 bg-surface p-8 md:p-10">
-        <CheckCircle2 size={36} className="text-primary" aria-hidden />
+      <div role="status" className="rounded-[1.75rem] border border-ink/10 bg-surface p-8 md:p-10">
+        <CheckCircle2 size="2.25rem" className="text-primary" aria-hidden />
         <p className="mt-4 font-serif text-[clamp(1.8rem,3.4vw,2.5rem)] leading-tight font-[350] text-foreground">
           Got it. <em className="font-light text-primary-deeper">We&apos;re on it.</em>
         </p>
         <ul className="mt-5 grid gap-2.5 text-foreground/85">
           {[CONTACT.replyLine, "We make the film from your photos. A person checks every shot.", "Live in 48 hours. You pay by link when it's delivered."].map((p) => (
             <li key={p} className="flex items-baseline gap-3">
-              <span aria-hidden className="h-[5px] w-[5px] flex-none -translate-y-[3px] rounded-full bg-primary" />
+              <span aria-hidden className="h-[0.3125rem] w-[0.3125rem] flex-none -translate-y-[0.1875rem] rounded-full bg-primary" />
               {p}
             </li>
           ))}
@@ -186,7 +186,7 @@ export function AgentOrderSteps({ tier, extras }: { tier: OrderChoiceId | null; 
           e.preventDefault()
           void next()
         }}
-        className="mt-6 rounded-[28px] border border-ink/10 bg-surface p-6 md:p-10"
+        className="mt-6 rounded-[1.75rem] border border-ink/10 bg-surface p-6 md:p-10"
       >
         <div className="flex items-center gap-3 text-sm text-muted-foreground" aria-live="polite">
           <span aria-hidden className="flex gap-1">
@@ -309,7 +309,7 @@ export function AgentOrderSteps({ tier, extras }: { tier: OrderChoiceId | null; 
               aria-hidden
               className="grid h-12 w-12 place-items-center rounded-full border border-ink bg-ink text-background transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-45 motion-reduce:transition-none"
             >
-              {status === "submitting" ? <Loader2 size={18} className="animate-spin" /> : <ArrowRight size={18} strokeWidth={1.6} />}
+              {status === "submitting" ? <Loader2 size="1.125rem" className="animate-spin" /> : <ArrowRight size="1.125rem" strokeWidth={1.6} />}
             </span>
           </button>
         </div>

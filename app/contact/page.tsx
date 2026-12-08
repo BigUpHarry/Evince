@@ -28,7 +28,7 @@ export default function ContactPage() {
             <div className="mt-9">
               <a
                 href={`mailto:${CONTACT.email}`}
-                className="block font-serif text-[clamp(2rem,8.4vw,5.5rem)] leading-[1.02] font-[350] tracking-[-0.025em] break-words decoration-primary decoration-2 underline-offset-[10px] hover:underline"
+                className="block font-serif text-[clamp(2rem,8.4vw,5.5rem)] leading-[1.02] font-[350] tracking-[-0.025em] break-words decoration-primary decoration-2 underline-offset-[0.625rem] hover:underline"
               >
                 {CONTACT.email}
               </a>
@@ -41,7 +41,7 @@ export default function ContactPage() {
             </div>
             <div className="mt-7 flex items-center gap-3.5">
               <span className="relative h-14 w-14 flex-none overflow-hidden rounded-full">
-                <Image src="/images/founders/harry.jpg" alt="" fill sizes="56px" className="object-cover" />
+                <Image src="/images/founders/harry.jpg" alt="" fill sizes="(min-width: 1440px) 4vw, 56px" className="object-cover" />
               </span>
               <span className="text-muted-foreground">
                 <span className="block font-serif text-lg leading-tight text-foreground">You&apos;ll talk to Harry.</span>
@@ -74,7 +74,7 @@ export default function ContactPage() {
                       aria-hidden
                       className="grid h-12 w-12 flex-none place-items-center rounded-full border border-background transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-45 group-hover:bg-background group-hover:text-ink group-focus-visible:-rotate-45 group-focus-visible:bg-background group-focus-visible:text-ink motion-reduce:transition-none"
                     >
-                      <ArrowRight size={18} strokeWidth={1.6} />
+                      <ArrowRight size="1.125rem" strokeWidth={1.6} />
                     </span>
                   </span>
                   <span className="mt-2 block text-background/80">{d.s}</span>

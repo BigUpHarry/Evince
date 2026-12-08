@@ -47,12 +47,12 @@ export default function AboutPage() {
               <em className="block pb-[0.06em] font-light text-primary-deeper">your films.</em>
             </h1>
 
-            <div className="mt-12 grid gap-10 lg:grid-cols-[280px_1fr] lg:gap-20">
+            <div className="mt-12 grid gap-10 lg:grid-cols-[17.5rem_1fr] lg:gap-20">
               <ul className="flex flex-wrap gap-x-8 gap-y-4 lg:sticky lg:top-28 lg:flex-col lg:self-start">
                 {FOUNDERS.map((f) => (
                   <li key={f.name} className="flex items-center gap-3.5">
-                    <span className="relative h-[72px] w-[72px] flex-none overflow-hidden rounded-full">
-                      <Image src={f.photo} alt={f.name} fill priority sizes="72px" className="object-cover" />
+                    <span className="relative h-[4.5rem] w-[4.5rem] flex-none overflow-hidden rounded-full">
+                      <Image src={f.photo} alt={f.name} fill priority sizes="(min-width: 1440px) 5vw, 72px" className="object-cover" />
                     </span>
                     <span>
                       <span className="block font-serif text-xl leading-tight">{f.name}</span>
@@ -73,7 +73,7 @@ export default function AboutPage() {
 
               <div>
                 {LETTER.map((p) => (
-                  <p key={p} className="mb-[22px] max-w-[34ch] font-serif text-[clamp(1.35rem,2.2vw,1.75rem)] leading-[1.45] font-[350]">
+                  <p key={p} className="mb-[1.375rem] max-w-[34ch] font-serif text-[clamp(1.35rem,2.2vw,1.75rem)] leading-[1.45] font-[350]">
                     {p}
                   </p>
                 ))}
@@ -102,7 +102,7 @@ export default function AboutPage() {
         </section>
 
         <section className="bg-primary-deeper py-20 text-background md:py-28">
-          <div className="mx-auto grid max-w-6xl gap-9 px-6 md:grid-cols-[0.9fr_1.1fr] md:items-start md:gap-[72px]">
+          <div className="mx-auto grid max-w-6xl gap-9 px-6 md:grid-cols-[0.9fr_1.1fr] md:items-start md:gap-[4.5rem]">
             <h2 className={h2}>
               For <em className="font-light text-[#a8d5cd]">photographers.</em>
             </h2>
@@ -122,7 +122,7 @@ export default function AboutPage() {
                   aria-hidden
                   className={cn(ring, "border-background group-hover:bg-background group-hover:text-ink group-focus-visible:bg-background group-focus-visible:text-ink")}
                 >
-                  <ArrowRight size={18} strokeWidth={1.6} />
+                  <ArrowRight size="1.125rem" strokeWidth={1.6} />
                 </span>
               </Link>
             </div>
@@ -136,13 +136,13 @@ export default function AboutPage() {
             </h2>
             <ul className="mt-6 flex flex-col items-start gap-y-2 text-[1.25rem] sm:flex-row sm:items-center sm:gap-x-3">
               <li>
-                <a href={`mailto:${CONTACT.email}`} className="underline decoration-primary underline-offset-[6px] hover:decoration-2">
+                <a href={`mailto:${CONTACT.email}`} className="underline decoration-primary underline-offset-[0.375rem] hover:decoration-2">
                   {CONTACT.email}
                 </a>
               </li>
               <li aria-hidden className="hidden h-1 w-1 rounded-full bg-primary sm:block" />
               <li>
-                <a href={CONTACT.phoneHref} className="underline decoration-primary underline-offset-[6px] hover:decoration-2">
+                <a href={CONTACT.phoneHref} className="underline decoration-primary underline-offset-[0.375rem] hover:decoration-2">
                   {CONTACT.phone}
                 </a>
               </li>
@@ -154,7 +154,7 @@ export default function AboutPage() {
                 aria-hidden
                 className={cn(ring, "border-ink group-hover:bg-ink group-hover:text-background group-focus-visible:bg-ink group-focus-visible:text-background")}
               >
-                <ArrowRight size={18} strokeWidth={1.6} />
+                <ArrowRight size="1.125rem" strokeWidth={1.6} />
               </span>
             </Link>
           </div>

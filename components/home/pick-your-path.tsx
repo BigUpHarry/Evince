@@ -32,11 +32,11 @@ function DoorHalf({ door, first }: { door: Door; first: boolean }) {
   return (
     <Link
       href={door.link.href}
-      className={`group relative flex min-h-[62svh] flex-1 items-end overflow-hidden transition-[flex-grow] duration-700 ease-[cubic-bezier(.22,1,.36,1)] focus-visible:outline-offset-[-4px] motion-reduce:transition-none lg:group-hover/split:grow-[0.8] lg:group-focus-within/split:grow-[0.8] lg:hover:!grow-[1.35] lg:focus-visible:!grow-[1.35] ${first ? "" : "border-t border-ink/15 lg:border-t-0 lg:border-l"}`}
+      className={`group relative flex min-h-[62svh] flex-1 items-end overflow-hidden transition-[flex-grow] duration-700 ease-[cubic-bezier(.22,1,.36,1)] focus-visible:outline-offset-[-0.25rem] motion-reduce:transition-none lg:group-hover/split:grow-[0.8] lg:group-focus-within/split:grow-[0.8] lg:hover:!grow-[1.35] lg:focus-visible:!grow-[1.35] ${first ? "" : "border-t border-ink/15 lg:border-t-0 lg:border-l"}`}
     >
       <DoorFilm door={door} />
       <div className="absolute inset-0 bg-gradient-to-b from-background/55 via-background/82 to-background/96" />
-      <div className="relative z-10 max-w-[480px] px-6 pt-10 pb-11 sm:px-8">
+      <div className="relative z-10 max-w-[30rem] px-6 pt-10 pb-11 sm:px-8">
         <h3 className="font-serif text-[clamp(2.1rem,3.6vw,3.25rem)] leading-[1.05] font-[350] text-foreground">
           For <em className="font-light text-primary-deeper">{door.id}</em>
         </h3>
@@ -46,7 +46,7 @@ function DoorHalf({ door, first }: { door: Door; first: boolean }) {
         <ul className="mt-5 grid gap-2.5 text-base text-foreground/85">
           {door.points.map((p) => (
             <li key={p} className="flex items-baseline gap-3">
-              <span aria-hidden className="h-[5px] w-[5px] flex-none -translate-y-[3px] rounded-full bg-primary" />
+              <span aria-hidden className="h-[0.3125rem] w-[0.3125rem] flex-none -translate-y-[0.1875rem] rounded-full bg-primary" />
               {p}
             </li>
           ))}
@@ -57,7 +57,7 @@ function DoorHalf({ door, first }: { door: Door; first: boolean }) {
             aria-hidden
             className="grid h-11 w-11 place-items-center rounded-full border border-ink transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-45 group-hover:bg-ink group-hover:text-background group-focus-visible:-rotate-45 group-focus-visible:bg-ink group-focus-visible:text-background motion-reduce:transition-none"
           >
-            <ArrowRight size={18} strokeWidth={1.6} />
+            <ArrowRight size="1.125rem" strokeWidth={1.6} />
           </span>
         </span>
       </div>

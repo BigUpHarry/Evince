@@ -25,7 +25,7 @@ function Route({ from, to, label }: { from: string; to: string; label: string })
   return (
     <p aria-label={label} className="mt-4 inline-flex items-center gap-2 text-[0.85rem] font-medium text-primary-deeper">
       {pill(from)}
-      <ArrowRight size={14} strokeWidth={1.8} aria-hidden />
+      <ArrowRight size="0.875rem" strokeWidth={1.8} aria-hidden />
       {pill(to)}
     </p>
   )
@@ -73,7 +73,7 @@ export function PartnershipSteps() {
           aria-hidden
           className="grid h-11 w-11 place-items-center rounded-full border border-ink transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-45 group-hover:bg-ink group-hover:text-background group-focus-visible:-rotate-45 group-focus-visible:bg-ink group-focus-visible:text-background motion-reduce:transition-none"
         >
-          <ArrowRight size={18} strokeWidth={1.6} />
+          <ArrowRight size="1.125rem" strokeWidth={1.6} />
         </span>
       </a>
       <p className="mt-2 text-[0.95rem] text-muted-foreground">{CONTACT.replyLine}</p>
@@ -110,11 +110,11 @@ export function PartnershipSteps() {
               body="A link, or forward the gallery email you already send your agent. That's the whole order."
               route={<Route from="You" to="Evince" label="From you to Evince" />}
             >
-              <div className="relative h-[190px]">
+              <div className="relative h-[11.875rem]">
                 {FAN.map((f) => (
-                  <figure key={f.src} className={cn("absolute m-0 aspect-[3/2] w-[56%] rounded-md bg-white p-1 shadow-[0_10px_24px_-12px_rgba(26,26,26,.35)]", f.cls)}>
-                    <span className="relative block h-full w-full overflow-hidden rounded-[3px]">
-                      <Image src={f.src} alt="" fill sizes="260px" className="object-cover" />
+                  <figure key={f.src} className={cn("absolute m-0 aspect-[3/2] w-[56%] rounded-md bg-white p-1 shadow-[0_0.625rem_1.5rem_-0.75rem_rgba(26,26,26,.35)]", f.cls)}>
+                    <span className="relative block h-full w-full overflow-hidden rounded-[0.1875rem]">
+                      <Image src={f.src} alt="" fill sizes="(min-width: 1440px) 19vw, 260px" className="object-cover" />
                     </span>
                   </figure>
                 ))}
@@ -133,12 +133,12 @@ export function PartnershipSteps() {
             >
               <div className="grid grid-cols-[minmax(0,1fr)_27%] items-end gap-2.5">
                 <div className="relative aspect-video overflow-hidden rounded-lg">
-                  <LoopVideo src={FILM.src} poster={FILM.poster} sizes="(min-width: 1024px) 380px, 70vw" />
+                  <LoopVideo src={FILM.src} poster={FILM.poster} sizes="(min-width: 1440px) 27vw, (min-width: 1024px) 380px, 70vw" />
                   <span className="absolute bottom-2 left-2 rounded-md bg-surface/95 px-2 py-1 font-serif text-xs text-foreground">Your Studio</span>
                 </div>
                 <div className="relative aspect-[9/16] overflow-hidden rounded-lg">
-                  <LoopVideo src={WORK_REEL.src} poster={WORK_REEL.poster} sizes="140px" />
-                  <span className="absolute inset-x-1.5 bottom-1.5 rounded-md bg-surface/95 px-1 py-0.5 text-center font-serif text-[10px] text-foreground">
+                  <LoopVideo src={WORK_REEL.src} poster={WORK_REEL.poster} sizes="(min-width: 1440px) 10vw, 140px" />
+                  <span className="absolute inset-x-1.5 bottom-1.5 rounded-md bg-surface/95 px-1 py-0.5 text-center font-serif text-[0.625rem] text-foreground">
                     Your Studio
                   </span>
                 </div>
@@ -209,9 +209,9 @@ export function PartnershipSteps() {
             <div>
               <p aria-label="Evince to your agents: never" className="relative inline-flex items-center gap-2 text-[0.85rem] font-medium text-muted-foreground">
                 <span className="rounded-full border border-ink/15 px-2.5 py-0.5">Evince</span>
-                <ArrowRight size={14} strokeWidth={1.8} aria-hidden />
+                <ArrowRight size="0.875rem" strokeWidth={1.8} aria-hidden />
                 <span className="rounded-full border border-ink/15 px-2.5 py-0.5">Your agents</span>
-                <span aria-hidden className="absolute inset-x-[-4px] top-1/2 h-0.5 bg-ink" />
+                <span aria-hidden className="absolute inset-x-[-0.25rem] top-1/2 h-0.5 bg-ink" />
               </p>
               <p className="mt-2 text-[0.85rem] text-muted-foreground">The one hand-off that never happens. It&apos;s in the one page agreement.</p>
             </div>

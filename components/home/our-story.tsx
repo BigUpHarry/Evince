@@ -28,7 +28,7 @@ function Founders() {
     <Link href="/about" className="group mt-8 inline-flex min-h-11 items-center gap-3.5 text-[1.05rem] font-medium text-foreground">
       Meet the founders
       <span aria-hidden className="grid h-11 w-11 place-items-center rounded-full border border-ink transition duration-500 group-hover:-rotate-45 group-hover:bg-ink group-hover:text-background">
-        <ArrowRight size={18} strokeWidth={1.6} />
+        <ArrowRight size="1.125rem" strokeWidth={1.6} />
       </span>
     </Link>
   )
@@ -39,8 +39,8 @@ function Faces() {
     <div className="mt-8 flex items-center gap-3">
       <div className="flex">
         {FOUNDERS.map((f, i) => (
-          <span key={f.name} className={`relative h-12 w-12 overflow-hidden rounded-full border-[3px] border-background ${i ? "-ml-5" : ""}`}>
-            <Image src={f.photo} alt="" fill sizes="48px" className="object-cover" />
+          <span key={f.name} className={`relative h-12 w-12 overflow-hidden rounded-full border-[0.1875rem] border-background ${i ? "-ml-5" : ""}`}>
+            <Image src={f.photo} alt="" fill sizes="(min-width: 1440px) 4vw, 48px" className="object-cover" />
           </span>
         ))}
       </div>
@@ -58,7 +58,7 @@ export function StoryNote() {
           {FOUNDERS.map((f, i) => (
             <figure key={f.name} className={`m-0 ${i ? "mt-12" : ""}`}>
               <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
-                <Image src={f.photo} alt={f.name} fill sizes="(min-width: 1024px) 240px, 45vw" className="object-cover" />
+                <Image src={f.photo} alt={f.name} fill sizes="(min-width: 1440px) 17vw, (min-width: 1024px) 240px, 45vw" className="object-cover" />
               </div>
               <figcaption className="mt-2.5 text-sm text-muted-foreground">
                 <span className="block font-serif text-xl text-foreground">{f.name}</span>

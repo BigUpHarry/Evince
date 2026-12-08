@@ -21,16 +21,16 @@ function Phone({ size }: { size: { w: number; h: number; pad: number } }) {
   return (
     <div
       data-phone
-      className="relative rounded-[40px] bg-ink shadow-[0_30px_60px_-20px_rgba(26,26,26,.5)]"
-      style={{ width: size.w, height: size.h, padding: size.pad }}
+      className="relative rounded-[2.5rem] bg-ink shadow-[0_1.875rem_3.75rem_-1.25rem_rgba(26,26,26,.5)]"
+      style={{ width: `${size.w / 16}rem`, height: `${size.h / 16}rem`, padding: `${size.pad / 16}rem` }}
     >
       <div className="absolute top-4 left-1/2 z-10 h-2.5 w-14 -translate-x-1/2 rounded-full bg-ink" />
-      <div className="relative h-full w-full overflow-hidden rounded-[30px] bg-[#0d0d0d]">
+      <div className="relative h-full w-full overflow-hidden rounded-[1.875rem] bg-[#0d0d0d]">
         {/* The 16:9 film is laid sideways inside the upright phone; it reads upright once the phone turns. */}
         {SOCIAL_PHONE_VIDEO ? (
           <video
             className="phone-video"
-            style={{ width: screenH, height: screenW }}
+            style={{ width: `${screenH / 16}rem`, height: `${screenW / 16}rem` }}
             src={SOCIAL_PHONE_VIDEO.src}
             poster={SOCIAL_PHONE_VIDEO.poster}
             muted
@@ -40,7 +40,7 @@ function Phone({ size }: { size: { w: number; h: number; pad: number } }) {
             preload="metadata"
           />
         ) : (
-          <div className="phone-video" style={{ width: screenH, height: screenW }}>
+          <div className="phone-video" style={{ width: `${screenH / 16}rem`, height: `${screenW / 16}rem` }}>
             <PlaceholderScene palette={0} className="h-full w-full" />
           </div>
         )}
@@ -169,9 +169,9 @@ export function SocialPhone() {
         </div>
 
         {wide === null ? (
-          <div className="h-[520px]" />
+          <div className="h-[32.5rem]" />
         ) : wide ? (
-          <div data-stage className="relative mt-10 h-[520px]">
+          <div data-stage className="relative mt-10 h-[32.5rem]">
             <div data-text className="absolute top-1/2 left-0 z-0 w-[44%] -translate-y-1/2">
               <Copy />
             </div>

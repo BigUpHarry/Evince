@@ -44,13 +44,13 @@ export function BeforeAfterSlider({
       onPointerUp={() => setDragging(false)}
       onPointerCancel={() => setDragging(false)}
     >
-      <Image src={pair.after} alt={`${pair.label} after visual enhancement`} fill sizes="(min-width: 1024px) 700px, 90vw" className="pointer-events-none object-cover" />
+      <Image src={pair.after} alt={`${pair.label} after visual enhancement`} fill sizes="(min-width: 1440px) 49vw, (min-width: 1024px) 700px, 90vw" className="pointer-events-none object-cover" />
       <div className={cn("absolute inset-0", ease)} style={{ clipPath: `inset(0 ${100 - percent}% 0 0)` }}>
         <Image
           src={pair.before}
           alt={`${pair.label} before visual enhancement`}
           fill
-          sizes="(min-width: 1024px) 700px, 90vw"
+          sizes="(min-width: 1440px) 49vw, (min-width: 1024px) 700px, 90vw"
           className="pointer-events-none object-cover"
           style={pair.beforeFilter ? { filter: pair.beforeFilter } : undefined}
         />
@@ -77,9 +77,9 @@ export function BeforeAfterSlider({
         style={{ left: `${percent}%` }}
       >
         {locked ? (
-          <Lock size={15} className="text-muted-foreground" />
+          <Lock size="0.9375rem" className="text-muted-foreground" />
         ) : (
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-foreground">
+          <svg width="1rem" height="1rem" viewBox="0 0 16 16" fill="none" className="text-foreground">
             <path d="M5 3L2 8L5 13M11 3L14 8L11 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         )}

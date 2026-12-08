@@ -76,10 +76,10 @@ export function FilmChooser() {
             >
               <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
                 {film.media.kind === "film" ? (
-                  <LoopVideo src={film.media.src} poster={film.media.poster} sizes="(min-width: 768px) 600px, 100vw" />
+                  <LoopVideo src={film.media.src} poster={film.media.poster} sizes="(min-width: 1440px) 42vw, (min-width: 768px) 600px, 100vw" />
                 ) : (
                   <>
-                    <Image src={film.media.image} alt="A living room shown furnished" fill sizes="(min-width: 768px) 600px, 100vw" className="object-cover" />
+                    <Image src={film.media.image} alt="A living room shown furnished" fill sizes="(min-width: 1440px) 42vw, (min-width: 768px) 600px, 100vw" className="object-cover" />
                     <span className="absolute right-3.5 bottom-3.5 rounded-full bg-ink/75 px-3 py-1.5 text-xs font-semibold text-white">
                       Virtually staged
                     </span>
@@ -101,7 +101,7 @@ export function FilmChooser() {
                   {film.builds && <li className="text-muted-foreground italic">{film.builds}, plus:</li>}
                   {film.includes.map((p) => (
                     <li key={p} className="flex items-baseline gap-3">
-                      <span aria-hidden className="h-[5px] w-[5px] flex-none -translate-y-[3px] rounded-full bg-primary" />
+                      <span aria-hidden className="h-[0.3125rem] w-[0.3125rem] flex-none -translate-y-[0.1875rem] rounded-full bg-primary" />
                       {p}
                     </li>
                   ))}
@@ -113,7 +113,7 @@ export function FilmChooser() {
                 >
                   Choose {film.name} {film.nameEm}
                   <span aria-hidden className={ring}>
-                    <ArrowRight size={18} strokeWidth={1.6} />
+                    <ArrowRight size="1.125rem" strokeWidth={1.6} />
                   </span>
                 </a>
               </div>
