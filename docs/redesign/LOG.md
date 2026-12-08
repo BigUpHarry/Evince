@@ -124,3 +124,4 @@
 - Home logo roll no longer pauses on hover (Harry, 7 Dec 2026). Reduced motion still shows the logos as a still list.
 
 - 8 Dec 2026: Wide screens. Past 1440px wide the whole page grows with the window (root font size, capped at 175%), so big monitors show the laptop layout larger instead of a narrow column. Fixed pixel sizes in class names, icons and the phone mockup moved to rem; image `sizes` got a wide-screen clause so photos stay sharp. Phones and laptops are unchanged. Guarded by tests/unit/wide-screens.test.ts.
+- 8 Dec 2026: Every new page opens at the top (Harry). Lenis carried the old scroll position across page changes, and the agents order form focused its first field on load in dev, pulling the page down to it. Back and Forward still return to where you were; section links (/#doors) still jump to their section.

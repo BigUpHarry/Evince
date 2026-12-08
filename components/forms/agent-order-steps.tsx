@@ -62,12 +62,11 @@ export function AgentOrderSteps({ tier, extras }: { tier: OrderChoiceId | null; 
     setValue("extras", extras)
   }, [tier, extras, setValue])
 
-  const first = useRef(true)
+  // Focus the field only when the step changes, never on page load (that would scroll the page down to the form).
+  const shownStep = useRef(step)
   useEffect(() => {
-    if (first.current) {
-      first.current = false
-      return
-    }
+    if (shownStep.current === step) return
+    shownStep.current = step
     setFocus(STEPS[step].field)
   }, [step, setFocus])
 
