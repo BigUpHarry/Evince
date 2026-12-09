@@ -15,7 +15,7 @@ On 8 Dec 2026 www.evincevideos.co.nz still served the old site ("Cinematic Prope
 | Item | What | Where |
 | --- | --- | --- |
 | robots.txt | Every crawler may read every page. The AI crawlers are named one by one and allowed: OpenAI (GPTBot, OAI-SearchBot, ChatGPT-User), Anthropic (ClaudeBot, Claude-SearchBot, Claude-User), Perplexity, Google-Extended, Applebot-Extended, Common Crawl. Points to the sitemap. | `app/robots.ts` |
-| Sitemap | /sitemap.xml lists all 7 pages on https www. A test fails if a new page is added without a sitemap entry. | `app/sitemap.ts`, `lib/site.ts` |
+| Sitemap | /sitemap.xml lists all 7 pages on https www. A test fails if a new page is added without a sitemap entry. /sitemap.txt (added 9 Dec 2026) lists the same addresses as plain text, and robots.txt names both. | `app/sitemap.ts`, `lib/site.ts` |
 | "about.txt" | Read as **llms.txt**: a plain-English summary of the business and its pages for AI assistants (llmstxt.org). Google says Search doesn't use it and few crawlers read it yet; it's cheap and harmless. It points to the contact page rather than repeating the email. | `public/llms.txt` |
 | security.txt | Where to report a security problem (RFC 9116), pointing to the contact page. Expires 8 Dec 2027; a test fails 30 days before. | `public/.well-known/security.txt` |
 | SEO basics | Each page has its own canonical address, title, description and share preview (Open Graph and X/Twitter card, with the hero still). The site address is set once. Page language is en-NZ. | `lib/page-meta.ts`, every `page.tsx`, `app/layout.tsx` |

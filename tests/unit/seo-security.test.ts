@@ -3,6 +3,7 @@ import path from "node:path"
 import { describe, expect, it } from "vitest"
 import robots, { AI_CRAWLERS } from "@/app/robots"
 import sitemap from "@/app/sitemap"
+import { sitemapText } from "@/app/sitemap.txt/route"
 import { PAGES, SITE_URL } from "@/lib/site"
 import { pageMeta } from "@/lib/page-meta"
 import { structuredData } from "@/components/site/structured-data"
@@ -28,12 +29,16 @@ describe("robots.txt", () => {
   })
 
   it("points at the sitemap on the www address", () => {
-    expect(r.sitemap).toBe(`${SITE_URL}/sitemap.xml`)
+    expect(r.sitemap).toEqual([`${SITE_URL}/sitemap.xml`, `${SITE_URL}/sitemap.txt`])
     expect(SITE_URL).toBe("https://www.evincevideos.co.nz")
   })
 })
 
 describe("sitemap", () => {
+  it("sitemap.txt lists the same addresses as sitemap.xml, one per line", () => {
+    expect(sitemapText().trim().split("\n")).toEqual(sitemap().map((e) => e.url))
+  })
+
   it("lists every page once, on https www", () => {
     const urls = sitemap().map((e) => e.url)
     expect(urls).toHaveLength(PAGES.length)
