@@ -7,8 +7,8 @@ import { FilmLightbox } from "@/components/home/film-lightbox"
 import { WORK, type WorkFilm } from "@/lib/work"
 
 /**
- * "Our work" as a credits-style index: one row per film; on desktop a small preview follows the pointer, and nothing
- * plays until you point at or tap a film. Harry switched to this from the film strip on 7 Dec 2026 (too many films
+ * "Our work" as a credits-style index: one row per film; on desktop a small silent preview follows the pointer, and
+ * a click opens the full film with sound. Phones show a still with Play; nothing plays until it's tapped. Harry switched to this from the film strip on 7 Dec 2026 (too many films
  * playing on Home); the strip is kept in work-strip.tsx.
  */
 export function WorkIndex() {
@@ -28,7 +28,10 @@ export function WorkIndex() {
               <button
                 type="button"
                 aria-label={`Watch ${f.title}, ${f.runtime}`}
-                onClick={() => setOpen(f)}
+                onClick={() => {
+                  setHover(null)
+                  setOpen(f)
+                }}
                 onMouseEnter={() => setHover(f)}
                 onMouseLeave={() => setHover(null)}
                 onMouseMove={(e) => {

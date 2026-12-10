@@ -125,3 +125,10 @@
 
 - 8 Dec 2026: Wide screens. Past 1440px wide the whole page grows with the window (root font size, capped at 175%), so big monitors show the laptop layout larger instead of a narrow column. Fixed pixel sizes in class names, icons and the phone mockup moved to rem; image `sizes` got a wide-screen clause so photos stay sharp. Phones and laptops are unchanged. Guarded by tests/unit/wide-screens.test.ts.
 - 8 Dec 2026: Every new page opens at the top (Harry). Lenis carried the old scroll position across page changes, and the agents order form focused its first field on load in dev, pulling the page down to it. Back and Forward still return to where you were; section links (/#doors) still jump to their section.
+
+## Our work: full films with sound (10 Dec 2026)
+
+- Harry: pointer previews silent; a click (or a tap of Play on a phone) plays the full film with sound.
+- The site copies were silent. Each now carries its own film's sound track, taken from Harry's originals (22 Wharf Road, 40 Tralee Terrace, 72 Waiheke Road from the Desktop; New Plymouth from Downloads; 11 Pacific Parade from AI Videos/Properties/Waiheke Homes). The clean picture is untouched (no agent cards or logos), so the sound fades out over 2 s where the clean copy ends. Loudness evened to -16 LUFS.
+- 11 Pacific Parade gets its own file (videos/films/11-pacific-parade.mp4), so the silent hero loop stays small. Its title card was cut at 0:05, so the sound crossfades there over half a second.
+- Runtimes now show the clean copies' real lengths (they showed the originals' lengths, with end cards).
